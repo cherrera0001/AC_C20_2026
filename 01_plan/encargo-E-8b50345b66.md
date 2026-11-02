@@ -10,7 +10,7 @@
 - **Estado**: borrador (sin firma de aprobación)
 - **Entrada**: entrega de S05
 - **Salida esperada**: lista de controles aplicables con justificación
-- **Huella de la entrega de origen**: `77a77ff8b7fd0e66df4bdeef8b00390c3c6277338798b63085f62f5e33c8f274`
+- **Huella de la entrega de origen**: `131e2d4c5bed27bd5a597908dc497f71a52fb95fa4320fe9107e9e8f17eb9457`
 
 ## Descripción
 

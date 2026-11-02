@@ -81,7 +81,7 @@ Código: `platform/c4a/cierre.py` · Pruebas: `platform/tests/` · Producto: `04
 - [X] T032 Demostración de punta a punta por la CLI con la cadena sintética; registrada en `quickstart.md`
 - [X] T033 Correr la suite completa (ver Notes)
 - [X] T034 Intentar el producto real con `cierre abrir --raiz ..` (ver Notes: no ejecutable)
-- [ ] T035 Acción humana: el auditor firma el borrador real (S09 T036), abre el cierre real, resuelve los enlaces, escribe sus conclusiones si las tiene, revisa y firma (`cierre firmar --motivo`)
+- [X] T035 Acción humana: el auditor firma el borrador real (S09 T036), abre el cierre real, resuelve los enlaces, escribe sus conclusiones si las tiene, revisa y firma (`cierre firmar --motivo`) — **Hecho 2026-11-02 por el auditor Cristóbal Herrera** (firmó con la justificación «Revisado sin evidencia aportada; todo queda no consta»; la cadena verifica).
 - [ ] T036 Acción humana: un tercero que no estuvo en la sala recorre el informe firmado hasta la evidencia y se registra con `cierre registrar` (SC-002, SC-010, SC-012); el resultado se anota en `checklists/requirements.md` → Humanas
 - [ ] T037 Acción humana del dueño: decidir si se publica o entrega el informe (fuera de la herramienta)
 

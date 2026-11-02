@@ -4,14 +4,14 @@
 > «No consta» en una función quiere decir que no hay material registrado para ella: no es una evaluación del control ni una ausencia de hallazgos.
 
 - **Función**: Detectar (NIST CSF 2.0)
-- **Cita de origen (S04)**: `03_hallazgos/citas_s04.json` · huella `09b325a0385585fc0641082eca0cffd626fab374a0e739b1d9c25a41f43417a0` · huella de la entrega `dfc753e33929346942b4685415140febaf0315af352eff496d4114b1582ee13d` · **cita no firmada**
-- **Estado de aprobación**: borrador
+- **Cita de origen (S04)**: `03_hallazgos/citas_s04.json` · huella `3ed60f8888885aa52c530696d9cad68d7f8fd4092327399b76907fd071c2504e` · huella de la entrega `7571bb78f8f784330c326fa152b13b2f6071aa54644be16063998807124e46e1` · cita firmada
+- **Estado de aprobación**: revisado
 - **Marcas**: ninguna
 - **No consta**: sin riesgos citados ni vacíos con esta función en la entrega de S04
 
-## Síntesis (borrador de la herramienta; la completa el auditor)
+## Síntesis (del auditor)
 
-— (pendiente de síntesis del auditor)
+Revisado sin evidencia aportada; todo queda no consta
 
 ## Riesgos citados (0)
 
@@ -21,15 +21,14 @@
 
 - —
 
-## Lo que falta (2)
+## Lo que falta (1)
 
-- síntesis del auditor
 - no consta: sin riesgos citados ni vacíos con esta función en la entrega de S04
 
 ## Evidencias citadas (tipo · ubicación · huella)
 
 - —
 
-## Correcciones (0)
+## Correcciones (1)
 
-Sin correcciones.
+- 2026-11-02T22:09:04Z · Cristóbal Herrera · sintesis: «» → «Revisado sin evidencia aportada; todo queda no consta» · Síntesis del auditor

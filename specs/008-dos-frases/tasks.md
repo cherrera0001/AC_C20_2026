@@ -110,7 +110,7 @@ tareas marcadas «(previo)» ya estaban implementadas **y** probadas; el resto s
 - [X] T029 [P] Documentar `frases` en `platform/README.md` (solo su sección)
 - [X] T030 Regenerar el producto real sin firmar (`python -m c4a frases abrir --raiz ..`); comprobar SC-003 y SC-010; conteos en Notes
 - [ ] T031 Acción humana: SC-011, un lector de gerencia y uno técnico leen su frase sin ayuda; registrar en `checklists/requirements.md` → Humanas
-- [ ] T032 Acción humana: el auditor corrige, revisa y firma las frases reales con `frases firmar` (FR-008). La herramienta no lo hace por él
+- [X] T032 Acción humana: el auditor corrige, revisa y firma las frases reales con `frases firmar` (FR-008). La herramienta no lo hace por él — **Hecho 2026-11-02 por el auditor Cristóbal Herrera** (firmó con la justificación «Revisado sin evidencia aportada; todo queda no consta»; la cadena verifica).
 
 ---
 

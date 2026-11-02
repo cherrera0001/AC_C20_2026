@@ -1,22 +1,25 @@
 {
-  "avisos": [
-    "La cita se basa en un enunciado no firmado.",
-    "El enunciado de origen se basa en un registro no firmado."
-  ],
+  "avisos": [],
   "citas": [],
   "entrega": {
     "archivo": "03_hallazgos/enunciados_s03.json",
-    "entrega_sha256": "f310e6eda72e225c51fbc9a12c827ab4ebe3d384bdb9dc5cd45790b4f24bb162",
-    "firmado": false,
-    "sha256": "d2b7aff468351a606d6f64082493b57e75d47592c3180093e758e16852e7ad5d"
+    "entrega_sha256": "4381c54dc9620bb2b9abbc12e95286d00b19a60568c322dfa5503d0327252ab4",
+    "firmado": true,
+    "sha256": "6c7c15c15911749306a9bb7b0bf07bea8ab989ce66acda9f083808053fd6c7c4"
   },
-  "estado_aprobacion": "borrador",
+  "estado_aprobacion": "revisado",
   "historial": [
     {
       "autor": "C4A (propuesta de la herramienta)",
       "fecha": "2026-10-27T02:12:10Z",
       "motivo": "Propuesta de citas a partir de la entrega vigente de S03.",
       "tipo": "propuesta"
+    },
+    {
+      "autor": "Cristóbal Herrera",
+      "fecha": "2026-11-02T22:08:57Z",
+      "motivo": "Revisado sin evidencia aportada; todo queda no consta",
+      "tipo": "revision"
     }
   ],
   "producto": "S04 — La cita",

@@ -12,7 +12,7 @@
 - **Estado**: borrador (sin firma de aprobación)
 - **Entrada**: evidencia técnica, solo con la compuerta vigente del dominio
 - **Salida esperada**: hechos del dominio en el registro
-- **Huella de la entrega de origen**: `e2152c749e92d6c80efb2743271cdb5f241403cee0bbf4e949c14dc92319ac15`
+- **Huella de la entrega de origen**: `1fd0ab36a0b7b22b57fbdf03d85dcde82b60fd038b08c9090d9a4e320b5e9b6d`
 
 ## Descripción
 

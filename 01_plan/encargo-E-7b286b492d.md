@@ -10,7 +10,7 @@
 - **Estado**: borrador (sin firma de aprobación)
 - **Entrada**: entrega de S03
 - **Salida esperada**: citas con marco, versión e identificador o su pendiente
-- **Huella de la entrega de origen**: `09b325a0385585fc0641082eca0cffd626fab374a0e739b1d9c25a41f43417a0`
+- **Huella de la entrega de origen**: `3ed60f8888885aa52c530696d9cad68d7f8fd4092327399b76907fd071c2504e`
 
 ## Descripción
 

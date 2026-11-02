@@ -10,7 +10,7 @@
 - **Estado**: borrador (sin firma de aprobación)
 - **Entrada**: entrega de S02
 - **Salida esperada**: enunciados de riesgo con criterio, impacto y lo que falta
-- **Huella de la entrega de origen**: `d2b7aff468351a606d6f64082493b57e75d47592c3180093e758e16852e7ad5d`
+- **Huella de la entrega de origen**: `6c7c15c15911749306a9bb7b0bf07bea8ab989ce66acda9f083808053fd6c7c4`
 
 ## Descripción
 

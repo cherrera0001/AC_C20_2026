@@ -1,5 +1,7 @@
 {
-  "avisos": [],
+  "avisos": [
+    "Cambió el encargo de origen (S07) desde la versión anterior de las frases."
+  ],
   "conteos": {
     "causas": {
       "compuerta cerrada": 5,
@@ -12,7 +14,7 @@
     "riesgos": 0,
     "vacios": 8
   },
-  "estado_aprobacion": "borrador",
+  "estado_aprobacion": "revisado",
   "frases": {
     "gerencia": {
       "correcciones": [],
@@ -22,7 +24,7 @@
     "tecnica": {
       "correcciones": [],
       "estado_aprobacion": "borrador",
-      "texto": "Resultado técnico de la revisión de Metasploitable2. Encargo de origen: 01_plan/encargo_s07.json (huella 21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf).\n\nRiesgos enunciados: no se enunciaron riesgos sobre lo verificado (sin fichas de riesgo).\nCitas con marco y versión: 0; funciones del perfil con material: 0 de 6.\nControles CIS propuestos: 0 controles (0 pendientes de confirmar o documentales), con fichas en 03_hallazgos/lista-*.md.\n\nVacíos declarados: 8 vacíos en 8 dominios (misma causa en ambos registros):\n- 5 por compuerta cerrada\n- 1 por requiere solicitud documental\n- 2 por sin evidencia\n\nCondiciones de la repetición (01_plan/encargo_s07.json):\n- paso E-3601ef79e8 · Superficie de red y servicios expuestos (puertos, versiones, banners) · compuerta cerrada: Verificar este dominio cuando la autorización esté firmada y vigente en la corrida que repite; confirmar antes el dominio en el alcance (motivo heredado: compuerta cerrada).\n- paso E-3adad4e8ef · Organizacionales (A.5): gestión de incidentes, políticas, proveedores · requiere solicitud documental: Solicitar la evidencia documental del dominio, con origen declarado; no se acredita con una prueba técnica; confirmar antes el dominio en el alcance (motivo heredado: requiere solicitud documental).\n- paso E-5f0f370a56 · Cifrado en tránsito (TLS/SSH) y exposición de datos · compuerta cerrada: Verificar este dominio cuando la autorización esté firmada y vigente en la corrida que repite; confirmar antes el dominio en el alcance (motivo heredado: compuerta cerrada).\n- paso E-72e88053a9 · (el activo como un todo) · sin evidencia: Verificar cuando conste evidencia admisible para este dominio (motivo heredado: sin evidencia).\n- paso E-769783a840 · Autenticación, credenciales por defecto y débiles · compuerta cerrada: Verificar este dominio cuando la autorización esté firmada y vigente en la corrida que repite; confirmar antes el dominio en el alcance (motivo heredado: compuerta cerrada).\n- paso E-a46e8ca5f5 · Vulnerabilidades conocidas (CVE) y configuraciones inseguras · compuerta cerrada: Verificar este dominio cuando la autorización esté firmada y vigente en la corrida que repite; confirmar antes el dominio en el alcance (motivo heredado: compuerta cerrada).\n- paso E-abdd19494a · Tecnológicos (A.8): gestión de vulnerabilidades, hardening, criptografía, logging · sin evidencia: Verificar cuando conste evidencia admisible para este dominio; confirmar antes el dominio en el alcance (motivo heredado: sin evidencia).\n- paso E-d1baeeb536 · Validación controlada de explotabilidad (solo prueba de concepto, no disrupción) · compuerta cerrada: Verificar este dominio cuando la autorización esté firmada y vigente en la corrida que repite; confirmar antes el dominio en el alcance (motivo heredado: compuerta cerrada).\n\nQuien corrige: cada riesgo remite a su ficha y a sus evidencias con huella; lo que falta por verificar quedó escrito como condición en el encargo."
+      "texto": "Resultado técnico de la revisión de Metasploitable2. Encargo de origen: 01_plan/encargo_s07.json (huella 66f07cdf0ed12810432cf9eef1b67b57d72199f07fc7d3f83d7e66d2feab7240).\n\nRiesgos enunciados: no se enunciaron riesgos sobre lo verificado (sin fichas de riesgo).\nCitas con marco y versión: 0; funciones del perfil con material: 0 de 6.\nControles CIS propuestos: 0 controles (0 pendientes de confirmar o documentales), con fichas en 03_hallazgos/lista-*.md.\n\nVacíos declarados: 8 vacíos en 8 dominios (misma causa en ambos registros):\n- 5 por compuerta cerrada\n- 1 por requiere solicitud documental\n- 2 por sin evidencia\n\nCondiciones de la repetición (01_plan/encargo_s07.json):\n- paso E-3601ef79e8 · Superficie de red y servicios expuestos (puertos, versiones, banners) · compuerta cerrada: Verificar este dominio cuando la autorización esté firmada y vigente en la corrida que repite; confirmar antes el dominio en el alcance (motivo heredado: compuerta cerrada).\n- paso E-3adad4e8ef · Organizacionales (A.5): gestión de incidentes, políticas, proveedores · requiere solicitud documental: Solicitar la evidencia documental del dominio, con origen declarado; no se acredita con una prueba técnica; confirmar antes el dominio en el alcance (motivo heredado: requiere solicitud documental).\n- paso E-5f0f370a56 · Cifrado en tránsito (TLS/SSH) y exposición de datos · compuerta cerrada: Verificar este dominio cuando la autorización esté firmada y vigente en la corrida que repite; confirmar antes el dominio en el alcance (motivo heredado: compuerta cerrada).\n- paso E-72e88053a9 · (el activo como un todo) · sin evidencia: Verificar cuando conste evidencia admisible para este dominio (motivo heredado: sin evidencia).\n- paso E-769783a840 · Autenticación, credenciales por defecto y débiles · compuerta cerrada: Verificar este dominio cuando la autorización esté firmada y vigente en la corrida que repite; confirmar antes el dominio en el alcance (motivo heredado: compuerta cerrada).\n- paso E-a46e8ca5f5 · Vulnerabilidades conocidas (CVE) y configuraciones inseguras · compuerta cerrada: Verificar este dominio cuando la autorización esté firmada y vigente en la corrida que repite; confirmar antes el dominio en el alcance (motivo heredado: compuerta cerrada).\n- paso E-abdd19494a · Tecnológicos (A.8): gestión de vulnerabilidades, hardening, criptografía, logging · sin evidencia: Verificar cuando conste evidencia admisible para este dominio; confirmar antes el dominio en el alcance (motivo heredado: sin evidencia).\n- paso E-d1baeeb536 · Validación controlada de explotabilidad (solo prueba de concepto, no disrupción) · compuerta cerrada: Verificar este dominio cuando la autorización esté firmada y vigente en la corrida que repite; confirmar antes el dominio en el alcance (motivo heredado: compuerta cerrada).\n\nQuien corrige: cada riesgo remite a su ficha y a sus evidencias con huella; lo que falta por verificar quedó escrito como condición en el encargo."
     }
   },
   "historial": [
@@ -31,41 +33,47 @@
       "fecha": "2026-10-27T02:12:15Z",
       "motivo": "Propuesta de las dos frases a partir de la entrega vigente de S07.",
       "tipo": "propuesta"
+    },
+    {
+      "autor": "Cristóbal Herrera",
+      "fecha": "2026-11-02T22:09:25Z",
+      "motivo": "Revisado sin evidencia aportada; todo queda no consta",
+      "tipo": "revision"
     }
   ],
   "origen": {
     "archivo": "01_plan/encargo_s07.json",
     "cadena": {
       "S01": {
-        "estado": "borrador",
-        "firmado": false
+        "estado": "firmado",
+        "firmado": true
       },
       "S02": {
-        "estado": "borrador",
-        "firmado": false
+        "estado": "firmado",
+        "firmado": true
       },
       "S03": {
-        "estado": "borrador",
-        "firmado": false
+        "estado": "firmado",
+        "firmado": true
       },
       "S04": {
-        "estado": "borrador",
-        "firmado": false
+        "estado": "firmado",
+        "firmado": true
       },
       "S05": {
-        "estado": "borrador",
-        "firmado": false
+        "estado": "firmado",
+        "firmado": true
       },
       "S06": {
-        "estado": "borrador",
-        "firmado": false
+        "estado": "firmado",
+        "firmado": true
       }
     },
-    "entrega_sha256": "3c17765c739db2a7ad4d58232940a58aaa7ee9802e3e86a7db94d4e9801e3f8a",
-    "estado": "borrador",
+    "entrega_sha256": "fcce8217234b9788d86ae76d1b3156716efaf7502cffc17355f1d8985d4e0b97",
+    "estado": "revisado",
     "firmado": false,
     "integro": true,
-    "sha256": "21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf"
+    "sha256": "66f07cdf0ed12810432cf9eef1b67b57d72199f07fc7d3f83d7e66d2feab7240"
   },
   "producto": "S08 — Las dos frases",
   "version_esquema": "1"

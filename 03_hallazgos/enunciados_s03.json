@@ -1,23 +1,27 @@
 {
-  "avisos": [
-    "El enunciado se basa en un registro no firmado."
-  ],
+  "avisos": [],
   "enunciados": [],
-  "estado_aprobacion": "borrador",
+  "estado_aprobacion": "revisado",
   "historial": [
     {
       "autor": "C4A (propuesta de la herramienta)",
       "fecha": "2026-10-27T02:12:09Z",
       "motivo": "Propuesta de enunciados a partir de la entrega vigente de S02.",
       "tipo": "propuesta"
+    },
+    {
+      "autor": "Cristóbal Herrera",
+      "fecha": "2026-11-02T22:08:55Z",
+      "motivo": "Revisado sin evidencia aportada; todo queda no consta",
+      "tipo": "revision"
     }
   ],
   "origen": {
     "archivo": "02_evidencia/registro_s02.json",
-    "entrega_sha256": "092f18abc26343afc673a1a50975d35d5c3afab20761657b493d72b64ae3abc1",
-    "estado": "sin firma",
-    "firmado": false,
-    "sha256": "810db8b8afab348649a8b9b5265f1d07c10f3c03c19c0c5c6c37c7723d086394"
+    "entrega_sha256": "ad4bb4c7a1e92ae8552e9efea58961db67b5c674451276ef165b7d60a379c4b0",
+    "estado": "firmado",
+    "firmado": true,
+    "sha256": "1fd0ab36a0b7b22b57fbdf03d85dcde82b60fd038b08c9090d9a4e320b5e9b6d"
   },
   "producto": "S03 — El enunciado",
   "vacios": [

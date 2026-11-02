@@ -1,48 +1,41 @@
 {
-  "avisos": [
-    "La entrega S01 no está firmada (borrador): el encargo deriva de un producto que el auditor aún no aprueba.",
-    "La entrega S02 no está firmada (borrador): el encargo deriva de un producto que el auditor aún no aprueba.",
-    "La entrega S03 no está firmada (borrador): el encargo deriva de un producto que el auditor aún no aprueba.",
-    "La entrega S04 no está firmada (borrador): el encargo deriva de un producto que el auditor aún no aprueba.",
-    "La entrega S05 no está firmada (borrador): el encargo deriva de un producto que el auditor aún no aprueba.",
-    "La entrega S06 no está firmada (borrador): el encargo deriva de un producto que el auditor aún no aprueba."
-  ],
+  "avisos": [],
   "cadena": {
     "S01": {
       "archivo": "scope/alcance_s01.json",
-      "estado": "borrador",
-      "firmado": false,
-      "sha256": "0cb39a0a26ef03cf63c3b4c058be32c73b8fde695b5e69a55f2558757b60757d"
+      "estado": "firmado",
+      "firmado": true,
+      "sha256": "485e6eb75b551ab286315b2b1f73588a0421f43d29d546baf5cf7c484ee26574"
     },
     "S02": {
       "archivo": "02_evidencia/registro_s02.json",
-      "estado": "borrador",
-      "firmado": false,
-      "sha256": "e2152c749e92d6c80efb2743271cdb5f241403cee0bbf4e949c14dc92319ac15"
+      "estado": "firmado",
+      "firmado": true,
+      "sha256": "1fd0ab36a0b7b22b57fbdf03d85dcde82b60fd038b08c9090d9a4e320b5e9b6d"
     },
     "S03": {
       "archivo": "03_hallazgos/enunciados_s03.json",
-      "estado": "borrador",
-      "firmado": false,
-      "sha256": "d2b7aff468351a606d6f64082493b57e75d47592c3180093e758e16852e7ad5d"
+      "estado": "firmado",
+      "firmado": true,
+      "sha256": "6c7c15c15911749306a9bb7b0bf07bea8ab989ce66acda9f083808053fd6c7c4"
     },
     "S04": {
       "archivo": "03_hallazgos/citas_s04.json",
-      "estado": "borrador",
-      "firmado": false,
-      "sha256": "09b325a0385585fc0641082eca0cffd626fab374a0e739b1d9c25a41f43417a0"
+      "estado": "firmado",
+      "firmado": true,
+      "sha256": "3ed60f8888885aa52c530696d9cad68d7f8fd4092327399b76907fd071c2504e"
     },
     "S05": {
       "archivo": "03_hallazgos/perfil_s05.json",
-      "estado": "borrador",
-      "firmado": false,
-      "sha256": "3f9928bc412dfc687fdddd6ed0d3ec35f10c6361588775e2f62fda8c83b78260"
+      "estado": "firmado",
+      "firmado": true,
+      "sha256": "5a7a909ce283136b97ccc6240a53f1c8095c479ec7776fe82b7e6941481a97ff"
     },
     "S06": {
       "archivo": "03_hallazgos/lista_s06.json",
-      "estado": "borrador",
-      "firmado": false,
-      "sha256": "77a77ff8b7fd0e66df4bdeef8b00390c3c6277338798b63085f62f5e33c8f274"
+      "estado": "firmado",
+      "firmado": true,
+      "sha256": "131e2d4c5bed27bd5a597908dc497f71a52fb95fa4320fe9107e9e8f17eb9457"
     }
   },
   "contados": {
@@ -53,13 +46,37 @@
     "pasos": 13,
     "repetibles": 5
   },
-  "estado_aprobacion": "borrador",
+  "estado_aprobacion": "revisado",
   "historial": [
     {
       "autor": "C4A (propuesta de la herramienta)",
       "fecha": "2026-11-02T21:18:09Z",
       "motivo": "Propuesta del encargo a partir de la cadena vigente S01–S06.",
       "tipo": "propuesta"
+    },
+    {
+      "anterior": {
+        "S01": "0cb39a0a26ef03cf63c3b4c058be32c73b8fde695b5e69a55f2558757b60757d",
+        "S02": "e2152c749e92d6c80efb2743271cdb5f241403cee0bbf4e949c14dc92319ac15",
+        "S03": "d2b7aff468351a606d6f64082493b57e75d47592c3180093e758e16852e7ad5d",
+        "S04": "09b325a0385585fc0641082eca0cffd626fab374a0e739b1d9c25a41f43417a0",
+        "S05": "3f9928bc412dfc687fdddd6ed0d3ec35f10c6361588775e2f62fda8c83b78260",
+        "S06": "77a77ff8b7fd0e66df4bdeef8b00390c3c6277338798b63085f62f5e33c8f274"
+      },
+      "autor": "Cristóbal Herrera",
+      "condiciones_resueltas": [],
+      "fecha": "2026-11-02T22:09:14Z",
+      "motivo": "Revisado sin evidencia aportada; todo queda no consta",
+      "nuevo": {
+        "S01": "485e6eb75b551ab286315b2b1f73588a0421f43d29d546baf5cf7c484ee26574",
+        "S02": "1fd0ab36a0b7b22b57fbdf03d85dcde82b60fd038b08c9090d9a4e320b5e9b6d",
+        "S03": "6c7c15c15911749306a9bb7b0bf07bea8ab989ce66acda9f083808053fd6c7c4",
+        "S04": "3ed60f8888885aa52c530696d9cad68d7f8fd4092327399b76907fd071c2504e",
+        "S05": "5a7a909ce283136b97ccc6240a53f1c8095c479ec7776fe82b7e6941481a97ff",
+        "S06": "131e2d4c5bed27bd5a597908dc497f71a52fb95fa4320fe9107e9e8f17eb9457"
+      },
+      "retirados": [],
+      "tipo": "actualizacion_origen"
     }
   ],
   "nota": "Este encargo no abre ni transporta la autorización: la corrida que repite verifica scope/autorizacion.md firmada y con ventana vigente antes de cualquier paso técnico.",
@@ -72,7 +89,7 @@
       "dominio": null,
       "entrada": "scope/alcance.md y scope/autorizacion.md",
       "estado_aprobacion": "borrador",
-      "huella_origen": "0cb39a0a26ef03cf63c3b4c058be32c73b8fde695b5e69a55f2558757b60757d",
+      "huella_origen": "485e6eb75b551ab286315b2b1f73588a0421f43d29d546baf5cf7c484ee26574",
       "id": "E-156d138e1e",
       "marcas": [],
       "repetibilidad": "inmediata",
@@ -99,7 +116,7 @@
       },
       "entrada": "evidencia técnica, solo con la compuerta vigente del dominio",
       "estado_aprobacion": "borrador",
-      "huella_origen": "e2152c749e92d6c80efb2743271cdb5f241403cee0bbf4e949c14dc92319ac15",
+      "huella_origen": "1fd0ab36a0b7b22b57fbdf03d85dcde82b60fd038b08c9090d9a4e320b5e9b6d",
       "id": "E-3601ef79e8",
       "marcas": [],
       "repetibilidad": "condicionada",
@@ -126,7 +143,7 @@
       },
       "entrada": "evidencia documental del dominio",
       "estado_aprobacion": "borrador",
-      "huella_origen": "e2152c749e92d6c80efb2743271cdb5f241403cee0bbf4e949c14dc92319ac15",
+      "huella_origen": "1fd0ab36a0b7b22b57fbdf03d85dcde82b60fd038b08c9090d9a4e320b5e9b6d",
       "id": "E-3adad4e8ef",
       "marcas": [],
       "repetibilidad": "condicionada",
@@ -153,7 +170,7 @@
       },
       "entrada": "evidencia técnica, solo con la compuerta vigente del dominio",
       "estado_aprobacion": "borrador",
-      "huella_origen": "e2152c749e92d6c80efb2743271cdb5f241403cee0bbf4e949c14dc92319ac15",
+      "huella_origen": "1fd0ab36a0b7b22b57fbdf03d85dcde82b60fd038b08c9090d9a4e320b5e9b6d",
       "id": "E-5f0f370a56",
       "marcas": [],
       "repetibilidad": "condicionada",
@@ -180,7 +197,7 @@
       },
       "entrada": "evidencia técnica, solo con la compuerta vigente del dominio",
       "estado_aprobacion": "borrador",
-      "huella_origen": "e2152c749e92d6c80efb2743271cdb5f241403cee0bbf4e949c14dc92319ac15",
+      "huella_origen": "1fd0ab36a0b7b22b57fbdf03d85dcde82b60fd038b08c9090d9a4e320b5e9b6d",
       "id": "E-72e88053a9",
       "marcas": [],
       "repetibilidad": "condicionada",
@@ -207,7 +224,7 @@
       },
       "entrada": "evidencia técnica, solo con la compuerta vigente del dominio",
       "estado_aprobacion": "borrador",
-      "huella_origen": "e2152c749e92d6c80efb2743271cdb5f241403cee0bbf4e949c14dc92319ac15",
+      "huella_origen": "1fd0ab36a0b7b22b57fbdf03d85dcde82b60fd038b08c9090d9a4e320b5e9b6d",
       "id": "E-769783a840",
       "marcas": [],
       "repetibilidad": "condicionada",
@@ -234,7 +251,7 @@
       },
       "entrada": "evidencia técnica, solo con la compuerta vigente del dominio",
       "estado_aprobacion": "borrador",
-      "huella_origen": "e2152c749e92d6c80efb2743271cdb5f241403cee0bbf4e949c14dc92319ac15",
+      "huella_origen": "1fd0ab36a0b7b22b57fbdf03d85dcde82b60fd038b08c9090d9a4e320b5e9b6d",
       "id": "E-a46e8ca5f5",
       "marcas": [],
       "repetibilidad": "condicionada",
@@ -261,7 +278,7 @@
       },
       "entrada": "evidencia técnica, solo con la compuerta vigente del dominio",
       "estado_aprobacion": "borrador",
-      "huella_origen": "e2152c749e92d6c80efb2743271cdb5f241403cee0bbf4e949c14dc92319ac15",
+      "huella_origen": "1fd0ab36a0b7b22b57fbdf03d85dcde82b60fd038b08c9090d9a4e320b5e9b6d",
       "id": "E-abdd19494a",
       "marcas": [],
       "repetibilidad": "condicionada",
@@ -288,7 +305,7 @@
       },
       "entrada": "evidencia técnica, solo con la compuerta vigente del dominio",
       "estado_aprobacion": "borrador",
-      "huella_origen": "e2152c749e92d6c80efb2743271cdb5f241403cee0bbf4e949c14dc92319ac15",
+      "huella_origen": "1fd0ab36a0b7b22b57fbdf03d85dcde82b60fd038b08c9090d9a4e320b5e9b6d",
       "id": "E-d1baeeb536",
       "marcas": [],
       "repetibilidad": "condicionada",
@@ -304,7 +321,7 @@
       "dominio": null,
       "entrada": "entrega de S02",
       "estado_aprobacion": "borrador",
-      "huella_origen": "d2b7aff468351a606d6f64082493b57e75d47592c3180093e758e16852e7ad5d",
+      "huella_origen": "6c7c15c15911749306a9bb7b0bf07bea8ab989ce66acda9f083808053fd6c7c4",
       "id": "E-dc14dfddbc",
       "marcas": [],
       "repetibilidad": "inmediata",
@@ -320,7 +337,7 @@
       "dominio": null,
       "entrada": "entrega de S03",
       "estado_aprobacion": "borrador",
-      "huella_origen": "09b325a0385585fc0641082eca0cffd626fab374a0e739b1d9c25a41f43417a0",
+      "huella_origen": "3ed60f8888885aa52c530696d9cad68d7f8fd4092327399b76907fd071c2504e",
       "id": "E-7b286b492d",
       "marcas": [],
       "repetibilidad": "inmediata",
@@ -336,7 +353,7 @@
       "dominio": null,
       "entrada": "entrega de S04",
       "estado_aprobacion": "borrador",
-      "huella_origen": "3f9928bc412dfc687fdddd6ed0d3ec35f10c6361588775e2f62fda8c83b78260",
+      "huella_origen": "5a7a909ce283136b97ccc6240a53f1c8095c479ec7776fe82b7e6941481a97ff",
       "id": "E-ad94c6997c",
       "marcas": [],
       "repetibilidad": "inmediata",
@@ -352,7 +369,7 @@
       "dominio": null,
       "entrada": "entrega de S05",
       "estado_aprobacion": "borrador",
-      "huella_origen": "77a77ff8b7fd0e66df4bdeef8b00390c3c6277338798b63085f62f5e33c8f274",
+      "huella_origen": "131e2d4c5bed27bd5a597908dc497f71a52fb95fa4320fe9107e9e8f17eb9457",
       "id": "E-8b50345b66",
       "marcas": [],
       "repetibilidad": "inmediata",

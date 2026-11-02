@@ -1,7 +1,5 @@
 {
   "avisos": [
-    "Cambió el perfil de origen (S05) desde la versión anterior de la lista.",
-    "La lista se basa en un perfil no firmado.",
     "Sin hechos ancla en el perfil: la herramienta no propone controles. Los candidatos desde el alcance quedan declarados y el auditor puede añadirlos a mano con fuente."
   ],
   "candidatos_alcance": [
@@ -114,7 +112,7 @@
     "marco": "CIS Controls",
     "version": "v8.1"
   },
-  "estado_aprobacion": "borrador",
+  "estado_aprobacion": "revisado",
   "filas": [],
   "historial": [
     {
@@ -122,14 +120,20 @@
       "fecha": "2026-10-27T02:12:11Z",
       "motivo": "Propuesta de controles CIS aplicables a partir del inventario y el perfil.",
       "tipo": "propuesta"
+    },
+    {
+      "autor": "Cristóbal Herrera",
+      "fecha": "2026-11-02T22:09:13Z",
+      "motivo": "Revisado sin evidencia aportada; todo queda no consta",
+      "tipo": "revision"
     }
   ],
   "origen": {
     "archivo": "03_hallazgos/perfil_s05.json",
-    "entrega_sha256": "1cd180bcdb17333ebeb7c9a683b8307c3d18f2a2d2ed84201bbe585e9276cffa",
-    "estado": "sin firma",
-    "firmado": false,
-    "sha256": "3f9928bc412dfc687fdddd6ed0d3ec35f10c6361588775e2f62fda8c83b78260"
+    "entrega_sha256": "79565e660729a3ddec439953bddc2c4abad6f1931f6495b5ffc844ebd709ae22",
+    "estado": "firmado",
+    "firmado": true,
+    "sha256": "5a7a909ce283136b97ccc6240a53f1c8095c479ec7776fe82b7e6941481a97ff"
   },
   "producto": "S06 — La lista",
   "vacios": [

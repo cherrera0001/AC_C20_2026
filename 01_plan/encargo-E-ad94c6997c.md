@@ -10,7 +10,7 @@
 - **Estado**: borrador (sin firma de aprobación)
 - **Entrada**: entrega de S04
 - **Salida esperada**: perfil por función con síntesis del auditor
-- **Huella de la entrega de origen**: `3f9928bc412dfc687fdddd6ed0d3ec35f10c6361588775e2f62fda8c83b78260`
+- **Huella de la entrega de origen**: `5a7a909ce283136b97ccc6240a53f1c8095c479ec7776fe82b7e6941481a97ff`
 
 ## Descripción
 

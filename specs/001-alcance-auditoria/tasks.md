@@ -148,7 +148,7 @@ responde lo esperado y cita la fila.
 - [X] T030 [P] Documentar el subcomando `alcance` en `platform/README.md` (uso, archivos que produce, que firmar no abre la compuerta)
 - [X] T031 [P] Registrar en `specs/001-alcance-auditoria/quickstart.md` el resultado de la validación de punta a punta (pasos 1 a 5)
 - [ ] T032 Acción humana: el auditor mide SC-003 (minutos para identificar los pendientes en `scope/alcance_s01.md`) y SC-008 (recorre filas hasta su sección de origen) y lo registra en `specs/001-alcance-auditoria/checklists/alcance.md` → Notes
-- [ ] T033 Acción humana: el auditor corrige las filas pendientes que pueda resolver y firma el alcance con `alcance firmar` (FR-012). La herramienta no lo hace por él
+- [X] T033 Acción humana: el auditor corrige las filas pendientes que pueda resolver y firma el alcance con `alcance firmar` (FR-012). La herramienta no lo hace por él — **Hecho 2026-11-02 por el auditor Cristóbal Herrera** (firmó con la justificación «Revisado sin evidencia aportada; todo queda no consta»; la cadena verifica).
 
 ---
 

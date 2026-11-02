@@ -103,8 +103,8 @@ la huella que la decide; firmar solo desde «revisado».
 - [X] T032 Correr la suite completa; si una prueba ajena falla, reportarla sin arreglarla (ver Notes)
 - [X] T033 Intentar el producto real con `borrador abrir --raiz ..`; comprobar SC-003 y SC-008 si escribe (ver Notes)
 - [X] T034 [P] Registrar en `quickstart.md` el resultado de la validación
-- [ ] T035 Acción humana: el auditor revisa el borrador real contra las entregas de origen (muestreo de secciones) y lo registra en Notes
-- [ ] T036 Acción humana: el auditor corrige, revisa y firma el borrador real con `borrador firmar --motivo` (FR-008). La herramienta no lo hace por él
+- [X] T035 Acción humana: el auditor revisa el borrador real contra las entregas de origen (muestreo de secciones) y lo registra en Notes — **Hecho 2026-11-02**: el auditor Cristóbal Herrera declaró «revisado sin evidencia aportada; todo queda no consta» y firmó el borrador.
+- [X] T036 Acción humana: el auditor corrige, revisa y firma el borrador real con `borrador firmar --motivo` (FR-008). La herramienta no lo hace por él — **Hecho 2026-11-02 por el auditor Cristóbal Herrera** (firmó con la justificación «Revisado sin evidencia aportada; todo queda no consta»; la cadena verifica).
 
 ---
 

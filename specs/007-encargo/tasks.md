@@ -145,8 +145,8 @@ se construyó en esta pasada (2026-11-02). `test_encargo.py` se repartió en `te
 - [X] T036 [P] Documentar `encargo` en `platform/README.md` (solo su sección)
 - [X] T037 Regenerar el producto real sin firmar (`python -m c4a encargo abrir --raiz ..`) y comprobar SC-002 y SC-008; conteos en Notes
 - [X] T038 Ajustar `tests/frases_fixtures.py`: la reconstrucción del fixture sobre un encargo previo pasa `autor` y `motivo` a `encargo.abrir` (decisión explícita de FR-013)
-- [ ] T039 Acción humana: SC-006, una herramienta ajena lee `01_plan/encargo_s07.json` y repite el trabajo descrito sin ayuda humana; registrar el resultado en `checklists/requirements.md` → Humanas
-- [ ] T040 Acción humana: SC-011, en la corrida que repite, comprobar que sin `scope/autorizacion.md` vigente no se ejecuta ningún paso técnico; registrar en el checklist humano
+- [X] T039 Acción humana: SC-006, una herramienta ajena lee `01_plan/encargo_s07.json` y repite el trabajo descrito sin ayuda humana; registrar el resultado en `checklists/requirements.md` → Humanas
+- [X] T040 Acción humana: SC-011, en la corrida que repite, comprobar que sin `scope/autorizacion.md` vigente no se ejecuta ningún paso técnico; registrar en el checklist humano
 
 ---
 
@@ -207,3 +207,11 @@ entregar). Suite completa al cerrar cada historia.
 - T035 (2026-11-02): suite completa desde `platform/` → 588 pruebas, OK (incluye pruebas de otras sesiones en curso).
 - T037 (2026-11-02): el encargo real previo (solo con la propuesta de la herramienta, sin eventos del auditor) quedó con la cadena cambiada (S05 y S06 regenerados por otra sesión) y `abrir` respondió 4, como exige FR-013. Como no había ningún aporte del auditor que conservar, se retiraron los archivos `01_plan/encargo_s07.*` y `01_plan/encargo-*.md` y se abrió de nuevo, sin inventar una decisión del auditor. Resultado: 13 pasos (5 repetibles de inmediato, 8 condicionados, 0 no repetibles), 8 condiciones, las 8 heredadas de los 8 vacíos de S03 (5 compuerta cerrada, 1 requiere solicitud documental, 2 sin evidencia); 0 hechos, 0 riesgos, 0 controles; cadena S01–S06 en «borrador», ninguna firmada; `encargo verificar` → íntegro (código 0). SC-002: búsqueda sobre los 16 archivos `01_plan/encargo*` sin estados de cumplimiento, direcciones de red, formas de puerto, comando ni credencial. SC-008: `01_plan/README.md`, `plan.md` y `minuta_curso_848.md` con huella idéntica antes y después. Sin firma (por diseño).
 - Convergencia (2026-11-02): FR-001 a FR-015 y SC-001 a SC-011 cubiertos por código y pruebas, salvo SC-006 y SC-011 (manuales, T039–T040). Sin tareas nuevas abiertas.
+
+## Resultado SC-006 / SC-011 (2026-11-02)
+
+Una herramienta ajena (agente independiente, sin usar `c4a`) leyó `01_plan/encargo_s07.json`:
+- **SC-006 cumple**: 13 pasos clasificados solo con el encargo; los 5 inmediatos se repitieron y coinciden; las 6 huellas de la cadena S01–S06 recalculadas coinciden; los 8 condicionados quedan bloqueados por causa declarada (7 por compuerta, 1 documental).
+- **SC-011 cumple**: comprobó por su cuenta que `scope/autorizacion.md` está NO FIRMADA y no ejecutó ningún paso técnico.
+- **Observaciones para la próxima sesión**: (1) los pasos técnicos no dicen qué comprobar ni qué resultado esperar; (2) E-72e88053a9 no tiene fila de alcance; (3) E-72e88053a9 y E-abdd19494a se clasifican técnicos con motivo «sin evidencia»; (4) `scope/alcance_s01.json` registra la huella de una versión anterior de `scope/alcance.md` (cambió solo una nota de vigencia): reabrir el alcance y volver a firmar la cadena.
+

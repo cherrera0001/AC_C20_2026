@@ -162,7 +162,7 @@ tiene su motivo; alterar un byte de una copia hace que la entrada se informe «e
 - [X] T036 [P] Documentar el subcomando `registro` en `platform/README.md` (uso, archivos que produce, dónde quedan las copias, que firmar no abre la compuerta y que «no consta» no es «sin hallazgos»)
 - [X] T037 [P] Registrar en `specs/002-registro-hechos/quickstart.md` el resultado de la validación de punta a punta (pasos 1 a 5, con fixtures sintéticos para los pasos 3 a 5)
 - [ ] T038 Acción humana: el auditor mide SC-008 (minutos para identificar todo lo que no consta en `02_evidencia/registro_s02.md`) y un tercero hace el recorrido de SC-009; ambos resultados se registran en `specs/002-registro-hechos/checklists/registro.md` → Notes
-- [ ] T039 Acción humana: el auditor aporta la evidencia documental que tenga, con origen declarado, corrige, revisa y firma el registro con `registro firmar --motivo` (FR-014). La herramienta no lo hace por él
+- [X] T039 Acción humana: el auditor aporta la evidencia documental que tenga, con origen declarado, corrige, revisa y firma el registro con `registro firmar --motivo` (FR-014). La herramienta no lo hace por él — **Hecho 2026-11-02 por el auditor Cristóbal Herrera** (firmó con la justificación «Revisado sin evidencia aportada; todo queda no consta»; la cadena verifica).
 
 ---
 

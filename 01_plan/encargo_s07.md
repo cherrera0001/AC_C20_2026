@@ -1,12 +1,12 @@
-# El encargo (S07) — borrador
+# El encargo (S07) — revisado
 
 > Producto de la herramienta C4A. Trabajo escrito para que una herramienta lo repita.
 > El encargo describe trabajo para repetir, sin firmar: no es una evaluación hecha ni un dictamen.
 > Este encargo no abre ni transporta la autorización: la corrida que repite verifica scope/autorizacion.md firmada y con ventana vigente antes de cualquier paso técnico.
 
-- **Estado**: borrador (sin firma de aprobación, por diseño de la guía S07)
-- **Huella SHA-256 de `01_plan/encargo_s07.json`**: `21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf`
-- **Autoría de la última escritura**: C4A (propuesta de la herramienta), 2026-11-02T21:18:09Z
+- **Estado**: revisado (sin firma de aprobación, por diseño de la guía S07)
+- **Huella SHA-256 de `01_plan/encargo_s07.json`**: `66f07cdf0ed12810432cf9eef1b67b57d72199f07fc7d3f83d7e66d2feab7240`
+- **Autoría de la última escritura**: Cristóbal Herrera, 2026-11-02T22:09:14Z
 - **Integridad**: registrada en `01_plan/encargo_s07.integridad.json` (JSON, esta vista y cada ficha); se comprueba con «encargo verificar».
 
 ## Resumen
@@ -18,12 +18,12 @@
 
 | Sprint | Archivo | SHA-256 | Estado | Firmado |
 |---|---|---|---|---|
-| S01 | `scope/alcance_s01.json` | `0cb39a0a26ef03cf63c3b4c058be32c73b8fde695b5e69a55f2558757b60757d` | borrador | no |
-| S02 | `02_evidencia/registro_s02.json` | `e2152c749e92d6c80efb2743271cdb5f241403cee0bbf4e949c14dc92319ac15` | borrador | no |
-| S03 | `03_hallazgos/enunciados_s03.json` | `d2b7aff468351a606d6f64082493b57e75d47592c3180093e758e16852e7ad5d` | borrador | no |
-| S04 | `03_hallazgos/citas_s04.json` | `09b325a0385585fc0641082eca0cffd626fab374a0e739b1d9c25a41f43417a0` | borrador | no |
-| S05 | `03_hallazgos/perfil_s05.json` | `3f9928bc412dfc687fdddd6ed0d3ec35f10c6361588775e2f62fda8c83b78260` | borrador | no |
-| S06 | `03_hallazgos/lista_s06.json` | `77a77ff8b7fd0e66df4bdeef8b00390c3c6277338798b63085f62f5e33c8f274` | borrador | no |
+| S01 | `scope/alcance_s01.json` | `485e6eb75b551ab286315b2b1f73588a0421f43d29d546baf5cf7c484ee26574` | firmado | sí |
+| S02 | `02_evidencia/registro_s02.json` | `1fd0ab36a0b7b22b57fbdf03d85dcde82b60fd038b08c9090d9a4e320b5e9b6d` | firmado | sí |
+| S03 | `03_hallazgos/enunciados_s03.json` | `6c7c15c15911749306a9bb7b0bf07bea8ab989ce66acda9f083808053fd6c7c4` | firmado | sí |
+| S04 | `03_hallazgos/citas_s04.json` | `3ed60f8888885aa52c530696d9cad68d7f8fd4092327399b76907fd071c2504e` | firmado | sí |
+| S05 | `03_hallazgos/perfil_s05.json` | `5a7a909ce283136b97ccc6240a53f1c8095c479ec7776fe82b7e6941481a97ff` | firmado | sí |
+| S06 | `03_hallazgos/lista_s06.json` | `131e2d4c5bed27bd5a597908dc497f71a52fb95fa4320fe9107e9e8f17eb9457` | firmado | sí |
 
 ## Pasos (13)
 
@@ -62,19 +62,11 @@
 
 Ninguno.
 
-## Historial (1)
+## Historial (2)
 
 | Fecha | Tipo | Autor | Paso | Nuevo | Motivo |
 |---|---|---|---|---|---|
 | 2026-11-02T21:18:09Z | propuesta | C4A (propuesta de la herramienta) | — | — | Propuesta del encargo a partir de la cadena vigente S01–S06. |
-
-## Avisos
-
-- La entrega S01 no está firmada (borrador): el encargo deriva de un producto que el auditor aún no aprueba.
-- La entrega S02 no está firmada (borrador): el encargo deriva de un producto que el auditor aún no aprueba.
-- La entrega S03 no está firmada (borrador): el encargo deriva de un producto que el auditor aún no aprueba.
-- La entrega S04 no está firmada (borrador): el encargo deriva de un producto que el auditor aún no aprueba.
-- La entrega S05 no está firmada (borrador): el encargo deriva de un producto que el auditor aún no aprueba.
-- La entrega S06 no está firmada (borrador): el encargo deriva de un producto que el auditor aún no aprueba.
+| 2026-11-02T22:09:14Z | actualizacion_origen | Cristóbal Herrera | — | cadena: S01, S02, S03, S04, S05, S06; 0 retirados; 0 condiciones resueltas | Revisado sin evidencia aportada; todo queda no consta |
 
 Este encargo no abre ni transporta la autorización: la corrida que repite verifica scope/autorizacion.md firmada y con ventana vigente antes de cualquier paso técnico.

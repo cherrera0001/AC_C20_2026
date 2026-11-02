@@ -1,12 +1,12 @@
-# El registro (S02) — borrador
+# El registro (S02) — firmado
 
 > Producto de la herramienta C4A. La herramienta propone; el auditor corrige y firma.
 > El registro anota hechos y vacíos: no contiene conclusiones sobre controles.
 
-- **Estado de aprobación**: borrador
-- **Huella SHA-256 de `02_evidencia/registro_s02.json`**: `810db8b8afab348649a8b9b5265f1d07c10f3c03c19c0c5c6c37c7723d086394`
-- **Firma**: sin firma
-- **Alcance de origen**: `scope/alcance_s01.json` · huella 0cb39a0a26ef03cf63c3b4c058be32c73b8fde695b5e69a55f2558757b60757d · **alcance no firmado**
+- **Estado de aprobación**: firmado
+- **Huella SHA-256 de `02_evidencia/registro_s02.json`**: `1fd0ab36a0b7b22b57fbdf03d85dcde82b60fd038b08c9090d9a4e320b5e9b6d`
+- **Firma**: Cristóbal Herrera, 2026-11-02T22:08:54Z (verificada contra los bytes guardados). Justificación: Revisado sin evidencia aportada; todo queda no consta
+- **Alcance de origen**: `scope/alcance_s01.json` · huella 485e6eb75b551ab286315b2b1f73588a0421f43d29d546baf5cf7c484ee26574 · firmado
 - **Compuerta de autorización**: cerrada (evaluada el 2026-10-22); la herramienta solo la lee.
 - **Resumen**: 8 entradas no constan · 0 hechos · 0 rechazos.
 
@@ -33,12 +33,14 @@ Ninguno.
 
 Ninguno.
 
-## Historial (0)
+## Historial (1)
 
-Sin eventos.
+| Fecha | Tipo | Autor | Entrada | Campo | Anterior | Nuevo | Motivo |
+|---|---|---|---|---|---|---|---|
+| 2026-11-02T22:08:54Z | revision | Cristóbal Herrera | — | — | — | — | Revisado sin evidencia aportada; todo queda no consta |
 
 ## Avisos
 
-- El registro se basa en un alcance no firmado.
+- Cambió el alcance, la firma del alcance desde la versión anterior del registro; entradas afectadas: ninguna fuera del alcance vigente.
 
 Firmar el registro no abre la compuerta de autorización.

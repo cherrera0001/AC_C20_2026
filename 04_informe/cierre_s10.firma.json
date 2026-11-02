@@ -1,0 +1,19 @@
+{
+  "archivo": "04_informe/cierre_s10.json",
+  "conclusiones_al_firmar": 1,
+  "conteos_al_firmar": {
+    "corregidos": 0,
+    "declarados": 0,
+    "entradas": 27,
+    "ilegibles": 0,
+    "no_verifican": 0,
+    "pendientes": 0,
+    "verifican": 27
+  },
+  "entradas_al_firmar": 27,
+  "fecha": "2026-11-02T22:09:41Z",
+  "firmante": "Cristóbal Herrera",
+  "motivo": "Revisado sin evidencia aportada; todo queda no consta",
+  "nota": "Firmar el cierre no publica ni entrega el informe: eso es decisión del dueño. Y no abre la compuerta de autorización.",
+  "sha256": "9be48e6f2ed97d4c77a646e58096a6a0b3bfb9f752f1741e55ac894e4ab8fd45"
+}

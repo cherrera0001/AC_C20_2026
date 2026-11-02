@@ -1,0 +1,11 @@
+{
+  "archivo": "04_informe/borrador_s09.json",
+  "enlaces_al_firmar": 27,
+  "fecha": "2026-11-02T22:09:27Z",
+  "firmante": "Cristóbal Herrera",
+  "motivo": "Revisado sin evidencia aportada; todo queda no consta",
+  "nota": "Firmar el borrador no abre la compuerta de autorización.",
+  "partes_no_consta_al_firmar": 5,
+  "secciones_al_firmar": 6,
+  "sha256": "b741634c5bdeabc2a5858dc21a25df672ad92797a0750b405c9f3836a8ff2996"
+}

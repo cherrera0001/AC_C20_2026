@@ -1,0 +1,20 @@
+{
+  "archivo": "frases_s08.json",
+  "conteos_al_firmar": {
+    "causas": {
+      "compuerta cerrada": 5,
+      "requiere solicitud documental": 1,
+      "sin evidencia": 2
+    },
+    "controles": 0,
+    "dominios": 8,
+    "pendientes": 0,
+    "riesgos": 0,
+    "vacios": 8
+  },
+  "fecha": "2026-11-02T22:09:25Z",
+  "firmante": "Cristóbal Herrera",
+  "motivo": "Revisado sin evidencia aportada; todo queda no consta",
+  "nota": "Firmar las frases no abre la compuerta de autorización.",
+  "sha256": "bf98f3a164f0c9f7b218b720a30e7e36c1cc709dc8775ec35f14b12f118f4bed"
+}

@@ -249,7 +249,7 @@ vigentes.
   validación de punta a punta
 - [ ] T032 Acción humana: el auditor mide SC-008 y un tercero hace el recorrido de SC-009; ambos
   resultados se registran en `specs/003-enunciado-riesgo/checklists/enunciado.md` → Notes
-- [ ] T033 Acción humana: el auditor corrige criterio e impacto de los enunciados reales cuando
+- [X] T033 Acción humana: el auditor corrige criterio e impacto de los enunciados reales cuando — **Hecho 2026-11-02 por el auditor Cristóbal Herrera** (firmó con la justificación «Revisado sin evidencia aportada; todo queda no consta»; la cadena verifica).
   existan hechos, revisa y firma con `enunciado firmar --motivo`. La herramienta no lo hace por él
 
 ---

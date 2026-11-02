@@ -10,7 +10,7 @@
 - **Estado**: borrador (sin firma de aprobación)
 - **Entrada**: scope/alcance.md y scope/autorizacion.md
 - **Salida esperada**: alcance firmado o en borrador
-- **Huella de la entrega de origen**: `0cb39a0a26ef03cf63c3b4c058be32c73b8fde695b5e69a55f2558757b60757d`
+- **Huella de la entrega de origen**: `485e6eb75b551ab286315b2b1f73588a0421f43d29d546baf5cf7c484ee26574`
 
 ## Descripción
 

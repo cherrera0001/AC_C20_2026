@@ -4,45 +4,46 @@
 > El borrador presenta el trabajo registrado y citado: no contiene conclusiones de cumplimiento ni responsables ni fechas inventados.
 > «No consta» quiere decir que la entrega de origen no trae material para esa parte: es trabajo pendiente, no un resultado favorable.
 
-- Estado: borrador · huella `0fa78cdc7528d95a18c3b223257c181cb932f2a3008abab9226d6d556577c574`
-- Verificación: sin firma
-- Origen: `04_informe/frases_s08.json` (huella `989cc41385b0a30ed321a5076e4d00746954e09dff4529200fcdc0ed39db7683`; S08 sin firmar)
+- Estado: firmado · huella `b741634c5bdeabc2a5858dc21a25df672ad92797a0750b405c9f3836a8ff2996`
+- Verificación: firmado
+- Origen: `04_informe/frases_s08.json` (huella `bf98f3a164f0c9f7b218b720a30e7e36c1cc709dc8775ec35f14b12f118f4bed`; S08 firmada)
 - Secciones: 6 (6 con material, 0 «no consta») · partes «no consta»: 5 · enlaces: 27 (0 evidencias, 0 referencias sin copia)
 
+- Aviso: Cambiaron las frases de origen (S08) desde la versión anterior del borrador.
 
 ## Estado de la cadena S01–S08
 
 | Sprint | Entrega | Estado | Huella |
 |---|---|---|---|
-| S01 | `scope/alcance_s01.json` | borrador | `0cb39a0a26ef03cf63c3b4c058be32c73b8fde695b5e69a55f2558757b60757d` |
-| S02 | `02_evidencia/registro_s02.json` | borrador | `e2152c749e92d6c80efb2743271cdb5f241403cee0bbf4e949c14dc92319ac15` |
-| S03 | `03_hallazgos/enunciados_s03.json` | borrador | `d2b7aff468351a606d6f64082493b57e75d47592c3180093e758e16852e7ad5d` |
-| S04 | `03_hallazgos/citas_s04.json` | borrador | `09b325a0385585fc0641082eca0cffd626fab374a0e739b1d9c25a41f43417a0` |
-| S05 | `03_hallazgos/perfil_s05.json` | borrador | `3f9928bc412dfc687fdddd6ed0d3ec35f10c6361588775e2f62fda8c83b78260` |
-| S06 | `03_hallazgos/lista_s06.json` | borrador | `77a77ff8b7fd0e66df4bdeef8b00390c3c6277338798b63085f62f5e33c8f274` |
-| S07 | `01_plan/encargo_s07.json` | borrador · íntegro | `21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf` |
-| S08 | `04_informe/frases_s08.json` | sin firma | `989cc41385b0a30ed321a5076e4d00746954e09dff4529200fcdc0ed39db7683` |
+| S01 | `scope/alcance_s01.json` | firmado | `485e6eb75b551ab286315b2b1f73588a0421f43d29d546baf5cf7c484ee26574` |
+| S02 | `02_evidencia/registro_s02.json` | firmado | `1fd0ab36a0b7b22b57fbdf03d85dcde82b60fd038b08c9090d9a4e320b5e9b6d` |
+| S03 | `03_hallazgos/enunciados_s03.json` | firmado | `6c7c15c15911749306a9bb7b0bf07bea8ab989ce66acda9f083808053fd6c7c4` |
+| S04 | `03_hallazgos/citas_s04.json` | firmado | `3ed60f8888885aa52c530696d9cad68d7f8fd4092327399b76907fd071c2504e` |
+| S05 | `03_hallazgos/perfil_s05.json` | firmado | `5a7a909ce283136b97ccc6240a53f1c8095c479ec7776fe82b7e6941481a97ff` |
+| S06 | `03_hallazgos/lista_s06.json` | firmado | `131e2d4c5bed27bd5a597908dc497f71a52fb95fa4320fe9107e9e8f17eb9457` |
+| S07 | `01_plan/encargo_s07.json` | revisado · íntegro | `66f07cdf0ed12810432cf9eef1b67b57d72199f07fc7d3f83d7e66d2feab7240` |
+| S08 | `04_informe/frases_s08.json` | firmado | `bf98f3a164f0c9f7b218b720a30e7e36c1cc709dc8775ec35f14b12f118f4bed` |
 
 ## 1. Encabezado
 
-_Origen: S01 (alcance) · `scope/alcance_s01.json` (`0cb39a0a26ef03cf63c3b4c058be32c73b8fde695b5e69a55f2558757b60757d`) · estado: borrador_
+_Origen: S01 (alcance) · `scope/alcance_s01.json` (`485e6eb75b551ab286315b2b1f73588a0421f43d29d546baf5cf7c484ee26574`) · estado: borrador_
 
 Informe de cierre — Comercial Andes Sur SpA
 
 Activo auditado: Metasploitable2.
-Alcance: `scope/alcance_s01.json` (huella `0cb39a0a26ef03cf63c3b4c058be32c73b8fde695b5e69a55f2558757b60757d`).
+Alcance: `scope/alcance_s01.json` (huella `485e6eb75b551ab286315b2b1f73588a0421f43d29d546baf5cf7c484ee26574`).
 Cliente: Comercial Andes Sur SpA.
 Cadena de productos: S01–S08, con su huella y estado de firma en el anexo de trazabilidad.
 
 ## 2. Resumen para la gerencia
 
-_Origen: S08 (frase de gerencia) · `04_informe/frases_s08.json` (`989cc41385b0a30ed321a5076e4d00746954e09dff4529200fcdc0ed39db7683`) · estado: borrador_
+_Origen: S08 (frase de gerencia) · `04_informe/frases_s08.json` (`bf98f3a164f0c9f7b218b720a30e7e36c1cc709dc8775ec35f14b12f118f4bed`) · estado: borrador_
 
 En la revisión de Metasploitable2 no se enunciaron riesgos sobre lo verificado; eso no significa ausencia de problemas: solo describe lo que se pudo verificar. Quedan 8 vacíos por verificar en 8 áreas (5 pendientes de autorización, 1 pendiente de documentación, 2 sin evidencia aportada): es trabajo pendiente, no un resultado favorable. La lectura se organizó con las seis funciones del NIST CSF 2.0 y se proponen 0 medidas de protección aplicables (0 pendientes de confirmar). El detalle técnico y lo que falta para quien corrige van en la parte técnica del informe.
 
 ## 3. Desarrollo
 
-_Origen: S03–S06 (enunciado, cita, perfil, lista) · `03_hallazgos/enunciados_s03.json` (`d2b7aff468351a606d6f64082493b57e75d47592c3180093e758e16852e7ad5d`) · `03_hallazgos/citas_s04.json` (`09b325a0385585fc0641082eca0cffd626fab374a0e739b1d9c25a41f43417a0`) · `03_hallazgos/perfil_s05.json` (`3f9928bc412dfc687fdddd6ed0d3ec35f10c6361588775e2f62fda8c83b78260`) · `03_hallazgos/lista_s06.json` (`77a77ff8b7fd0e66df4bdeef8b00390c3c6277338798b63085f62f5e33c8f274`) · estado: borrador_
+_Origen: S03–S06 (enunciado, cita, perfil, lista) · `03_hallazgos/enunciados_s03.json` (`6c7c15c15911749306a9bb7b0bf07bea8ab989ce66acda9f083808053fd6c7c4`) · `03_hallazgos/citas_s04.json` (`3ed60f8888885aa52c530696d9cad68d7f8fd4092327399b76907fd071c2504e`) · `03_hallazgos/perfil_s05.json` (`5a7a909ce283136b97ccc6240a53f1c8095c479ec7776fe82b7e6941481a97ff`) · `03_hallazgos/lista_s06.json` (`131e2d4c5bed27bd5a597908dc497f71a52fb95fa4320fe9107e9e8f17eb9457`) · estado: borrador_
 
 Riesgos citados (0):
 - «No consta»: la entrega no trae riesgos citados.
@@ -60,9 +61,9 @@ Controles CIS v8.1 propuestos (0, 0 pendientes de confirmar o documentales):
 
 ## 4. Acciones sugeridas para quien corrige
 
-_Origen: S08 (frase técnica) y S07 (condiciones) · `04_informe/frases_s08.json` (`989cc41385b0a30ed321a5076e4d00746954e09dff4529200fcdc0ed39db7683`) · `01_plan/encargo_s07.json` (`21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf`) · estado: borrador_
+_Origen: S08 (frase técnica) y S07 (condiciones) · `04_informe/frases_s08.json` (`bf98f3a164f0c9f7b218b720a30e7e36c1cc709dc8775ec35f14b12f118f4bed`) · `01_plan/encargo_s07.json` (`66f07cdf0ed12810432cf9eef1b67b57d72199f07fc7d3f83d7e66d2feab7240`) · estado: borrador_
 
-Resultado técnico de la revisión de Metasploitable2. Encargo de origen: 01_plan/encargo_s07.json (huella 21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf).
+Resultado técnico de la revisión de Metasploitable2. Encargo de origen: 01_plan/encargo_s07.json (huella 66f07cdf0ed12810432cf9eef1b67b57d72199f07fc7d3f83d7e66d2feab7240).
 
 Riesgos enunciados: no se enunciaron riesgos sobre lo verificado (sin fichas de riesgo).
 Citas con marco y versión: 0; funciones del perfil con material: 0 de 6.
@@ -97,7 +98,7 @@ Acciones sugeridas para quien corrige (sin responsables ni fechas: los define qu
 
 ## 5. Vacíos declarados
 
-_Origen: S07 (resumen del encargo) y S04 (vacíos heredados) · `01_plan/encargo_s07.json` (`21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf`) · `03_hallazgos/citas_s04.json` (`09b325a0385585fc0641082eca0cffd626fab374a0e739b1d9c25a41f43417a0`) · estado: borrador_
+_Origen: S07 (resumen del encargo) y S04 (vacíos heredados) · `01_plan/encargo_s07.json` (`66f07cdf0ed12810432cf9eef1b67b57d72199f07fc7d3f83d7e66d2feab7240`) · `03_hallazgos/citas_s04.json` (`3ed60f8888885aa52c530696d9cad68d7f8fd4092327399b76907fd071c2504e`) · estado: borrador_
 
 Vacíos declarados: 8.
 Causas: compuerta cerrada; requiere solicitud documental; sin evidencia.
@@ -122,17 +123,17 @@ Secciones con material: 6 de 6; secciones «no consta»: 0.
 
 ## 6. Anexo de trazabilidad
 
-_Origen: S01–S08 · `scope/alcance_s01.json` (`0cb39a0a26ef03cf63c3b4c058be32c73b8fde695b5e69a55f2558757b60757d`) · `02_evidencia/registro_s02.json` (`e2152c749e92d6c80efb2743271cdb5f241403cee0bbf4e949c14dc92319ac15`) · `03_hallazgos/enunciados_s03.json` (`d2b7aff468351a606d6f64082493b57e75d47592c3180093e758e16852e7ad5d`) · `03_hallazgos/citas_s04.json` (`09b325a0385585fc0641082eca0cffd626fab374a0e739b1d9c25a41f43417a0`) · `03_hallazgos/perfil_s05.json` (`3f9928bc412dfc687fdddd6ed0d3ec35f10c6361588775e2f62fda8c83b78260`) · `03_hallazgos/lista_s06.json` (`77a77ff8b7fd0e66df4bdeef8b00390c3c6277338798b63085f62f5e33c8f274`) · `01_plan/encargo_s07.json` (`21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf`) · `04_informe/frases_s08.json` (`989cc41385b0a30ed321a5076e4d00746954e09dff4529200fcdc0ed39db7683`) · estado: borrador_
+_Origen: S01–S08 · `scope/alcance_s01.json` (`485e6eb75b551ab286315b2b1f73588a0421f43d29d546baf5cf7c484ee26574`) · `02_evidencia/registro_s02.json` (`1fd0ab36a0b7b22b57fbdf03d85dcde82b60fd038b08c9090d9a4e320b5e9b6d`) · `03_hallazgos/enunciados_s03.json` (`6c7c15c15911749306a9bb7b0bf07bea8ab989ce66acda9f083808053fd6c7c4`) · `03_hallazgos/citas_s04.json` (`3ed60f8888885aa52c530696d9cad68d7f8fd4092327399b76907fd071c2504e`) · `03_hallazgos/perfil_s05.json` (`5a7a909ce283136b97ccc6240a53f1c8095c479ec7776fe82b7e6941481a97ff`) · `03_hallazgos/lista_s06.json` (`131e2d4c5bed27bd5a597908dc497f71a52fb95fa4320fe9107e9e8f17eb9457`) · `01_plan/encargo_s07.json` (`66f07cdf0ed12810432cf9eef1b67b57d72199f07fc7d3f83d7e66d2feab7240`) · `04_informe/frases_s08.json` (`bf98f3a164f0c9f7b218b720a30e7e36c1cc709dc8775ec35f14b12f118f4bed`) · estado: borrador_
 
 Trazabilidad de las entregas de las que deriva este borrador (huellas SHA-256 sobre los bytes guardados y estado de firma):
-- S01 · `scope/alcance_s01.json` · `0cb39a0a26ef03cf63c3b4c058be32c73b8fde695b5e69a55f2558757b60757d` · estado: borrador
-- S02 · `02_evidencia/registro_s02.json` · `e2152c749e92d6c80efb2743271cdb5f241403cee0bbf4e949c14dc92319ac15` · estado: borrador
-- S03 · `03_hallazgos/enunciados_s03.json` · `d2b7aff468351a606d6f64082493b57e75d47592c3180093e758e16852e7ad5d` · estado: borrador
-- S04 · `03_hallazgos/citas_s04.json` · `09b325a0385585fc0641082eca0cffd626fab374a0e739b1d9c25a41f43417a0` · estado: borrador
-- S05 · `03_hallazgos/perfil_s05.json` · `3f9928bc412dfc687fdddd6ed0d3ec35f10c6361588775e2f62fda8c83b78260` · estado: borrador
-- S06 · `03_hallazgos/lista_s06.json` · `77a77ff8b7fd0e66df4bdeef8b00390c3c6277338798b63085f62f5e33c8f274` · estado: borrador
-- S07 · `01_plan/encargo_s07.json` · `21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf` · estado: borrador · íntegro
-- S08 · `04_informe/frases_s08.json` · `989cc41385b0a30ed321a5076e4d00746954e09dff4529200fcdc0ed39db7683` · estado: sin firma
+- S01 · `scope/alcance_s01.json` · `485e6eb75b551ab286315b2b1f73588a0421f43d29d546baf5cf7c484ee26574` · estado: firmado
+- S02 · `02_evidencia/registro_s02.json` · `1fd0ab36a0b7b22b57fbdf03d85dcde82b60fd038b08c9090d9a4e320b5e9b6d` · estado: firmado
+- S03 · `03_hallazgos/enunciados_s03.json` · `6c7c15c15911749306a9bb7b0bf07bea8ab989ce66acda9f083808053fd6c7c4` · estado: firmado
+- S04 · `03_hallazgos/citas_s04.json` · `3ed60f8888885aa52c530696d9cad68d7f8fd4092327399b76907fd071c2504e` · estado: firmado
+- S05 · `03_hallazgos/perfil_s05.json` · `5a7a909ce283136b97ccc6240a53f1c8095c479ec7776fe82b7e6941481a97ff` · estado: firmado
+- S06 · `03_hallazgos/lista_s06.json` · `131e2d4c5bed27bd5a597908dc497f71a52fb95fa4320fe9107e9e8f17eb9457` · estado: firmado
+- S07 · `01_plan/encargo_s07.json` · `66f07cdf0ed12810432cf9eef1b67b57d72199f07fc7d3f83d7e66d2feab7240` · estado: revisado · íntegro
+- S08 · `04_informe/frases_s08.json` · `bf98f3a164f0c9f7b218b720a30e7e36c1cc709dc8775ec35f14b12f118f4bed` · estado: firmado
 
 Cada afirmación del borrador queda enlazada a su ficha, a su evidencia y a su entrega en la tabla de enlaces del anexo.
 
@@ -140,36 +141,37 @@ Cada afirmación del borrador queda enlazada a su ficha, a su evidencia y a su e
 
 | Enlace | Sección | Afirmación | Ficha o evidencia | Huella esperada | Entrega | Nota |
 |---|---|---|---|---|---|---|
-| `V-29d9ebd8fc` | encabezado | El alcance del ejercicio es el declarado y firmado en S01 | `scope/alcance_s01.md` | `8b4c66aa012b298f009e8a74b38ed9d5d9ae760b54ae59aa2b277fceadc2b55f` | `scope/alcance_s01.json` | — |
-| `V-068e2ecfef` | resumen | El resumen para la gerencia es la frase de gerencia de S08 | `04_informe/frase-gerencia.md` | `64cd35a19521788283967a57daa0bc2f0b6362c28007c31cba2d1c6361f16c85` | `04_informe/frases_s08.json` | — |
-| `V-6f60d80ba0` | desarrollo | La función Gobernar del perfil recoge 0 riesgo(s) citado(s) | `03_hallazgos/perfil-gobernar.md` | `081fd6db04e4b9fc1f9589aeb68d86a88e74a27b7972ace31486879983306f61` | `03_hallazgos/perfil_s05.json` | — |
-| `V-a738ce9912` | desarrollo | La función Identificar del perfil recoge 0 riesgo(s) citado(s) | `03_hallazgos/perfil-identificar.md` | `bb269c2a9abef7ae73e37856d7345ff621a9eb15ccf231f2f398c12f23fa794c` | `03_hallazgos/perfil_s05.json` | — |
-| `V-0046bc1000` | desarrollo | La función Proteger del perfil recoge 0 riesgo(s) citado(s) | `03_hallazgos/perfil-proteger.md` | `076300df6a65a55a1768b6f7b0ca472ad57adab52bebce9d3f22775479afacaa` | `03_hallazgos/perfil_s05.json` | — |
-| `V-d923ccb278` | desarrollo | La función Detectar del perfil recoge 0 riesgo(s) citado(s) | `03_hallazgos/perfil-detectar.md` | `13c3e50052da54a8fd5cc15d362a3415f24f49f9a61dfdc9d14e39d94d09f6f8` | `03_hallazgos/perfil_s05.json` | — |
-| `V-39938f7541` | desarrollo | La función Responder del perfil recoge 0 riesgo(s) citado(s) | `03_hallazgos/perfil-responder.md` | `fe481a1112738bcd7afc161a3f00c3b0bc8a7d44f563aae53a44fe2c819c245a` | `03_hallazgos/perfil_s05.json` | — |
-| `V-31e025b7ee` | desarrollo | La función Recuperar del perfil recoge 0 riesgo(s) citado(s) | `03_hallazgos/perfil-recuperar.md` | `4afd3245e09a78973cd0f72177e65a77bb1007415070c0f60d47eb3e21a29bc2` | `03_hallazgos/perfil_s05.json` | — |
-| `V-cd29a65e6f` | acciones | La frase para quien corrige es la frase técnica de S08 | `04_informe/frase-tecnica.md` | `3ec48f7330f96c68e8e2e1fcff1502b26d32668122f647419b2c77e980139d5d` | `04_informe/frases_s08.json` | — |
-| `V-00e0cb5c7d` | acciones | El paso E-3601ef79e8 del encargo queda condicionado | `01_plan/encargo-E-3601ef79e8.md` | `da5a1878964f323e2840fd6469320d57166a4c6ba79da7d1452a950a90d06395` | `01_plan/encargo_s07.json` | — |
-| `V-2c72c307f3` | acciones | El paso E-3adad4e8ef del encargo queda condicionado | `01_plan/encargo-E-3adad4e8ef.md` | `8d8ffaec596b61580a88bd2bd3ef5196fb75b45ee5ed99ef2a84dc8cb06f940e` | `01_plan/encargo_s07.json` | — |
-| `V-cb4c732692` | acciones | El paso E-5f0f370a56 del encargo queda condicionado | `01_plan/encargo-E-5f0f370a56.md` | `5bac7f4912e58f1784aa57a7b23f3716fe56dffc925744de03a815509fc060b8` | `01_plan/encargo_s07.json` | — |
-| `V-55f18210cc` | acciones | El paso E-72e88053a9 del encargo queda condicionado | `01_plan/encargo-E-72e88053a9.md` | `cf28f88f5d37f2be4966e78bcdda8f640d4d6c6b110ee4137e6ef6aba771d932` | `01_plan/encargo_s07.json` | — |
-| `V-9258d74f25` | acciones | El paso E-769783a840 del encargo queda condicionado | `01_plan/encargo-E-769783a840.md` | `ad102531314275db815c89e30793372e329d7ed05abee6096e0e8ddb5acfb00d` | `01_plan/encargo_s07.json` | — |
-| `V-7df005ad28` | acciones | El paso E-a46e8ca5f5 del encargo queda condicionado | `01_plan/encargo-E-a46e8ca5f5.md` | `1e31cc3bf9f8909b4f2e515dc8fbba33495a561395e1efc294fc2d258740182c` | `01_plan/encargo_s07.json` | — |
-| `V-1ef75fce2d` | acciones | El paso E-abdd19494a del encargo queda condicionado | `01_plan/encargo-E-abdd19494a.md` | `e6ae96dbc912c7319fc0b3442b9b083ee813fc72c2370e339c6c844b59cf326f` | `01_plan/encargo_s07.json` | — |
-| `V-3e68b8ffa0` | acciones | El paso E-d1baeeb536 del encargo queda condicionado | `01_plan/encargo-E-d1baeeb536.md` | `5c45e900116bc87209249d02430c260c388cd20cad95f3f2e23c38f84088f7db` | `01_plan/encargo_s07.json` | — |
-| `V-9b7d82031c` | vacios | Los vacíos quedan escritos como condición en el encargo | `01_plan/encargo_s07.md` | `fffbd8085fd859dd3f0ceff18a5e3c6c9b80e040033420470830b3e6a2482670` | `01_plan/encargo_s07.json` | — |
-| `V-456c9b4840` | vacios | Los vacíos provienen del registro de hechos de S02 | `02_evidencia/registro_s02.md` | `401472821e0b5500eb3c33e08fb20d454bbb1a57da7ff66243c4186dc3433fba` | `02_evidencia/registro_s02.json` | — |
-| `V-9d8f339883` | anexo | La entrega S01 es la que cita este borrador | `scope/alcance_s01.json` | `0cb39a0a26ef03cf63c3b4c058be32c73b8fde695b5e69a55f2558757b60757d` | `scope/alcance_s01.json` | — |
-| `V-7a211c8b3f` | anexo | La entrega S02 es la que cita este borrador | `02_evidencia/registro_s02.json` | `e2152c749e92d6c80efb2743271cdb5f241403cee0bbf4e949c14dc92319ac15` | `02_evidencia/registro_s02.json` | — |
-| `V-4a3b61cae6` | anexo | La entrega S03 es la que cita este borrador | `03_hallazgos/enunciados_s03.json` | `d2b7aff468351a606d6f64082493b57e75d47592c3180093e758e16852e7ad5d` | `03_hallazgos/enunciados_s03.json` | — |
-| `V-12220625e1` | anexo | La entrega S04 es la que cita este borrador | `03_hallazgos/citas_s04.json` | `09b325a0385585fc0641082eca0cffd626fab374a0e739b1d9c25a41f43417a0` | `03_hallazgos/citas_s04.json` | — |
-| `V-2c0914c50f` | anexo | La entrega S05 es la que cita este borrador | `03_hallazgos/perfil_s05.json` | `3f9928bc412dfc687fdddd6ed0d3ec35f10c6361588775e2f62fda8c83b78260` | `03_hallazgos/perfil_s05.json` | — |
-| `V-acab49647c` | anexo | La entrega S06 es la que cita este borrador | `03_hallazgos/lista_s06.json` | `77a77ff8b7fd0e66df4bdeef8b00390c3c6277338798b63085f62f5e33c8f274` | `03_hallazgos/lista_s06.json` | — |
-| `V-b0cc140d42` | anexo | La entrega S07 es la que cita este borrador | `01_plan/encargo_s07.json` | `21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf` | `01_plan/encargo_s07.json` | — |
-| `V-8979c9da33` | anexo | La entrega S08 es la que cita este borrador | `04_informe/frases_s08.json` | `989cc41385b0a30ed321a5076e4d00746954e09dff4529200fcdc0ed39db7683` | `04_informe/frases_s08.json` | — |
+| `V-29d9ebd8fc` | encabezado | El alcance del ejercicio es el declarado y firmado en S01 | `scope/alcance_s01.md` | `62a578490e8716ac983490b3e0b30b766eb273cf9e480d0e41f07f03e2dac92f` | `scope/alcance_s01.json` | — |
+| `V-068e2ecfef` | resumen | El resumen para la gerencia es la frase de gerencia de S08 | `04_informe/frase-gerencia.md` | `7afb16b48ab462fd5cfe560126f79513f1328735effd0750bb3b2227cf1c164d` | `04_informe/frases_s08.json` | — |
+| `V-6f60d80ba0` | desarrollo | La función Gobernar del perfil recoge 0 riesgo(s) citado(s) | `03_hallazgos/perfil-gobernar.md` | `3fcbeb2c0829e5c8736bb4e02160d7abaa59ebd039e7303ec4cc66b78e21adb2` | `03_hallazgos/perfil_s05.json` | — |
+| `V-a738ce9912` | desarrollo | La función Identificar del perfil recoge 0 riesgo(s) citado(s) | `03_hallazgos/perfil-identificar.md` | `be90043348fdb6ffc6a65b90f671db287e2c3c1a94ba0502fc8e16bd8f686efb` | `03_hallazgos/perfil_s05.json` | — |
+| `V-0046bc1000` | desarrollo | La función Proteger del perfil recoge 0 riesgo(s) citado(s) | `03_hallazgos/perfil-proteger.md` | `b41d9c2c55702e0cd5f70c3bb11059fdadeaecca821968b8ee8e56f877a2ea41` | `03_hallazgos/perfil_s05.json` | — |
+| `V-d923ccb278` | desarrollo | La función Detectar del perfil recoge 0 riesgo(s) citado(s) | `03_hallazgos/perfil-detectar.md` | `d7b94b5ead11576f018e3ac5e70aa4c72233add0135452fad35296b9548741c1` | `03_hallazgos/perfil_s05.json` | — |
+| `V-39938f7541` | desarrollo | La función Responder del perfil recoge 0 riesgo(s) citado(s) | `03_hallazgos/perfil-responder.md` | `5e1b01a63a968d04d2d8a641b97731b0654b4409972ecaf9d1d0771fa7fa2fc8` | `03_hallazgos/perfil_s05.json` | — |
+| `V-31e025b7ee` | desarrollo | La función Recuperar del perfil recoge 0 riesgo(s) citado(s) | `03_hallazgos/perfil-recuperar.md` | `b8b537c27054639c341433dbab75f2b3aa168d78751645f67c6405a36d2d4e0b` | `03_hallazgos/perfil_s05.json` | — |
+| `V-cd29a65e6f` | acciones | La frase para quien corrige es la frase técnica de S08 | `04_informe/frase-tecnica.md` | `80246981ef10e61f15b005bd1926819afabc9b30305af5caa4cb2ddcf05a672a` | `04_informe/frases_s08.json` | — |
+| `V-00e0cb5c7d` | acciones | El paso E-3601ef79e8 del encargo queda condicionado | `01_plan/encargo-E-3601ef79e8.md` | `363454c443ab5d3d9927f119edcfa76899165ec4fbdc5c6cd590eaf830b3caeb` | `01_plan/encargo_s07.json` | — |
+| `V-2c72c307f3` | acciones | El paso E-3adad4e8ef del encargo queda condicionado | `01_plan/encargo-E-3adad4e8ef.md` | `db329280e788be1a9662378459f3a62051375b51e78d36386922758f7b4cc5e6` | `01_plan/encargo_s07.json` | — |
+| `V-cb4c732692` | acciones | El paso E-5f0f370a56 del encargo queda condicionado | `01_plan/encargo-E-5f0f370a56.md` | `a335eed6fa8ea17935320393b8a77fe232ca4f54a94179302bb8882b5903f842` | `01_plan/encargo_s07.json` | — |
+| `V-55f18210cc` | acciones | El paso E-72e88053a9 del encargo queda condicionado | `01_plan/encargo-E-72e88053a9.md` | `96c5be2cff4185811e91f933de60e0136142b5b7dc83d09e97ff289f80550ef0` | `01_plan/encargo_s07.json` | — |
+| `V-9258d74f25` | acciones | El paso E-769783a840 del encargo queda condicionado | `01_plan/encargo-E-769783a840.md` | `0beec409c99d67457b3e9fa7fdb89d205d5ac577e598e614b869891ba4ed67e9` | `01_plan/encargo_s07.json` | — |
+| `V-7df005ad28` | acciones | El paso E-a46e8ca5f5 del encargo queda condicionado | `01_plan/encargo-E-a46e8ca5f5.md` | `0d107932511ff52103e4cea2c9e46ffd1ceecd222604ac41c143f9959d0d3bf3` | `01_plan/encargo_s07.json` | — |
+| `V-1ef75fce2d` | acciones | El paso E-abdd19494a del encargo queda condicionado | `01_plan/encargo-E-abdd19494a.md` | `e833365721bc1a271b1d38395ada5166582bd0189345d446ab1aea4145db0c38` | `01_plan/encargo_s07.json` | — |
+| `V-3e68b8ffa0` | acciones | El paso E-d1baeeb536 del encargo queda condicionado | `01_plan/encargo-E-d1baeeb536.md` | `9fd0cc46b06b069fee61fda65512784a7c5412cc79a3152c93a5b41252c32099` | `01_plan/encargo_s07.json` | — |
+| `V-9b7d82031c` | vacios | Los vacíos quedan escritos como condición en el encargo | `01_plan/encargo_s07.md` | `28d0ec4e3267e80dfffb6ae6eab75e315063f36f3373cf9379a7835a6b56beb3` | `01_plan/encargo_s07.json` | — |
+| `V-456c9b4840` | vacios | Los vacíos provienen del registro de hechos de S02 | `02_evidencia/registro_s02.md` | `9152d810cd03cea3489bdba5354205abccdce807f969808b42204f4f904bb6c8` | `02_evidencia/registro_s02.json` | — |
+| `V-9d8f339883` | anexo | La entrega S01 es la que cita este borrador | `scope/alcance_s01.json` | `485e6eb75b551ab286315b2b1f73588a0421f43d29d546baf5cf7c484ee26574` | `scope/alcance_s01.json` | — |
+| `V-7a211c8b3f` | anexo | La entrega S02 es la que cita este borrador | `02_evidencia/registro_s02.json` | `1fd0ab36a0b7b22b57fbdf03d85dcde82b60fd038b08c9090d9a4e320b5e9b6d` | `02_evidencia/registro_s02.json` | — |
+| `V-4a3b61cae6` | anexo | La entrega S03 es la que cita este borrador | `03_hallazgos/enunciados_s03.json` | `6c7c15c15911749306a9bb7b0bf07bea8ab989ce66acda9f083808053fd6c7c4` | `03_hallazgos/enunciados_s03.json` | — |
+| `V-12220625e1` | anexo | La entrega S04 es la que cita este borrador | `03_hallazgos/citas_s04.json` | `3ed60f8888885aa52c530696d9cad68d7f8fd4092327399b76907fd071c2504e` | `03_hallazgos/citas_s04.json` | — |
+| `V-2c0914c50f` | anexo | La entrega S05 es la que cita este borrador | `03_hallazgos/perfil_s05.json` | `5a7a909ce283136b97ccc6240a53f1c8095c479ec7776fe82b7e6941481a97ff` | `03_hallazgos/perfil_s05.json` | — |
+| `V-acab49647c` | anexo | La entrega S06 es la que cita este borrador | `03_hallazgos/lista_s06.json` | `131e2d4c5bed27bd5a597908dc497f71a52fb95fa4320fe9107e9e8f17eb9457` | `03_hallazgos/lista_s06.json` | — |
+| `V-b0cc140d42` | anexo | La entrega S07 es la que cita este borrador | `01_plan/encargo_s07.json` | `66f07cdf0ed12810432cf9eef1b67b57d72199f07fc7d3f83d7e66d2feab7240` | `01_plan/encargo_s07.json` | — |
+| `V-8979c9da33` | anexo | La entrega S08 es la que cita este borrador | `04_informe/frases_s08.json` | `bf98f3a164f0c9f7b218b720a30e7e36c1cc709dc8775ec35f14b12f118f4bed` | `04_informe/frases_s08.json` | — |
 
 ## Historial
 
 | Tipo | Autor | Fecha | Sección | Motivo |
 |---|---|---|---|---|
 | propuesta | C4A (propuesta de la herramienta) | 2026-10-27T02:12:18Z | — | Ensamblaje del borrador a partir de la entrega vigente de S08. |
+| revision | Cristóbal Herrera | 2026-11-02T22:09:27Z | — | Revisado sin evidencia aportada; todo queda no consta |

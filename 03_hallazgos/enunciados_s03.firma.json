@@ -1,0 +1,10 @@
+{
+  "archivo": "enunciados_s03.json",
+  "enunciados_al_firmar": 0,
+  "fecha": "2026-11-02T22:08:56Z",
+  "firmante": "Cristóbal Herrera",
+  "motivo": "Revisado sin evidencia aportada; todo queda no consta",
+  "nota": "Firmar el enunciado no abre la compuerta de autorización.",
+  "sha256": "6c7c15c15911749306a9bb7b0bf07bea8ab989ce66acda9f083808053fd6c7c4",
+  "vacios_al_firmar": 8
+}

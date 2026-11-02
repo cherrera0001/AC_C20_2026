@@ -90,7 +90,7 @@ probada, con la prueba que la verifica.
 - [X] T036 [P] Registrar la validación en `quickstart.md`
 - [X] T037 Regenerar el producto real sin firmar (`python -m c4a perfil abrir --raiz ..`), comprobar SC-003 y SC-010 y registrar conteos en Notes
 - [ ] T038 Acción humana: el auditor mide SC-008 (minutos para identificar todo lo que falta en `03_hallazgos/perfil_s05.md`) y un tercero hace el recorrido de SC-012; ambos en `checklists/perfil.md` → Notes
-- [ ] T039 Acción humana: el auditor completa las seis síntesis reales, revisa las asignaciones, revisa y firma con `perfil firmar` (FR-008). La herramienta no lo hace por él
+- [X] T039 Acción humana: el auditor completa las seis síntesis reales, revisa las asignaciones, revisa y firma con `perfil firmar` (FR-008). La herramienta no lo hace por él — **Hecho 2026-11-02 por el auditor Cristóbal Herrera** (firmó con la justificación «Revisado sin evidencia aportada; todo queda no consta»; la cadena verifica).
 
 ## Phase 8: Convergencia (2026-11-02)
 

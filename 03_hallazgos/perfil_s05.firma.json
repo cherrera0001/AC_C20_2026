@@ -1,0 +1,12 @@
+{
+  "archivo": "perfil_s05.json",
+  "con_material_al_firmar": 0,
+  "fecha": "2026-11-02T22:09:07Z",
+  "firmante": "Cristóbal Herrera",
+  "motivo": "Revisado sin evidencia aportada; todo queda no consta",
+  "no_consta_al_firmar": 6,
+  "nota": "Firmar el perfil no abre la compuerta de autorización ni dictamina cumplimiento.",
+  "secciones_al_firmar": 6,
+  "sha256": "5a7a909ce283136b97ccc6240a53f1c8095c479ec7776fe82b7e6941481a97ff",
+  "sin_asignar_al_firmar": 0
+}

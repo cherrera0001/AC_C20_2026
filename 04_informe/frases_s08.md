@@ -1,25 +1,25 @@
-# Las dos frases (S08) — borrador
+# Las dos frases (S08) — firmado
 
 > Producto de la herramienta C4A. La herramienta propone; el auditor corrige y firma.
 > Las dos frases dicen el mismo resultado: si difieren en un hecho, la verificación lo marca como inconsistencia.
 > Un vacío es trabajo pendiente: no es un resultado favorable ni una ausencia de problemas.
 
-- **Estado de aprobación**: borrador
-- **Huella SHA-256 de `04_informe/frases_s08.json`**: `989cc41385b0a30ed321a5076e4d00746954e09dff4529200fcdc0ed39db7683`
-- **Firma**: sin firma
-- **Encargo de origen**: `01_plan/encargo_s07.json` · huella `21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf` · sin firma por diseño (S07)
+- **Estado de aprobación**: firmado
+- **Huella SHA-256 de `04_informe/frases_s08.json`**: `bf98f3a164f0c9f7b218b720a30e7e36c1cc709dc8775ec35f14b12f118f4bed`
+- **Firma**: Cristóbal Herrera, 2026-11-02T22:09:25Z (verificada contra los bytes guardados). Justificación: Revisado sin evidencia aportada; todo queda no consta
+- **Encargo de origen**: `01_plan/encargo_s07.json` · huella `66f07cdf0ed12810432cf9eef1b67b57d72199f07fc7d3f83d7e66d2feab7240` · sin firma por diseño (S07)
 - **Conteos verificados**: 0 riesgos · 8 vacíos · 8 dominios con vacíos · 0 controles · 0 pendientes
 
 ## Estado de firma de las entregas del encargo
 
 | Sprint | Estado | Firmado |
 |---|---|---|
-| S01 | borrador | no |
-| S02 | borrador | no |
-| S03 | borrador | no |
-| S04 | borrador | no |
-| S05 | borrador | no |
-| S06 | borrador | no |
+| S01 | firmado | sí |
+| S02 | firmado | sí |
+| S03 | firmado | sí |
+| S04 | firmado | sí |
+| S05 | firmado | sí |
+| S06 | firmado | sí |
 
 ## Frase para la gerencia
 
@@ -27,7 +27,7 @@ En la revisión de Metasploitable2 no se enunciaron riesgos sobre lo verificado;
 
 ## Frase para quien corrige
 
-Resultado técnico de la revisión de Metasploitable2. Encargo de origen: 01_plan/encargo_s07.json (huella 21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf).
+Resultado técnico de la revisión de Metasploitable2. Encargo de origen: 01_plan/encargo_s07.json (huella 66f07cdf0ed12810432cf9eef1b67b57d72199f07fc7d3f83d7e66d2feab7240).
 
 Riesgos enunciados: no se enunciaron riesgos sobre lo verificado (sin fichas de riesgo).
 Citas con marco y versión: 0; funciones del perfil con material: 0 de 6.
@@ -62,10 +62,15 @@ Quien corrige: cada riesgo remite a su ficha y a sus evidencias con huella; lo q
 
 Ninguna: ambas frases dicen lo mismo.
 
-## Historial (1)
+## Historial (2)
 
 | Fecha | Tipo | Autor | Frase | Motivo |
 |---|---|---|---|---|
 | 2026-10-27T02:12:15Z | propuesta | C4A (propuesta de la herramienta) | — | Propuesta de las dos frases a partir de la entrega vigente de S07. |
+| 2026-11-02T22:09:25Z | revision | Cristóbal Herrera | — | Revisado sin evidencia aportada; todo queda no consta |
+
+## Avisos
+
+- Cambió el encargo de origen (S07) desde la versión anterior de las frases.
 
 Firmar las frases no abre la compuerta de autorización.

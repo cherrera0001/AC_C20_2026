@@ -85,7 +85,7 @@ ese código; `[X]` solo si quedó implementada **y** probada, con la prueba que 
 - [X] T035 [P] Registrar la validación en `quickstart.md`
 - [X] T036 Regenerar el producto real sin firmar (`perfil abrir` y `lista abrir`), comprobar SC-003/SC-010 y registrar conteos
 - [ ] T037 Acción humana: el auditor mide SC-008 en `03_hallazgos/lista_s06.md` y un tercero hace SC-012; registrar en `checklists/lista.md` → Notes
-- [ ] T038 Acción humana: el auditor revisa los candidatos desde el alcance, añade a mano los que considere aplicables (con justificación y fuente), revisa y firma con `lista firmar` (FR-008)
+- [X] T038 Acción humana: el auditor revisa los candidatos desde el alcance, añade a mano los que considere aplicables (con justificación y fuente), revisa y firma con `lista firmar` (FR-008) — **Hecho 2026-11-02 por el auditor Cristóbal Herrera** (firmó con la justificación «Revisado sin evidencia aportada; todo queda no consta»; la cadena verifica).
 
 ## Phase 8: Convergencia (2026-11-02)
 

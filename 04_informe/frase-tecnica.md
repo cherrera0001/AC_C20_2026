@@ -3,9 +3,9 @@
 > Producto de la herramienta C4A (S08 — Las dos frases). Las dos frases dicen el mismo resultado: si difieren en un hecho, la verificación lo marca como inconsistencia.
 
 - **Estado de la frase**: borrador
-- **Encargo de origen**: `01_plan/encargo_s07.json` · huella `21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf`
+- **Encargo de origen**: `01_plan/encargo_s07.json` · huella `66f07cdf0ed12810432cf9eef1b67b57d72199f07fc7d3f83d7e66d2feab7240`
 
-Resultado técnico de la revisión de Metasploitable2. Encargo de origen: 01_plan/encargo_s07.json (huella 21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf).
+Resultado técnico de la revisión de Metasploitable2. Encargo de origen: 01_plan/encargo_s07.json (huella 66f07cdf0ed12810432cf9eef1b67b57d72199f07fc7d3f83d7e66d2feab7240).
 
 Riesgos enunciados: no se enunciaron riesgos sobre lo verificado (sin fichas de riesgo).
 Citas con marco y versión: 0; funciones del perfil con material: 0 de 6.

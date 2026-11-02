@@ -1,12 +1,12 @@
-# La lista (S06) — borrador
+# La lista (S06) — firmado
 
 > Producto de la herramienta C4A. La herramienta propone; el auditor corrige y firma.
 > La aplicabilidad de un control se propone como sugerencia explicada anclada en el inventario: no es prueba de incumplimiento ni de cobertura.
 
-- **Estado de aprobación**: borrador
-- **Huella SHA-256 de `03_hallazgos/lista_s06.json`**: `77a77ff8b7fd0e66df4bdeef8b00390c3c6277338798b63085f62f5e33c8f274`
-- **Firma**: sin firma
-- **Perfil de origen (S05)**: `03_hallazgos/perfil_s05.json` · huella `3f9928bc412dfc687fdddd6ed0d3ec35f10c6361588775e2f62fda8c83b78260` · huella de la entrega `1cd180bcdb17333ebeb7c9a683b8307c3d18f2a2d2ed84201bbe585e9276cffa` · **perfil no firmado**
+- **Estado de aprobación**: firmado
+- **Huella SHA-256 de `03_hallazgos/lista_s06.json`**: `131e2d4c5bed27bd5a597908dc497f71a52fb95fa4320fe9107e9e8f17eb9457`
+- **Firma**: Cristóbal Herrera, 2026-11-02T22:09:14Z (verificada contra los bytes guardados). Justificación: Revisado sin evidencia aportada; todo queda no consta
+- **Perfil de origen (S05)**: `03_hallazgos/perfil_s05.json` · huella `5a7a909ce283136b97ccc6240a53f1c8095c479ec7776fe82b7e6941481a97ff` · huella de la entrega `79565e660729a3ddec439953bddc2c4abad6f1931f6495b5ffc844ebd709ae22` · perfil firmado
 - **Catálogo**: CIS Controls v8.1 · 18 controles · fuente: CIS Controls v8.1 (Center for Internet Security), fuente oficial del CIS: https://www.cisecurity.org/controls/cis-controls-list (`platform/c4a/knowledge/controls_cis.json`)
 - **Resumen**: 0 seleccionados · 0 «pendiente» (confirmar o documental) · 0 descartados · 12 candidatos desde el alcance · 8 vacíos del perfil.
 
@@ -52,16 +52,15 @@ Controles que solo sugiere el alcance (vacíos sin hecho): no entran a la selecc
 - Control 15: Gestión de proveedores de servicios · vacíos: N-e67d5a69f4 · requiere solicitud documental
 - Control 17: Gestión de respuesta a incidentes · vacíos: N-e67d5a69f4 · requiere solicitud documental
 
-## Historial (1)
+## Historial (2)
 
 | Fecha | Tipo | Autor | Fila | Anterior | Nuevo | Motivo |
 |---|---|---|---|---|---|---|
 | 2026-10-27T02:12:11Z | propuesta | C4A (propuesta de la herramienta) | — | — | — | Propuesta de controles CIS aplicables a partir del inventario y el perfil. |
+| 2026-11-02T22:09:13Z | revision | Cristóbal Herrera | — | — | — | Revisado sin evidencia aportada; todo queda no consta |
 
 ## Avisos
 
-- Cambió el perfil de origen (S05) desde la versión anterior de la lista.
-- La lista se basa en un perfil no firmado.
 - Sin hechos ancla en el perfil: la herramienta no propone controles. Los candidatos desde el alcance quedan declarados y el auditor puede añadirlos a mano con fuente.
 
 Firmar la lista no abre la compuerta de autorización ni dictamina cumplimiento.

@@ -27,7 +27,7 @@ es Comercial Andes Sur SpA.
 | Proceso de 4 fases | Definido; `01_plan/plan.md` redactado (borrador con `VALIDAR`, firma del auditor pendiente) y compuerta de fases en `run`/`reproduce` |
 | Plataforma `platform/c4a` | Operativa: auditoría estática, SCA con CVE reales, SARIF, mapa HTML, triaje, reproducción, línea base y tendencia (M2), catálogos completos (M3), comando instalable (M4), detectores IaC/SAST/IAM de nube (M5), custodia encadenada y coherencia entre entregables |
 | Spec Kit (SDD) | Constitución 1.1.0 (principios I–VIII). **Los diez sprints S01–S10 recorrieron la ruta completa** (spec → plan → checklist → tasks → implement → converge) |
-| Sprints S01–S10 | Implementados y convergidos: todas las tareas no humanas hechas y probadas (ver tabla abajo). Quedan solo **acciones humanas**: medir los SC manuales, corregir y firmar cada producto, y el recorrido de un tercero |
+| Sprints S01–S10 | Implementados y convergidos. **Cadena real firmada el 2026-11-02 por el auditor Cristóbal Herrera** (S01–S06, S08–S10; S07 íntegro, no se firma por diseño), con la justificación «revisado sin evidencia aportada; todo queda no consta». Quedan solo mediciones manuales de SC y recorridos de un tercero |
 | Pruebas | **589 en verde** (`python -m unittest discover -s tests -p "test_*.py"` desde `platform/`, 2026-11-02); solo librería estándar |
 | Compuerta de autorización | **Cerrada.** `scope/autorizacion.md` sin firmar ni ventana. El módulo de red (`red.py`) está preparado y **no ejecuta**: `c4a red compuerta` informa CERRADA |
 | Equipo técnico de red | Agentes en `.claude/agents/`, skills `net-*` y MCP en `.mcp.json`, gobernados por la compuerta |
@@ -171,20 +171,20 @@ inventadas.
 
 | Sprint | Spec | Módulo y CLI | Tareas hechas / abiertas (humanas) | Producto real |
 |---|---|---|---|---|
-| S01 El alcance | `specs/001-alcance-auditoria/` | `alcance.py` · `c4a alcance` | 36 / 2 | `scope/alcance_s01.*` (sin firmar) |
-| S02 El registro | `specs/002-registro-hechos/` | `registro.py` · `c4a registro` | 42 / 2 | `02_evidencia/registro_s02.*` |
-| S03 El enunciado | `specs/003-enunciado-riesgo/` | `enunciado.py` · `c4a enunciado` | 31 / 2 | `03_hallazgos/enunciados_s03.*` |
-| S04 La cita | `specs/004-cita-marco/` | `cita.py` · `c4a cita` | 42 / 2 | `03_hallazgos/citas_s04.*` |
-| S05 El perfil | `specs/005-perfil-nist/` | `perfil.py` · `c4a perfil` | 38 / 2 | `03_hallazgos/perfil_s05.*` |
-| S06 La lista | `specs/006-lista-cis/` | `lista.py` · `c4a lista` | 37 / 2 | `03_hallazgos/lista_s06.*` |
+| S01 El alcance | `specs/001-alcance-auditoria/` | `alcance.py` · `c4a alcance` | 37 / 1 | `scope/alcance_s01.*` (firmado) |
+| S02 El registro | `specs/002-registro-hechos/` | `registro.py` · `c4a registro` | 43 / 1 | `02_evidencia/registro_s02.*` (firmado) |
+| S03 El enunciado | `specs/003-enunciado-riesgo/` | `enunciado.py` · `c4a enunciado` | 32 / 1 | `03_hallazgos/enunciados_s03.*` (firmado) |
+| S04 La cita | `specs/004-cita-marco/` | `cita.py` · `c4a cita` | 43 / 1 | `03_hallazgos/citas_s04.*` (firmado) |
+| S05 El perfil | `specs/005-perfil-nist/` | `perfil.py` · `c4a perfil` | 39 / 1 | `03_hallazgos/perfil_s05.*` (firmado) |
+| S06 La lista | `specs/006-lista-cis/` | `lista.py` · `c4a lista` | 38 / 1 | `03_hallazgos/lista_s06.*` (firmado) |
 | S07 El encargo | `specs/007-encargo/` | `encargo.py` · `c4a encargo` | 38 / 2 | `01_plan/encargo_s07.*` (no se firma) |
-| S08 Las dos frases | `specs/008-dos-frases/` | `frases.py` · `c4a frases` | 30 / 2 | `04_informe/frases_s08.*` |
-| S09 El borrador | `specs/009-borrador-informe/` | `borrador.py` · `c4a borrador` | 39 / 2 | `04_informe/borrador_s09.json`, `borrador-informe-cierre.md` |
-| S10 El cierre | `specs/010-cierre/` | `cierre.py` · `c4a cierre` | 37 / 3 | Se abre cuando el auditor firme el borrador (`cierre abrir` exige esa firma) |
+| S08 Las dos frases | `specs/008-dos-frases/` | `frases.py` · `c4a frases` | 31 / 1 | `04_informe/frases_s08.*` (firmado) |
+| S09 El borrador | `specs/009-borrador-informe/` | `borrador.py` · `c4a borrador` | 41 / 0 | `04_informe/borrador_s09.json`, `borrador-informe-cierre.md` (firmado) |
+| S10 El cierre | `specs/010-cierre/` | `cierre.py` · `c4a cierre` | 38 / 2 | `04_informe/cierre_s10.json`, `informe-cierre.md` (firmado; 27/27 enlaces verifican) |
 
 Cada sprint consume la entrega firmada (o declarada sin firmar) del anterior, verifica
 huellas SHA-256 de punta a punta y nunca emite un dictamen de cumplimiento. Hoy la
-cadena real está **sin firmar** y con cero hechos aportados: lo que no consta queda
+cadena real está **firmada** (2026-11-02) y con cero hechos aportados: lo que no consta queda
 declarado como «no consta» con su motivo (compuerta cerrada, solicitud documental o sin
 evidencia). Las tareas abiertas de cada `tasks.md` son exclusivamente humanas.
 
@@ -274,9 +274,9 @@ compuerta abierta.
 
 1. **Firmar la autorización** (`scope/autorizacion.md`, issue #34) si se decide reabrir
    la fase de red; hasta entonces #37 sigue bloqueada.
-2. **Revisar y firmar en cadena** con el auditor: alcance → registro (aportando la
-   evidencia documental que exista) → enunciado → cita → perfil → lista → frases →
-   borrador → cierre. Cada `firmar` exige `--motivo`.
+2. **Cadena firmada** el 2026-11-02 sin evidencia aportada. Cuando exista evidencia
+   documental, se aporta con `registro aportar` y se vuelve a revisar y firmar en orden
+   (cada `abrir` detecta el cambio de origen y anula la firma aguas abajo).
 3. **Medir los SC manuales** de cada sprint y registrar el **recorrido de un tercero**
    (S10) y la **revisión por un segundo par** (`c4a coherencia revisar`, #33).
 4. **Revisar los catálogos** marcados `_revision_humana` (ISO 27001 Anexo A, NIST CSF 2.0,

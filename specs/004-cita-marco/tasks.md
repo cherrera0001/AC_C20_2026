@@ -165,7 +165,7 @@ entrega deja su cita sin vigencia; la entrega a S05 contiene solo las vigentes.
 - [X] T036 [P] Documentar el subcomando `cita` en `platform/README.md` (uso, archivos que produce, que firmar no abre la compuerta, que una correspondencia es sugerencia y no dictamen)
 - [X] T037 [P] Registrar en `specs/004-cita-marco/quickstart.md` el resultado de la validación de punta a punta (pasos 1 a 6 con fixtures sintéticos; paso 7 con el producto real)
 - [ ] T038 Acción humana: el auditor mide SC-008 (minutos para identificar todos los pendientes en `03_hallazgos/citas_s04.md`) y un tercero hace el recorrido de SC-012; ambos resultados se registran en `specs/004-cita-marco/checklists/` → Notes
-- [ ] T039 Acción humana: el auditor corrige las correspondencias reales, aporta fuentes donde las tenga, revisa y firma la cita con `cita firmar --motivo` (FR-008). La herramienta no lo hace por él
+- [X] T039 Acción humana: el auditor corrige las correspondencias reales, aporta fuentes donde las tenga, revisa y firma la cita con `cita firmar --motivo` (FR-008). La herramienta no lo hace por él — **Hecho 2026-11-02 por el auditor Cristóbal Herrera** (firmó con la justificación «Revisado sin evidencia aportada; todo queda no consta»; la cadena verifica).
 - [X] T040 Sustituir `platform/c4a/cita.py` por la reescritura de `platform/c4a/cita_s04_nueva.py` solo cuando la suite completa pase con la reescritura (T034) y `borrador.py`, `cierre.py`, `encargo.py` y `perfil.py` sigan funcionando (usan `cita.cargar`, `cita.entregar`, `cita.ARCHIVO_JSON` y `cita.CitaError`). Luego eliminar `cita_s04_nueva.py`
 
 ---

@@ -1,0 +1,10 @@
+{
+  "archivo": "03_hallazgos/citas_s04.json",
+  "citas_al_firmar": 0,
+  "fecha": "2026-11-02T22:08:57Z",
+  "firmante": "Cristóbal Herrera",
+  "motivo": "Revisado sin evidencia aportada; todo queda no consta",
+  "nota": "Firmar la cita no abre la compuerta de autorización ni dictamina cumplimiento.",
+  "pendientes_al_firmar": 0,
+  "sha256": "3ed60f8888885aa52c530696d9cad68d7f8fd4092327399b76907fd071c2504e"
+}

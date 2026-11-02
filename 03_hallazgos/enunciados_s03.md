@@ -1,13 +1,13 @@
-# El enunciado (S03) — borrador
+# El enunciado (S03) — firmado
 
 > Producto de la herramienta C4A. La herramienta propone; el auditor corrige y firma.
 > El enunciado interpreta hechos registrados: no contiene conclusiones sobre controles.
 
-- **Estado de aprobación**: borrador
-- **Huella SHA-256 de `03_hallazgos/enunciados_s03.json`**: `f7b8d1e13704ae58c86e15e9c30be63cd3d3c20621b8bb3c22d7c7b1a3253941`
-- **Firma**: sin firma
-- **Registro de origen**: `02_evidencia/registro_s02.json` · huella 810db8b8afab348649a8b9b5265f1d07c10f3c03c19c0c5c6c37c7723d086394 · **registro no firmado**
-- **Entrega de origen**: huella `092f18abc26343afc673a1a50975d35d5c3afab20761657b493d72b64ae3abc1`
+- **Estado de aprobación**: firmado
+- **Huella SHA-256 de `03_hallazgos/enunciados_s03.json`**: `6c7c15c15911749306a9bb7b0bf07bea8ab989ce66acda9f083808053fd6c7c4`
+- **Firma**: Cristóbal Herrera, 2026-11-02T22:08:56Z (verificada contra los bytes guardados). Justificación: Revisado sin evidencia aportada; todo queda no consta
+- **Registro de origen**: `02_evidencia/registro_s02.json` · huella 1fd0ab36a0b7b22b57fbdf03d85dcde82b60fd038b08c9090d9a4e320b5e9b6d · firmado
+- **Entrega de origen**: huella `ad4bb4c7a1e92ae8552e9efea58961db67b5c674451276ef165b7d60a379c4b0`
 - **Resumen**: 0 enunciados · 8 vacíos heredados.
 
 Los vacíos heredados son entradas «no consta» del registro: no son riesgos enunciados ni acreditan cumplimiento.
@@ -29,14 +29,11 @@ Ninguno.
 | `N-6fe7ab3a93` | Metasploitable2 | Vulnerabilidades conocidas (CVE) y configuraciones inseguras | no-ejecutado | compuerta cerrada |
 | `N-196c7c4a76` | Metasploitable2 | Autenticación, credenciales por defecto y débiles | no-ejecutado | compuerta cerrada |
 
-## Historial (1)
+## Historial (2)
 
 | Fecha | Tipo | Autor | Enunciado | Campo | Anterior | Nuevo | Motivo |
 |---|---|---|---|---|---|---|---|
 | 2026-10-27T02:12:09Z | propuesta | C4A (propuesta de la herramienta) | — | — | — | — | Propuesta de enunciados a partir de la entrega vigente de S02. |
-
-## Avisos
-
-- El enunciado se basa en un registro no firmado.
+| 2026-11-02T22:08:55Z | revision | Cristóbal Herrera | — | — | — | — | Revisado sin evidencia aportada; todo queda no consta |
 
 Firmar el enunciado no abre la compuerta de autorización.

@@ -4,12 +4,12 @@
     "autorizacion_sha256": "b0a8443f3a3c69bf15ef328546a97fde859aeb3f42bb1778b5efb4c1440c6a97",
     "compuerta": "cerrada",
     "compuerta_fecha": "2026-10-22",
-    "firmado": false,
+    "firmado": true,
     "minimo_de_referencia": false,
-    "sha256": "0cb39a0a26ef03cf63c3b4c058be32c73b8fde695b5e69a55f2558757b60757d"
+    "sha256": "485e6eb75b551ab286315b2b1f73588a0421f43d29d546baf5cf7c484ee26574"
   },
   "avisos": [
-    "El registro se basa en un alcance no firmado."
+    "Cambió el alcance, la firma del alcance desde la versión anterior del registro; entradas afectadas: ninguna fuera del alcance vigente."
   ],
   "entradas": [
     {
@@ -155,8 +155,15 @@
       "resultado": "no-ejecutado"
     }
   ],
-  "estado_aprobacion": "borrador",
-  "historial": [],
+  "estado_aprobacion": "revisado",
+  "historial": [
+    {
+      "autor": "Cristóbal Herrera",
+      "fecha": "2026-11-02T22:08:54Z",
+      "motivo": "Revisado sin evidencia aportada; todo queda no consta",
+      "tipo": "revision"
+    }
+  ],
   "producto": "S02 — El registro",
   "rechazos": [],
   "version_esquema": "1"

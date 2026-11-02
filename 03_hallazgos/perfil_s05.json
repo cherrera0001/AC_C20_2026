@@ -1,32 +1,105 @@
 {
-  "avisos": [
-    "El perfil se basa en una cita no firmada."
-  ],
+  "avisos": [],
   "citas_excluidas": [],
-  "estado_aprobacion": "borrador",
+  "estado_aprobacion": "revisado",
   "historial": [
     {
       "autor": "C4A (propuesta de la herramienta)",
       "fecha": "2026-10-27T02:12:10Z",
       "motivo": "Propuesta de perfil a partir de la entrega vigente de S04.",
       "tipo": "propuesta"
+    },
+    {
+      "anterior": "Borrador: la función Gobernar recoge 0 riesgo(s) citado(s) y 1 vacío(s) con motivo. Lo completa el auditor con su lectura.",
+      "autor": "Cristóbal Herrera",
+      "campo": "sintesis",
+      "fecha": "2026-11-02T22:09:03Z",
+      "motivo": "Síntesis del auditor",
+      "nuevo": "Revisado sin evidencia aportada; todo queda no consta",
+      "seccion": "Gobernar",
+      "tipo": "correccion"
+    },
+    {
+      "anterior": "Borrador: la función Identificar recoge 0 riesgo(s) citado(s) y 3 vacío(s) con motivo. Lo completa el auditor con su lectura.",
+      "autor": "Cristóbal Herrera",
+      "campo": "sintesis",
+      "fecha": "2026-11-02T22:09:03Z",
+      "motivo": "Síntesis del auditor",
+      "nuevo": "Revisado sin evidencia aportada; todo queda no consta",
+      "seccion": "Identificar",
+      "tipo": "correccion"
+    },
+    {
+      "anterior": "Borrador: la función Proteger recoge 0 riesgo(s) citado(s) y 2 vacío(s) con motivo. Lo completa el auditor con su lectura.",
+      "autor": "Cristóbal Herrera",
+      "campo": "sintesis",
+      "fecha": "2026-11-02T22:09:04Z",
+      "motivo": "Síntesis del auditor",
+      "nuevo": "Revisado sin evidencia aportada; todo queda no consta",
+      "seccion": "Proteger",
+      "tipo": "correccion"
+    },
+    {
+      "anterior": "",
+      "autor": "Cristóbal Herrera",
+      "campo": "sintesis",
+      "fecha": "2026-11-02T22:09:04Z",
+      "motivo": "Síntesis del auditor",
+      "nuevo": "Revisado sin evidencia aportada; todo queda no consta",
+      "seccion": "Detectar",
+      "tipo": "correccion"
+    },
+    {
+      "anterior": "",
+      "autor": "Cristóbal Herrera",
+      "campo": "sintesis",
+      "fecha": "2026-11-02T22:09:05Z",
+      "motivo": "Síntesis del auditor",
+      "nuevo": "Revisado sin evidencia aportada; todo queda no consta",
+      "seccion": "Responder",
+      "tipo": "correccion"
+    },
+    {
+      "anterior": "",
+      "autor": "Cristóbal Herrera",
+      "campo": "sintesis",
+      "fecha": "2026-11-02T22:09:06Z",
+      "motivo": "Síntesis del auditor",
+      "nuevo": "Revisado sin evidencia aportada; todo queda no consta",
+      "seccion": "Recuperar",
+      "tipo": "correccion"
+    },
+    {
+      "autor": "Cristóbal Herrera",
+      "fecha": "2026-11-02T22:09:06Z",
+      "motivo": "Revisado sin evidencia aportada; todo queda no consta",
+      "tipo": "revision"
     }
   ],
   "origen": {
     "archivo": "03_hallazgos/citas_s04.json",
-    "entrega_sha256": "dfc753e33929346942b4685415140febaf0315af352eff496d4114b1582ee13d",
-    "estado": "sin firma",
-    "firmado": false,
-    "sha256": "09b325a0385585fc0641082eca0cffd626fab374a0e739b1d9c25a41f43417a0"
+    "entrega_sha256": "7571bb78f8f784330c326fa152b13b2f6071aa54644be16063998807124e46e1",
+    "estado": "firmado",
+    "firmado": true,
+    "sha256": "3ed60f8888885aa52c530696d9cad68d7f8fd4092327399b76907fd071c2504e"
   },
   "producto": "S05 — El perfil",
   "secciones": [
     {
-      "correcciones": [],
-      "estado_aprobacion": "borrador",
+      "correcciones": [
+        {
+          "anterior": "Borrador: la función Gobernar recoge 0 riesgo(s) citado(s) y 1 vacío(s) con motivo. Lo completa el auditor con su lectura.",
+          "autor": "Cristóbal Herrera",
+          "campo": "sintesis",
+          "cita": null,
+          "fecha": "2026-11-02T22:09:03Z",
+          "motivo": "Síntesis del auditor",
+          "nuevo": "Revisado sin evidencia aportada; todo queda no consta"
+        }
+      ],
+      "estado_aprobacion": "revisado",
       "evidencias": [],
       "falta": [
-        "síntesis del auditor",
         "no consta: requiere solicitud documental; función que requiere políticas, personas o procesos: una prueba de red no la acredita",
         "vacío N-e67d5a69f4: requiere solicitud documental"
       ],
@@ -35,8 +108,8 @@
       "marcas": [],
       "no_consta": "requiere solicitud documental; función que requiere políticas, personas o procesos: una prueba de red no la acredita",
       "riesgos": [],
-      "sintesis": "Borrador: la función Gobernar recoge 0 riesgo(s) citado(s) y 1 vacío(s) con motivo. Lo completa el auditor con su lectura.",
-      "sintesis_por": "herramienta",
+      "sintesis": "Revisado sin evidencia aportada; todo queda no consta",
+      "sintesis_por": "auditor",
       "vacios": [
         {
           "activo": "Metasploitable2",
@@ -54,11 +127,20 @@
       ]
     },
     {
-      "correcciones": [],
-      "estado_aprobacion": "borrador",
+      "correcciones": [
+        {
+          "anterior": "Borrador: la función Identificar recoge 0 riesgo(s) citado(s) y 3 vacío(s) con motivo. Lo completa el auditor con su lectura.",
+          "autor": "Cristóbal Herrera",
+          "campo": "sintesis",
+          "cita": null,
+          "fecha": "2026-11-02T22:09:03Z",
+          "motivo": "Síntesis del auditor",
+          "nuevo": "Revisado sin evidencia aportada; todo queda no consta"
+        }
+      ],
+      "estado_aprobacion": "revisado",
       "evidencias": [],
       "falta": [
-        "síntesis del auditor",
         "no consta: compuerta cerrada; sin evidencia",
         "vacío N-6fe7ab3a93: compuerta cerrada",
         "vacío N-a7de244d2f: sin evidencia",
@@ -69,8 +151,8 @@
       "marcas": [],
       "no_consta": "compuerta cerrada; sin evidencia",
       "riesgos": [],
-      "sintesis": "Borrador: la función Identificar recoge 0 riesgo(s) citado(s) y 3 vacío(s) con motivo. Lo completa el auditor con su lectura.",
-      "sintesis_por": "herramienta",
+      "sintesis": "Revisado sin evidencia aportada; todo queda no consta",
+      "sintesis_por": "auditor",
       "vacios": [
         {
           "activo": "Metasploitable2",
@@ -114,11 +196,20 @@
       ]
     },
     {
-      "correcciones": [],
-      "estado_aprobacion": "borrador",
+      "correcciones": [
+        {
+          "anterior": "Borrador: la función Proteger recoge 0 riesgo(s) citado(s) y 2 vacío(s) con motivo. Lo completa el auditor con su lectura.",
+          "autor": "Cristóbal Herrera",
+          "campo": "sintesis",
+          "cita": null,
+          "fecha": "2026-11-02T22:09:04Z",
+          "motivo": "Síntesis del auditor",
+          "nuevo": "Revisado sin evidencia aportada; todo queda no consta"
+        }
+      ],
+      "estado_aprobacion": "revisado",
       "evidencias": [],
       "falta": [
-        "síntesis del auditor",
         "no consta: compuerta cerrada",
         "vacío N-196c7c4a76: compuerta cerrada",
         "vacío N-7ed136fffd: compuerta cerrada"
@@ -128,8 +219,8 @@
       "marcas": [],
       "no_consta": "compuerta cerrada",
       "riesgos": [],
-      "sintesis": "Borrador: la función Proteger recoge 0 riesgo(s) citado(s) y 2 vacío(s) con motivo. Lo completa el auditor con su lectura.",
-      "sintesis_por": "herramienta",
+      "sintesis": "Revisado sin evidencia aportada; todo queda no consta",
+      "sintesis_por": "auditor",
       "vacios": [
         {
           "activo": "Metasploitable2",
@@ -160,11 +251,20 @@
       ]
     },
     {
-      "correcciones": [],
-      "estado_aprobacion": "borrador",
+      "correcciones": [
+        {
+          "anterior": "",
+          "autor": "Cristóbal Herrera",
+          "campo": "sintesis",
+          "cita": null,
+          "fecha": "2026-11-02T22:09:04Z",
+          "motivo": "Síntesis del auditor",
+          "nuevo": "Revisado sin evidencia aportada; todo queda no consta"
+        }
+      ],
+      "estado_aprobacion": "revisado",
       "evidencias": [],
       "falta": [
-        "síntesis del auditor",
         "no consta: sin riesgos citados ni vacíos con esta función en la entrega de S04"
       ],
       "funcion": "Detectar",
@@ -172,16 +272,25 @@
       "marcas": [],
       "no_consta": "sin riesgos citados ni vacíos con esta función en la entrega de S04",
       "riesgos": [],
-      "sintesis": "",
-      "sintesis_por": "herramienta",
+      "sintesis": "Revisado sin evidencia aportada; todo queda no consta",
+      "sintesis_por": "auditor",
       "vacios": []
     },
     {
-      "correcciones": [],
-      "estado_aprobacion": "borrador",
+      "correcciones": [
+        {
+          "anterior": "",
+          "autor": "Cristóbal Herrera",
+          "campo": "sintesis",
+          "cita": null,
+          "fecha": "2026-11-02T22:09:05Z",
+          "motivo": "Síntesis del auditor",
+          "nuevo": "Revisado sin evidencia aportada; todo queda no consta"
+        }
+      ],
+      "estado_aprobacion": "revisado",
       "evidencias": [],
       "falta": [
-        "síntesis del auditor",
         "no consta: sin riesgos citados ni vacíos con esta función en la entrega de S04; función que requiere políticas, personas o procesos: una prueba de red no la acredita"
       ],
       "funcion": "Responder",
@@ -189,16 +298,25 @@
       "marcas": [],
       "no_consta": "sin riesgos citados ni vacíos con esta función en la entrega de S04; función que requiere políticas, personas o procesos: una prueba de red no la acredita",
       "riesgos": [],
-      "sintesis": "",
-      "sintesis_por": "herramienta",
+      "sintesis": "Revisado sin evidencia aportada; todo queda no consta",
+      "sintesis_por": "auditor",
       "vacios": []
     },
     {
-      "correcciones": [],
-      "estado_aprobacion": "borrador",
+      "correcciones": [
+        {
+          "anterior": "",
+          "autor": "Cristóbal Herrera",
+          "campo": "sintesis",
+          "cita": null,
+          "fecha": "2026-11-02T22:09:06Z",
+          "motivo": "Síntesis del auditor",
+          "nuevo": "Revisado sin evidencia aportada; todo queda no consta"
+        }
+      ],
+      "estado_aprobacion": "revisado",
       "evidencias": [],
       "falta": [
-        "síntesis del auditor",
         "no consta: sin riesgos citados ni vacíos con esta función en la entrega de S04; función que requiere políticas, personas o procesos: una prueba de red no la acredita"
       ],
       "funcion": "Recuperar",
@@ -206,8 +324,8 @@
       "marcas": [],
       "no_consta": "sin riesgos citados ni vacíos con esta función en la entrega de S04; función que requiere políticas, personas o procesos: una prueba de red no la acredita",
       "riesgos": [],
-      "sintesis": "",
-      "sintesis_por": "herramienta",
+      "sintesis": "Revisado sin evidencia aportada; todo queda no consta",
+      "sintesis_por": "auditor",
       "vacios": []
     }
   ],

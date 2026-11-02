@@ -1,6 +1,6 @@
 {
   "avisos": [],
-  "estado_aprobacion": "borrador",
+  "estado_aprobacion": "revisado",
   "filas": [
     {
       "atributos": {},
@@ -583,7 +583,15 @@
       "valor": "no informada"
     }
   ],
-  "historial": [],
+  "historial": [
+    {
+      "autor": "Cristóbal Herrera",
+      "fecha": "2026-11-02T22:08:48Z",
+      "fila": null,
+      "motivo": "Revisado sin evidencia aportada; todo queda no consta",
+      "tipo": "revision"
+    }
+  ],
   "insumos": [
     {
       "archivo": "scope/alcance.md",
