@@ -1,0 +1,5 @@
+# FIXTURE SINTÉTICO C4A (M5): no es infraestructura ni código real; solo para pruebas de detectores.
+# YAML de aplicación sin apiVersion/kind: el detector no debe tratarlo como manifiesto.
+opciones:
+  privileged: true
+  hostNetwork: true

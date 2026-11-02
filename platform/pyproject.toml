@@ -1,0 +1,31 @@
+# C4A — empaquetado del comando `c4a` (hito M4 de ROADMAP.md, issue #12).
+# El núcleo sigue sin dependencias: solo la librería estándar de Python 3.10+.
+# setuptools se usa únicamente para construir e instalar; no es dependencia en
+# tiempo de ejecución. `cvss` (CVSS v4.0) queda como extra opcional.
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c4a"
+dynamic = ["version"]
+description = "Herramienta de asistencia al auditor de cumplimiento C4A: propone borradores, el auditor corrige y firma"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+cvss4 = ["cvss==3.6"]
+
+[project.scripts]
+c4a = "c4a.cli:main"
+
+[tool.setuptools]
+packages = ["c4a", "c4a.detectors"]
+
+[tool.setuptools.package-data]
+c4a = ["knowledge/*.json"]
+
+[tool.setuptools.dynamic]
+version = { attr = "c4a.__version__" }

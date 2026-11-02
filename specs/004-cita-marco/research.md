@@ -11,6 +11,10 @@ Resuelve las incógnitas del plan. Sin NEEDS CLARIFICATION abiertos.
   21.719 como marcos (descartado: son obligaciones legales, no controles; la cita de obligaciones es de
   la matriz normativa).
 - **Limitación declarada**: el catálogo ISO es un subconjunto. El completo es la issue #9.
+- **Actualización (2026-11-02)**: la implementación reutiliza los catálogos de la plataforma (frente M3):
+  `iso27001_2022_anexo_a.json` (93 controles; términos desde `titulo_es`, con respaldo al subconjunto
+  `controls_iso27001.json`) y `nist_csf_2_0.json` (funciones, categorías y subcategorías: confirmables, sin
+  términos propios, por lo que no se proponen solos). No se duplica ningún catálogo.
 
 ## D2: fuente de la sugerencia de control
 

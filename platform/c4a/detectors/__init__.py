@@ -10,11 +10,14 @@ from typing import Dict, List, Type
 
 from .base import Detector
 from .cicd import CicdDetector
+from .cloud_iam import CloudIamDetector
 from .crypto_config import CryptoConfigDetector
 from .dependencies import DependenciesDetector
 from .dockerfile import DockerfileDetector
+from .iac import IacDetector
 from .permissions import PermissionsDetector
 from .php_shell import PhpShellDetector
+from .sast import SastDetector
 from .secrets_files import SecretsDetector
 
 _ALL: List[Type[Detector]] = [
@@ -25,6 +28,10 @@ _ALL: List[Type[Detector]] = [
     CryptoConfigDetector,
     PermissionsDetector,
     PhpShellDetector,
+    # M5 — más detectores
+    IacDetector,
+    SastDetector,
+    CloudIamDetector,
 ]
 
 REGISTRY: Dict[str, Type[Detector]] = {d.id: d for d in _ALL}

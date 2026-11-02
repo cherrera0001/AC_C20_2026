@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Perfil S05 — El perfil (03_hallazgos/perfil_s05.json)",
+  "type": "object",
+  "required": ["producto", "version_esquema", "origen", "secciones", "sin_asignar", "vacios_comunes", "citas_excluidas", "estado_aprobacion", "historial", "avisos"],
+  "additionalProperties": false,
+  "properties": {
+    "producto": { "const": "S05 — El perfil" },
+    "version_esquema": { "const": "1" },
+    "origen": {
+      "type": "object",
+      "required": ["archivo", "sha256", "entrega_sha256", "firmado", "estado"],
+      "additionalProperties": false,
+      "properties": {
+        "archivo": { "const": "03_hallazgos/citas_s04.json" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "entrega_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "firmado": { "type": "boolean" },
+        "estado": { "type": "string" }
+      }
+    },
+    "secciones": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["id", "funcion", "sintesis", "sintesis_por", "riesgos", "vacios", "no_consta", "falta", "evidencias", "estado_aprobacion", "marcas", "correcciones"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^P-[0-9a-f]{10}$" },
+          "funcion": { "enum": ["Gobernar", "Identificar", "Proteger", "Detectar", "Responder", "Recuperar"] },
+          "sintesis": { "type": "string" },
+          "sintesis_por": { "enum": ["herramienta", "auditor"] },
+          "riesgos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["cita", "riesgo", "marco", "control", "identificador", "dominio", "hecho", "evidencias", "asignacion"],
+              "additionalProperties": false,
+              "properties": {
+                "cita": { "type": "string", "pattern": "^C-[0-9a-f]{10}$" },
+                "riesgo": { "type": "object", "required": ["id", "condicion"] },
+                "marco": { "enum": ["ISO-27001:2022", "NIST-CSF:2.0", "CIS-v8.1", "aporte del auditor", null] },
+                "control": { "type": ["string", "null"] },
+                "identificador": {
+                  "type": "object",
+                  "required": ["estado", "fuente"],
+                  "properties": { "estado": { "enum": ["confirmado", "pendiente-confirmar"] } }
+                },
+                "dominio": { "type": ["object", "null"] },
+                "hecho": { "type": ["object", "null"] },
+                "evidencias": { "type": "array", "items": { "type": "string" } },
+                "asignacion": {
+                  "type": "object",
+                  "required": ["por", "fundamento"],
+                  "properties": { "por": { "enum": ["herramienta", "auditor"] }, "fundamento": { "type": "string", "minLength": 1 } }
+                }
+              }
+            }
+          },
+          "vacios": { "type": "array" },
+          "no_consta": { "type": ["string", "null"] },
+          "falta": { "type": "array", "items": { "type": "string" } },
+          "evidencias": { "type": "array" },
+          "estado_aprobacion": { "enum": ["borrador", "revisado"] },
+          "marcas": { "type": "array", "items": { "enum": ["evidencia alterada", "riesgo no vigente"] } },
+          "correcciones": { "type": "array" }
+        }
+      }
+    },
+    "sin_asignar": { "type": "array" },
+    "vacios_comunes": { "type": "array" },
+    "citas_excluidas": {
+      "type": "array",
+      "items": { "type": "object", "required": ["cita", "riesgo", "marcas"] }
+    },
+    "estado_aprobacion": { "enum": ["borrador", "revisado"] },
+    "historial": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tipo", "autor", "fecha", "motivo"],
+        "properties": { "tipo": { "enum": ["propuesta", "correccion", "reasignacion", "funcion_adicional", "revision", "firma_anulada"] } }
+      }
+    },
+    "avisos": { "type": "array", "items": { "type": "string" } }
+  }
+}

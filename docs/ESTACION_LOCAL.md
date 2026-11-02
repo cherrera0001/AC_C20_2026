@@ -47,6 +47,16 @@ python -m c4a --help
 
 El núcleo usa la biblioteca estándar de Python y no necesita una instalación de paquetes para su ejecución básica.
 
+Opcionalmente, se instala como comando `c4a` en un entorno virtual (hito M4):
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install .\platform
+.\.venv\Scripts\c4a --help
+```
+
+El paquete no agrega dependencias; el extra `cvss4` instala el cálculo opcional de CVSS v4.0.
+
 ## 4. WSL y herramientas de red
 
 En WSL, instalar y verificar las herramientas únicamente si el relator del laboratorio las exige:

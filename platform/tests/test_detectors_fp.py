@@ -66,6 +66,8 @@ class TestFalsePositiveControls(unittest.TestCase):
             self.assertNotIn(("secrets-files", "weak.py"), flagged)
             self.assertNotIn(("secrets-files", "ignored.py"), flagged)
             self.assertNotIn(("crypto-config", "endpoint_comment.py"), flagged)
+            self.assertNotIn(("crypto-config", "schema.json"), flagged)
+            self.assertNotIn(("crypto-config", "ns.xml"), flagged)
 
 
 if __name__ == "__main__":

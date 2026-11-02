@@ -8,13 +8,64 @@
           "name": "C4A",
           "version": "0.1.0",
           "informationUri": "https://example.local/c4a",
-          "rules": []
+          "rules": [
+            {
+              "id": "secrets-files",
+              "name": "secrets-files",
+              "shortDescription": {
+                "text": "Archivo de entorno presente: .env"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/312.html"
+            }
+          ]
         }
       },
       "automationDetails": {
-        "id": "RUN-20261006T110708Z-aad4"
+        "id": "RUN-20261102T212800Z-77e3"
       },
-      "results": []
+      "results": [
+        {
+          "ruleId": "secrets-files",
+          "level": "warning",
+          "message": {
+            "text": "Archivo de entorno presente: .env — Se encontró un archivo .env dentro del repositorio. Si está versionado o se despliega con el código, puede exponer secretos."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".env"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severidad": "MEDIO",
+            "estado": "detected",
+            "confianza": "direct",
+            "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+            "cvss_base": 5.5,
+            "cwe": [
+              "CWE-312",
+              "CWE-200"
+            ],
+            "cve": [],
+            "controles": [
+              "A.8.24",
+              "A.8.3",
+              "A.8.4"
+            ],
+            "normativas": [
+              "ISO-27001",
+              "LEY-21719"
+            ],
+            "finding_id": "F-daa6154f80"
+          }
+        }
+      ]
     }
   ]
 }

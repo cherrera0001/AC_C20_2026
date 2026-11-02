@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cierre S10 — El cierre (04_informe/cierre_s10.json)",
+  "type": "object",
+  "required": ["producto", "version_esquema", "cliente", "origen", "cadena", "secciones", "tabla", "conclusiones", "conteos", "registro_tercero", "estado_aprobacion", "historial", "avisos"],
+  "additionalProperties": false,
+  "properties": {
+    "producto": { "const": "S10 — El cierre" },
+    "version_esquema": { "const": "1" },
+    "cliente": { "type": "string" },
+    "origen": {
+      "type": "object",
+      "required": ["archivo", "sha256", "entrega_sha256", "firmado", "firma_sha256", "estado"],
+      "additionalProperties": false,
+      "properties": {
+        "archivo": { "const": "04_informe/borrador_s09.json" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "entrega_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "firmado": { "const": true },
+        "firma_sha256": { "type": ["string", "null"] },
+        "estado": { "type": "string" }
+      }
+    },
+    "cadena": {
+      "type": "object",
+      "required": ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09"]
+    },
+    "secciones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["nombre", "titulo", "origen", "origenes", "contenido", "no_consta", "aporte", "estado_aprobacion", "correcciones"],
+        "additionalProperties": false
+      }
+    },
+    "tabla": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "enlace", "afirmacion", "seccion", "tipo", "ficha", "huella_esperada", "origen", "huella_origen", "sin_copia", "estado", "causa", "corregido", "motivo", "correcciones"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^T-[0-9a-f]{10}$" },
+          "enlace": { "type": "string", "pattern": "^V-[0-9a-f]{10}$" },
+          "afirmacion": { "type": "string", "minLength": 1 },
+          "seccion": { "type": "string" },
+          "tipo": { "enum": ["entrega", "ficha", "evidencia"] },
+          "ficha": { "type": "string" },
+          "huella_esperada": { "type": ["string", "null"] },
+          "origen": { "type": "string" },
+          "huella_origen": { "type": ["string", "null"] },
+          "sin_copia": { "type": "boolean" },
+          "estado": { "enum": ["verifica", "no-verifica", "ilegible", "pendiente", "declarado"] },
+          "causa": { "type": ["string", "null"] },
+          "corregido": { "type": "boolean" },
+          "motivo": { "type": ["string", "null"] },
+          "correcciones": { "type": "array" }
+        }
+      }
+    },
+    "conclusiones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "texto", "autor", "fecha", "motivo", "nota"],
+        "additionalProperties": false
+      }
+    },
+    "conteos": {
+      "type": "object",
+      "required": ["entradas", "verifican", "no_verifican", "ilegibles", "pendientes", "declarados", "corregidos"],
+      "additionalProperties": false
+    },
+    "registro_tercero": {
+      "type": "object",
+      "required": ["campos", "archivo", "nota"],
+      "additionalProperties": false,
+      "properties": { "archivo": { "const": "04_informe/cierre_s10.recorrido.json" } }
+    },
+    "estado_aprobacion": { "enum": ["borrador", "revisado"] },
+    "historial": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tipo", "autor", "fecha", "motivo"],
+        "properties": { "tipo": { "enum": ["propuesta", "correccion", "resolucion", "conclusion", "revision", "firma_anulada"] } }
+      }
+    },
+    "avisos": { "type": "array", "items": { "type": "string" } }
+  }
+}

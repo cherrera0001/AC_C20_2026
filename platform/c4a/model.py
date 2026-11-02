@@ -50,7 +50,7 @@ class Evidence:
     source: str                   # qué la produjo (detector id o comando)
     location: str                 # ruta[:linea] relativa al objetivo
     collected_at: str
-    sha256: str                   # hash del archivo fuente
+    sha256: str                   # hash del CONTENIDO ORIGINAL (archivo del objetivo o salida recibida)
     responsible_role: str
     scope: str
     status: str                   # collected | verified
@@ -59,6 +59,13 @@ class Evidence:
     relevance: str
     confidence: str = "direct"
     excerpt_masked: str = ""       # extracto con secretos enmascarados
+    # Principio III: qué bytes acredita cada hash. `sha256` acredita el contenido
+    # original; `sha256_guardado` acredita los bytes persistidos en
+    # evidence/<run_id>/<artefacto> (vacío si la pieza referencia el objetivo sin copiarlo).
+    sha256_guardado: str = ""
+    artefacto: str = ""            # ruta relativa a evidence/<run_id>/ ("" = sin copia)
+    copiado: bool = False          # False = referencia al objetivo, declarada sin copia
+    enmascarados: int = 0          # cuántos valores (secretos o datos personales) se enmascararon al guardar
 
     def to_dict(self) -> Dict[str, Any]:
         return _asdict(self)
@@ -85,8 +92,14 @@ class Finding:
     cve_note: str = "Sin correlación automática: revisión manual requerida."
     cwe: List[str] = field(default_factory=list)
     cvss: Dict[str, Any] = field(default_factory=dict)
+    # CVSS v4.0 (objetivo, scope/alcance.md §7). Conserva versión, vector, origen y
+    # estado; sin el paquete opcional `cvss` el puntaje queda vacío (no se inventa).
+    cvss_v4: Dict[str, Any] = field(default_factory=dict)
     norma: List[str] = field(default_factory=list)
     control: List[str] = field(default_factory=list)
+    # Artículo legal afectado: solo si el catálogo (knowledge/leyes_cl.json) lo
+    # respalda; si no, una entrada con articulo «VALIDAR». Nunca inferido sin fuente.
+    ley_articulo: List[Dict[str, Any]] = field(default_factory=list)
     owner: str = ""
     detected_at: str = ""
     validated_at: Optional[str] = None
@@ -121,7 +134,8 @@ class ControlResult:
     status: str
     result: str
     risk: str
-    compliance: str          # cumple | no-cumple | parcial | no-evaluado
+    compliance: str          # cumple | parcial | no-cumple | no-evaluado | no-aplica (principio II:
+                             # solo con decisión humana registrada; la herramienta deja no-evaluado)
     reference: str
     requirement: str
     technical_evidence: str

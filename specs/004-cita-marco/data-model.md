@@ -38,23 +38,24 @@ Nada escribe fuera de `03_hallazgos/`. Serialización con `alcance.serializar` (
 |---|---|---|
 | `id` | string | `C-` + 10 hex; `short_id("C", riesgo_id)`; estable ante correcciones |
 | `riesgo` | objeto | `{id, condicion}` copiado del riesgo de S03 |
-| `marco` | string | Uno de `ISO-27001:2022`, `NIST-CSF:2.0`, `CIS-v8.1`, o `aporte del auditor` |
+| `marco` | string \| null | Uno de `ISO-27001:2022`, `NIST-CSF:2.0`, `CIS-v8.1`, o `aporte del auditor`; `null` si ningún control del catálogo coincide (lo completa el auditor; sin marco no se firma) |
 | `control` | string \| null | Identificador del catálogo; `null` si `identificador.estado` es `pendiente-confirmar` |
 | `identificador` | objeto | `{estado, fuente}`; `fuente` es el catálogo o la que declare el auditor |
 | `fundamento` | string | Términos del catálogo que coincidieron con el dominio, criterio o impacto; no vacío |
-| `correspondencias_adicionales` | objeto[] | `{marco, control, fundamento, motivo, autor, fecha}`; solo las añade el auditor |
+| `correspondencias_adicionales` | objeto[] | `{marco, marco_declarado, control, identificador, fundamento, motivo, autor, fecha}`; solo las añade el auditor (`marco_declarado`: el nombre escrito cuando el marco es `aporte del auditor`) |
 | `evidencias` | objeto[] | `{id, tipo, ubicacion_original, copia, sha256_original, sha256_guardado}` del riesgo |
 | `estado_aprobacion` | string | `borrador` o `revisado` |
-| `marcas` | string[] | `descartado` (persistida); `riesgo no vigente`, `evidencia alterada` (calculadas en `verificar`) |
+| `marcas` | string[] | `descartado` (persistida); `riesgo no vigente` (calculada en `verificar`; persistida si `abrir` conserva la cita cuyo riesgo salió de la entrega, para no borrarla); `evidencia alterada` (calculada en `verificar`) |
 | `correcciones` | objeto[] | `{autor, fecha, campo, anterior, nuevo, motivo}` |
 
 ### `vacios[]`
 
-Vacíos heredados de S03 (contexto, sin cita). `{id, activo, dominio, motivo}`.
+Vacíos heredados de S03 (contexto, sin cita). `{id, activo, dominio, motivo, resultado, marcas}`, tal como los
+entrega S03 (las marcas, p. ej. «alcance pendiente», viajan para no perder contexto).
 
 ### `historial[]`
 
-Eventos: `propuesta` (abrir), `correccion`, `descarte`, `restablecimiento`, `revision`, `firma_anulada`.
+Eventos: `propuesta` (abrir), `correccion`, `correspondencia` (agregar), `descarte`, `restablecimiento`, `revision`, `firma_anulada`.
 
 ## Propuesta (FR-005)
 
@@ -62,8 +63,15 @@ Eventos: `propuesta` (abrir), `correccion`, `descarte`, `restablecimiento`, `rev
 |---|---|
 | Candidatos | Términos del riesgo (dominio + criterio + impacto) contra `terminos` de cada control del catálogo |
 | Elección | Mayor número de términos coincidentes; empate → orden del catálogo |
-| Sin candidato | `marco` y `control: null`; `identificador.estado: pendiente-confirmar`; `fundamento` = «ningún control del catálogo coincide con los términos del riesgo» |
+| Sin candidato | `marco: null` y `control: null`; `identificador.estado: pendiente-confirmar`; `fundamento` = «ningún control del catálogo coincide con los términos del riesgo» |
 | Identificador | Solo si el control existe en el catálogo del marco elegido (principio IV) |
+
+## Corrección del identificador
+
+`CAMPOS_CORREGIBLES = (marco, control, fundamento, fuente)`. El estado del identificador se recalcula
+en cada derivación: `confirmado` solo si el marco es uno de los tres de la constitución y el control consta
+en su catálogo; si no, `pendiente-confirmar`. `fuente` es la del catálogo cuando consta, o la que declara
+el auditor (que prevalece y no confirma por sí sola).
 
 ## Firma
 
@@ -88,7 +96,9 @@ la firma la anula (`firma_anulada`).
 ## Verificación
 
 `verificar(raiz)` devuelve: `huella_ok` (JSON contra firma), `entrega_ok` (entrega de S03 contra la
-registrada), `evidencias_alteradas[]` y `riesgos_no_vigentes[]`, `estado` y `estado_informado`.
+registrada), `evidencias_alteradas[]` y `riesgos_no_vigentes[]` (ids de cita), `identificadores_sin_base[]`
+(confirmados que dejaron de constar en el catálogo), `estado`, `estado_informado`, `integro` y `codigo`
+(0, 3 o 4).
 
 ## Códigos de error (`CitaError`)
 

@@ -1,28 +1,36 @@
 {
-  "generated_at": "2026-10-06T11:07:08Z",
+  "generated_at": "2026-11-02T21:28:00Z",
   "target": "C:\\Users\\herre\\OneDrive\\Documentos\\AC_C20_2026",
   "totals": {
-    "files_scanned": 39,
+    "files_scanned": 260,
     "skipped_large": 0,
     "skipped_binary": 0
   },
   "languages": {
-    "Python": 20
+    "Python": 45,
+    "PowerShell": 6,
+    "Shell": 2
   },
   "extensions": {
-    ".py": 20,
-    ".json": 9,
-    ".md": 7,
-    "(sin extensión)": 1,
-    ".lock": 1,
+    ".md": 154,
+    ".py": 45,
+    ".json": 36,
+    ".toml": 6,
+    ".yml": 6,
+    ".ps1": 6,
+    "(sin extensión)": 4,
+    ".sh": 2,
     ".txt": 1
   },
   "package_managers": [
+    "platform/pyproject.toml → PEP 517 (Python)",
     "platform/requirements.txt → pip (Python)"
   ],
   "containerization": [],
   "infrastructure_as_code": [],
   "kubernetes_manifests": [],
   "ci_cd": [],
-  "env_files": []
+  "env_files": [
+    ".env"
+  ]
 }

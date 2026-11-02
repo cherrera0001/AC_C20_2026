@@ -1,28 +1,31 @@
 """S08 — Las dos frases: el mismo resultado para la gerencia y para quien corrige.
 
 La herramienta ABRE las dos frases a partir de la entrega de S07 (`encargo.entregar`, que
-consolida hechos, riesgos, citas, perfil y lista con sus huellas) y PROPONE ambas
-redacciones: la frase de gerencia en lenguaje de negocio, sin jerga técnica ni
-identificadores de controles, y la frase de quien corrige con remisión a fichas y huellas.
-Ambas MUST decir el mismo resultado: mismos conteos, mismos vacíos con la misma causa
-(FR-003, FR-005). El auditor CORRIGE con motivo —una corrección que rompa la consistencia
-entre registros se rechaza con el detalle (FR-007)—, REVISA y FIRMA (principio I). Las
-frases no dictaminan: comunican lo registrado, sin estados de cumplimiento (FR-006).
-Nada de este módulo abre la compuerta ni escribe fuera de `04_informe/`.
+consolida hechos, riesgos, citas, perfil, lista y condiciones con sus huellas) y PROPONE ambas
+redacciones: la frase de gerencia en lenguaje de negocio, sin identificadores de controles
+ni rutas, y la frase de quien corrige con remisión a fichas, huellas y condiciones. Ambas
+MUST decir el mismo resultado: mismos conteos por dimensión (riesgos, vacíos, causas,
+dominios, controles, pendientes) y mismos vacíos con la misma causa (FR-003, FR-005). El
+auditor CORRIGE con motivo —una corrección que rompa la consistencia entre registros se
+rechaza con el detalle por dimensión (FR-007)—, REVISA y FIRMA (principio I). Las frases no
+dictaminan: comunican lo registrado, sin estados de cumplimiento (FR-006). Nada de este
+módulo abre la compuerta ni escribe fuera de `04_informe/`.
 
-Archivos que produce:
+Archivos que produce (FR-011, FR-012):
   - 04_informe/frases_s08.json        contenido canónico (lo que se firma)
   - 04_informe/frases_s08.firma.json  firma: firmante, fecha, justificación y huella
   - 04_informe/frases_s08.md          vista legible para un tercero
-  - 04_informe/frase-gerencia.md      ficha legible de la frase de gerencia (FR-012)
+  - 04_informe/frase-gerencia.md      ficha legible de la frase de gerencia
   - 04_informe/frase-tecnica.md       ficha legible de la frase de quien corrige
+
+Contrato: specs/008-dos-frases/contracts/cli-frases.md y data-model.md.
 """
 from __future__ import annotations
 
 import json
 import re
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from . import alcance
 from . import encargo
@@ -32,13 +35,16 @@ from .util import now_iso, sha256_bytes, sha256_file
 PRODUCTO = "S08 — Las dos frases"
 VERSION_ESQUEMA = "1"
 
-APROBACION = ("borrador", "revisado")
+APROBACION = ("borrador", "revisado")  # «firmado» se deriva de una firma válida
 FRASES = ("gerencia", "tecnica")
 EVENTOS = ("propuesta", "correccion", "revision", "firma_anulada")
+DIMENSIONES = ("riesgos", "vacios", "causas", "dominios", "controles", "pendientes")
+MARCA_ALTERADO = encargo.MARCA_ALTERADO  # «origen alterado»
 
 NOTA_FIRMA = "Firmar las frases no abre la compuerta de autorización."
 NOTA_PARIDAD = ("Las dos frases dicen el mismo resultado: si difieren en un hecho, la "
                 "verificación lo marca como inconsistencia.")
+NOTA_VACIO = "Un vacío es trabajo pendiente: no es un resultado favorable ni una ausencia de problemas."
 
 ARCHIVO_JSON = "04_informe/frases_s08.json"
 ARCHIVO_MD = "04_informe/frases_s08.md"
@@ -47,16 +53,33 @@ FICHA_GERENCIA = "04_informe/frase-gerencia.md"
 FICHA_TECNICA = "04_informe/frase-tecnica.md"
 RESPONSABLE_HERRAMIENTA = "C4A (propuesta de la herramienta)"
 
+# Causa de un vacío en cada registro: la técnica nombra el motivo heredado; la de gerencia lo
+# dice en lenguaje de negocio (singular, plural). La misma causa, dos registros (FR-005).
+_CAUSA_GERENCIA = {
+    registro.MOTIVO_COMPUERTA: ("pendiente de autorización", "pendientes de autorización"),
+    registro.MOTIVO_DOCUMENTAL: ("pendiente de documentación", "pendientes de documentación"),
+    registro.MOTIVO_SIN_EVIDENCIA: ("sin evidencia aportada", "sin evidencia aportada"),
+}
+_CERO_RIESGOS = "no se enunciaron riesgos"
+_CERO_VACIOS = "no quedan vacíos declarados"
+
+# Identificadores de controles que la frase de gerencia no lleva (FR-004): ISO A.x, NIST CSF
+# categoría (GV.OC, PR.AA…), salvaguarda o control CIS numerado.
+_RE_ID_CONTROL = re.compile(r"\bA\.\d|\b(?:GV|ID|PR|DE|RS|RC)\.[A-Z]{2}\b|"
+                            r"(?i:\b(?:CIS|salvaguarda|control)\s+\d+(?:\.\d+)?\b)")
+# Lo que nunca se dice de un vacío ni de «cero riesgos» (FR-006, principio II).
+_RE_FAVORABLE = re.compile(r"(?i)\bsin hallazgos\b|\btodo en orden\b")
+
 
 class FrasesError(Exception):
-    """Operación rechazada. `codigo` sigue el contrato del subcomando `frases`."""
+    """Operación rechazada. `codigo` sigue contracts/cli-frases.md."""
 
     def __init__(self, mensaje: str, codigo: int = 1):
         super().__init__(mensaje)
         self.codigo = codigo
 
 
-# --- Rutas, lectura y escritura (FR-011) ------------------------------------
+# --- Rutas, lectura y filtros ------------------------------------------------
 
 def _rutas(raiz) -> Dict[str, Path]:
     r = Path(raiz)
@@ -79,11 +102,27 @@ def _exigir(valor: Optional[str], nombre: str) -> str:
 
 
 def _texto_libre(valor: Optional[str], nombre: str, obligatorio: bool = True) -> str:
+    """Filtro de S02 (FR-016): sin estados de cumplimiento, puertos, comandos ni credenciales;
+    las direcciones de red se reemplazan con la remisión fija."""
     v = _exigir(valor, nombre) if obligatorio else (valor or "").strip()
     for clase, patron in registro._PROHIBIDOS:
         if patron.search(v):
             raise FrasesError(f"{nombre} contiene {clase}: las frases no lo admiten (FR-016)")
     return alcance.limpiar(v)
+
+
+def _texto_frase(valor: Optional[str]) -> str:
+    """Texto de una frase: filtro de S02 por línea (conserva los saltos) y sin «sin hallazgos»
+    ni «todo en orden» (FR-006)."""
+    v = _exigir(valor, "el valor nuevo")
+    for clase, patron in registro._PROHIBIDOS:
+        if patron.search(v):
+            raise FrasesError(f"el valor nuevo contiene {clase}: las frases no lo admiten (FR-016)")
+    if _RE_FAVORABLE.search(v):
+        raise FrasesError("el valor nuevo presenta lo no verificado como resultado favorable "
+                          "(«sin hallazgos» o «todo en orden»): las frases no lo admiten (FR-006)")
+    lineas = [alcance._RE_IP.sub(alcance.REMISION_RED, x).rstrip() for x in v.replace("\r\n", "\n").split("\n")]
+    return "\n".join(lineas).strip()
 
 
 # --- Contexto de origen (FR-001, FR-002) ------------------------------------
@@ -92,18 +131,22 @@ def _entrega_actual(raiz) -> Dict[str, Any]:
     return encargo.entregar(raiz)
 
 
-def _contexto(raiz, previo: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+def _contexto(raiz, entrega: Dict[str, Any]) -> Dict[str, Any]:
     p = _rutas(raiz)
-    if not p["encargo"].exists():
-        raise FrasesError(f"no existe {encargo.ARCHIVO_JSON}: falta el producto anterior de S07; "
-                          "ejecute primero «encargo abrir»", 2)
-    entrega = _entrega_actual(raiz)
     return {"archivo": encargo.ARCHIVO_JSON,
             "sha256": sha256_file(p["encargo"]),
             "entrega_sha256": sha256_bytes(alcance.serializar(entrega)),
-            "firmado": entrega["integro"],
+            "firmado": False,  # el encargo no se firma por diseño (S07)
+            "integro": bool(entrega["integro"]),
             "estado": entrega["estado"],
-            "cadena": {s: {"firmado": c["estado"]} for s, c in entrega["cadena"].items()}}
+            "cadena": {s: {"firmado": bool(c.get("firmado", c.get("estado") == "firmado")),
+                           "estado": c["estado"]} for s, c in sorted(entrega["cadena"].items())}}
+
+
+def _exigir_encargo(raiz) -> None:
+    if not _rutas(raiz)["encargo"].exists():
+        raise FrasesError(f"no existe {encargo.ARCHIVO_JSON}: falta el producto anterior de S07; "
+                          "ejecute primero «encargo abrir»", 2)
 
 
 def _origen_cambio(raiz, contenido: Dict[str, Any]) -> bool:
@@ -125,52 +168,94 @@ def _cargar_vigente(raiz) -> Dict[str, Any]:
     return contenido
 
 
-# --- Propuestas (FR-003, FR-004, FR-005) -------------------------------------
+# --- Conteos esperados y propuestas (FR-003, FR-004, FR-005) -----------------
 
-def _proponer(entrega: Dict[str, Any]) -> Dict[str, Any]:
+def _plural(n: int, singular: str, plural: str) -> str:
+    return f"{n} {singular if n == 1 else plural}"
+
+
+def _causa_gerencia(motivo: str, n: int) -> str:
+    sing, plur = _CAUSA_GERENCIA.get(motivo, (f"pendiente por {motivo}", f"pendientes por {motivo}"))
+    return f"{n} {sing if n == 1 else plur}"
+
+
+def _conteos(entrega: Dict[str, Any]) -> Dict[str, Any]:
     r = entrega["resumen"]
+    heredadas = [c for c in entrega.get("condiciones", []) if c.get("origen") == "S03"]
+    por_causa = dict(r.get("vacios_por_causa") or {})
+    if not por_causa and r.get("vacios"):  # encargo anterior al conteo por causa
+        por_causa = {"sin causa registrada": r["vacios"]}
+    return {"riesgos": r.get("riesgos", 0), "vacios": r.get("vacios", 0),
+            "controles": r.get("controles_seleccionados", 0),
+            "pendientes": r.get("controles_pendientes", 0),
+            "causas": {m: por_causa[m] for m in sorted(por_causa)},
+            "dominios": len({(c.get("dominio") or {}).get("fila") or "activo" for c in heredadas})}
+
+
+def _proponer(entrega: Dict[str, Any], huella_encargo: str) -> Dict[str, Any]:
+    r = entrega["resumen"]
+    c = _conteos(entrega)
     activo = r.get("activo", "el activo")
-    causas = [c for c in r.get("vacios_causas", []) if c]
-    causa_txt = "; ".join(causas[:2]) if causas else "autorización o documentación pendiente"
-    riesgos, vacios = r.get("riesgos", 0), r.get("vacios", 0)
-    controles, pend = r.get("controles_seleccionados", 0), r.get("controles_pendientes", 0)
-    if riesgos:
-        nucleo_g = (f"La revisión de {activo} dejó {riesgos} riesgos sobre lo verificado")
+    R, V, D, C, P = c["riesgos"], c["vacios"], c["dominios"], c["controles"], c["pendientes"]
+    # gerencia: un párrafo, lenguaje de negocio, sin identificadores ni rutas
+    if R:
+        g = [f"La revisión de {activo} dejó {_plural(R, 'riesgo enunciado', 'riesgos enunciados')} "
+             "sobre lo verificado."]
     else:
-        nucleo_g = f"La revisión de {activo} no dejó riesgos sobre lo verificado"
-    gerencia = (
-        f"{nucleo_g}. Quedan {vacios} vacíos por verificar ({causa_txt}). "
-        f"El resultado se organizó con las seis funciones del NIST CSF 2.0 y se proponen "
-        f"{controles} medidas de protección aplicables ({pend} pendientes de confirmar). "
-        "El detalle técnico y las acciones para quien corrige van en la parte técnica del informe."
-    )
-    if vacios:
-        parte_vacios = f"- {vacios} vacíos: {causa_txt}"
+        g = [f"En la revisión de {activo} {_CERO_RIESGOS} sobre lo verificado; eso no significa "
+             "ausencia de problemas: solo describe lo que se pudo verificar."]
+    if V:
+        causas = ", ".join(_causa_gerencia(m, n) for m, n in c["causas"].items())
+        g.append(f"Quedan {_plural(V, 'vacío', 'vacíos')} por verificar en "
+                 f"{_plural(D, 'área', 'áreas')} ({causas}): es trabajo pendiente, no un resultado favorable.")
     else:
-        parte_vacios = "- Sin vacíos declarados."
-    tecnica = (
-        f"Resultado técnico de la revisión de {activo} (huella del encargo: "
-        f"{entrega['cadena']['S06']['sha256'][:16]}…).\n\n"
-        f"Se enunciaron {riesgos} riesgos (fichas en 03_hallazgos/enunciado-*.md y cita-*.md).\n"
-        f"Citas con marco y versión: {r.get('citas', 0)}; funciones del perfil con material: "
-        f"{r.get('funciones_con_material', 0)} de 6.\n"
-        f"Controles CIS propuestos: {controles} ({pend} pendientes de confirmar o documentales).\n\n"
-        f"Vacíos declarados (misma causa en ambos registros):\n{parte_vacios}\n\n"
-        "Quien corrige: cada riesgo remite a su ficha y a sus evidencias con huella; lo que "
-        "falta por verificar quedó escrito como condición en el encargo (01_plan/encargo_s07.json)."
-    )
-    return {"gerencia": gerencia, "tecnica": tecnica,
-            "conteos": {"riesgos": riesgos, "vacios": vacios, "controles": controles,
-                        "pendientes": pend}}
+        g.append(f"{_CERO_VACIOS[0].upper()}{_CERO_VACIOS[1:]}.")
+    g.append("La lectura se organizó con las seis funciones del NIST CSF 2.0 y se proponen "
+             f"{_plural(C, 'medida de protección aplicable', 'medidas de protección aplicables')} "
+             f"({_plural(P, 'pendiente de confirmar', 'pendientes de confirmar')}).")
+    g.append("El detalle técnico y lo que falta para quien corrige van en la parte técnica del informe.")
+    gerencia = " ".join(g)
+    # quien corrige: apartados, remisión a fichas, huellas y condiciones
+    t = [f"Resultado técnico de la revisión de {activo}. Encargo de origen: {encargo.ARCHIVO_JSON} "
+         f"(huella {huella_encargo}).", ""]
+    if R:
+        t.append(f"Riesgos enunciados: {_plural(R, 'riesgo', 'riesgos')}, con fichas en "
+                 "03_hallazgos/enunciado-*.md y su cita en 03_hallazgos/cita-*.md.")
+    else:
+        t.append(f"Riesgos enunciados: {_CERO_RIESGOS} sobre lo verificado (sin fichas de riesgo).")
+    t.append(f"Citas con marco y versión: {r.get('citas', 0)}; funciones del perfil con material: "
+             f"{r.get('funciones_con_material', 0)} de 6.")
+    t.append(f"Controles CIS propuestos: {_plural(C, 'control', 'controles')} "
+             f"({_plural(P, 'pendiente de confirmar', 'pendientes de confirmar')} o documentales), "
+             "con fichas en 03_hallazgos/lista-*.md.")
+    t.append("")
+    if V:
+        t.append(f"Vacíos declarados: {_plural(V, 'vacío', 'vacíos')} en {_plural(D, 'dominio', 'dominios')} "
+                 "(misma causa en ambos registros):")
+        t += [f"- {n} por {m}" for m, n in c["causas"].items()]
+        t.append("")
+        t.append("Condiciones de la repetición (01_plan/encargo_s07.json):")
+        for x in entrega.get("condiciones", []):
+            if x.get("origen") != "S03":
+                continue
+            dominio = (x.get("dominio") or {}).get("valor") or "el activo"
+            t.append(f"- paso {x['paso']} · {dominio} · {x['motivo']}: {x['texto']}")
+    else:
+        t.append(f"Vacíos declarados: {_CERO_VACIOS}.")
+    t += ["", "Quien corrige: cada riesgo remite a su ficha y a sus evidencias con huella; lo que falta "
+          "por verificar quedó escrito como condición en el encargo."]
+    return {"gerencia": gerencia, "tecnica": "\n".join(t), "conteos": c}
 
 
-def _derivar(entrega: Dict[str, Any], historial: List[Dict[str, Any]]) -> Dict[str, Any]:
-    propuesta = _proponer(entrega)
-    frases = {nombre: {"texto": propuesta[nombre], "correcciones": []} for nombre in FRASES}
+def _derivar(entrega: Dict[str, Any], huella_encargo: str, historial: List[Dict[str, Any]]) -> Dict[str, Any]:
+    propuesta = _proponer(entrega, huella_encargo)
+    frases = {nombre: {"texto": propuesta[nombre], "estado_aprobacion": "borrador", "correcciones": []}
+              for nombre in FRASES}
     for ev in historial:
         if ev["tipo"] == "correccion":
             f = frases[ev["frase"]]
             f["texto"] = ev["nuevo"]
+            f["estado_aprobacion"] = "revisado"
             f["correcciones"].append({"autor": ev["autor"], "fecha": ev["fecha"],
                                       "anterior": ev["anterior"], "nuevo": ev["nuevo"],
                                       "motivo": ev["motivo"]})
@@ -178,11 +263,7 @@ def _derivar(entrega: Dict[str, Any], historial: List[Dict[str, Any]]) -> Dict[s
 
 
 def _estado(historial: List[Dict[str, Any]]) -> str:
-    estado = "borrador"
-    for ev in historial:
-        if ev["tipo"] in ("correccion", "revision"):
-            estado = "revisado"
-    return estado
+    return "revisado" if any(ev["tipo"] in ("correccion", "revision") for ev in historial) else "borrador"
 
 
 def _componer(origen, derivado, historial, avisos) -> Dict[str, Any]:
@@ -193,32 +274,73 @@ def _componer(origen, derivado, historial, avisos) -> Dict[str, Any]:
 
 # --- Consistencia entre las dos frases (FR-009) ------------------------------
 
-def _numeros(texto: str, concepto: str) -> List[str]:
-    return re.findall(rf"(\d+)\s+{concepto}", texto)
+_PATRONES = {
+    "gerencia": {"riesgos": r"(\d+)\s+riesgos?\b", "vacios": r"(\d+)\s+vacíos?\b",
+                 "dominios": r"(\d+)\s+áreas?\b", "controles": r"(\d+)\s+medidas? de protección",
+                 "pendientes": r"(\d+)\s+pendientes? de confirmar"},
+    "tecnica": {"riesgos": r"(\d+)\s+riesgos?\b", "vacios": r"(\d+)\s+vacíos?\b",
+                "dominios": r"(\d+)\s+dominios?\b", "controles": r"(\d+)\s+controles?\b",
+                "pendientes": r"(\d+)\s+pendientes? de confirmar"},
+}
+_CERO = {"riesgos": _CERO_RIESGOS, "vacios": _CERO_VACIOS}
+
+
+def contar(texto: str, frase: str, motivos: Tuple[str, ...] = ()) -> Dict[str, Any]:
+    """Lo que dice una frase, por dimensión: números leídos y vacíos por causa. `motivos`
+    agrega causas fuera del vocabulario fijo (las que registra la entrega)."""
+    leidos: Dict[str, Any] = {}
+    for dim, patron in _PATRONES[frase].items():
+        nums = sorted({int(n) for n in re.findall(patron, texto, re.IGNORECASE)})
+        if not nums and dim in _CERO and _CERO[dim] in texto.lower():
+            nums = [0]
+        leidos[dim] = nums
+    causas: Dict[str, List[int]] = {}
+    todos = set(_CAUSA_GERENCIA) | set(motivos)
+    if frase == "tecnica":
+        todos |= {m.strip() for m in re.findall(r"\d+\s+por\s+([^\n,;)]+)", texto)}
+    for m in sorted(todos):
+        if frase == "tecnica":
+            patron = rf"(\d+)\s+por\s+{re.escape(m)}"
+        else:
+            sing, plur = _CAUSA_GERENCIA.get(m, (f"pendiente por {m}", f"pendientes por {m}"))
+            patron = rf"(\d+)\s+(?:{re.escape(sing)}|{re.escape(plur)})"
+        nums = sorted({int(n) for n in re.findall(patron, texto)})
+        if nums:
+            causas[m] = nums
+    leidos["causas"] = causas
+    return leidos
 
 
 def _inconsistencias(contenido: Dict[str, Any]) -> List[str]:
-    """Diferencias de contenido factual entre las dos frases: conteos por concepto."""
+    """Diferencias de contenido factual entre las dos frases y la entrega, por dimensión."""
     problemas: List[str] = []
     c = contenido["conteos"]
-    vistos: Dict[str, List[str]] = {}
     for nombre in FRASES:
         texto = contenido["frases"][nombre]["texto"]
         if not texto.strip():
             problemas.append(f"{nombre}: frase vacía")
             continue
-        vistos[nombre] = (_numeros(texto, "riesgos"), _numeros(texto, r"vacío[s]?"))
-        esperado = ([str(c["riesgos"])], [str(c["vacios"])])
-        if vistos[nombre][0] != esperado[0]:
-            problemas.append(f"{nombre}: conteo de riesgos {_celda(vistos[nombre][0])} "
-                             f"distinto del registrado ({c['riesgos']})")
-        if vistos[nombre][1] != esperado[1]:
-            problemas.append(f"{nombre}: conteo de vacíos {_celda(vistos[nombre][1])} "
-                             f"distinto del registrado ({c['vacios']})")
-    if len({tuple(tuple(x) for x in v) for v in vistos.values()}) > 1:
-        problemas.append("las dos frases reportan conteos distintos")
+        leidos = contar(texto, nombre, tuple(c.get("causas", {})))
+        for dim in ("riesgos", "vacios", "dominios", "controles", "pendientes"):
+            esperado = c.get(dim, 0)
+            vistos = leidos[dim]
+            if vistos and vistos != [esperado]:
+                problemas.append(f"{nombre}: {dim} {vistos} distinto del registrado ({esperado})")
+            elif not vistos and (esperado or dim in _CERO):
+                problemas.append(f"{nombre}: {dim} no declarado (registrado: {esperado})")
+        causas_esp = c.get("causas", {})
+        for m, n in causas_esp.items():
+            visto = leidos["causas"].get(m)
+            if visto != [n]:
+                problemas.append(f"{nombre}: causas «{m}» {visto or 'no declarada'} distinto del "
+                                 f"registrado ({n})")
+        for m, visto in leidos["causas"].items():
+            if m not in causas_esp:
+                problemas.append(f"{nombre}: causas «{m}» {visto} no registrada en la entrega")
+        if _RE_FAVORABLE.search(texto):
+            problemas.append(f"{nombre}: presenta lo no verificado como resultado favorable (FR-006)")
     g = contenido["frases"]["gerencia"]["texto"]
-    if re.search(r"\bA\.\d", g):
+    if _RE_ID_CONTROL.search(g):
         problemas.append("gerencia: contiene identificadores de controles (FR-004)")
     return problemas
 
@@ -243,17 +365,19 @@ def _escribir(raiz, contenido: Dict[str, Any]) -> None:
 def _guardar(raiz, contenido: Dict[str, Any], evento: Dict[str, Any]) -> Dict[str, Any]:
     historial = contenido["historial"] + [evento]
     _anular_firma(raiz, historial, evento["autor"], evento["fecha"])
-    origen = _contexto(raiz, contenido)
-    derivado = _derivar(_entrega_actual(raiz), historial)
-    nuevo = _componer(origen, derivado, historial, contenido["avisos"])
+    entrega = _entrega_actual(raiz)
+    origen = _contexto(raiz, entrega)
+    nuevo = _componer(origen, _derivar(entrega, origen["sha256"], historial), historial, contenido["avisos"])
     _escribir(raiz, nuevo)
     return nuevo
 
 
 def abrir(raiz, fecha: Optional[str] = None) -> Dict[str, Any]:
+    _exigir_encargo(raiz)
     p = _rutas(raiz)
     previo = cargar(raiz) if p["json"].exists() else None
-    origen = _contexto(raiz, previo)
+    entrega = _entrega_actual(raiz)
+    origen = _contexto(raiz, entrega)
     avisos: List[str] = []
     if previo is None:
         historial: List[Dict[str, Any]] = [{
@@ -263,8 +387,10 @@ def abrir(raiz, fecha: Optional[str] = None) -> Dict[str, Any]:
         historial = previo["historial"]
         if _origen_cambio(raiz, previo):
             avisos.append("Cambió el encargo de origen (S07) desde la versión anterior de las frases.")
-    derivado = _derivar(_entrega_actual(raiz), historial)
-    contenido = _componer(origen, derivado, historial, avisos)
+    if entrega.get("pasos_alterados"):
+        avisos.append(f"{len(entrega['pasos_alterados'])} paso(s) del encargo con «origen alterado»: "
+                      "las frases quedan marcadas para corrección del auditor.")
+    contenido = _componer(origen, _derivar(entrega, origen["sha256"], historial), historial, avisos)
     nuevos = alcance.serializar(contenido)
     if previo is not None and estado_efectivo(raiz) == "firmado" and nuevos != p["json"].read_bytes():
         raise FrasesError("Las frases están firmadas y el encargo de origen cambió. No se actualizan "
@@ -281,8 +407,10 @@ def corregir(raiz, frase: str, valor: str, motivo: str, autor: str,
     autor = alcance.limpiar(_exigir(autor, "el autor"))
     if frase not in FRASES:
         raise FrasesError(f"frase no válida: {frase} (use {', '.join(FRASES)})")
-    nuevo_valor = _texto_libre(valor, "el valor nuevo")
+    nuevo_valor = _texto_frase(valor)
     contenido = _cargar_vigente(raiz)
+    if nuevo_valor == contenido["frases"][frase]["texto"]:
+        raise FrasesError("el valor nuevo es igual al vigente: no hay nada que corregir")
     propuesto = json.loads(alcance.serializar(contenido))
     propuesto["frases"][frase]["texto"] = nuevo_valor
     problemas = _inconsistencias(propuesto)
@@ -302,19 +430,23 @@ def revisar(raiz, autor: str, motivo: str, fecha: Optional[str] = None) -> Dict[
 
 
 def firmar(raiz, firmante: str, motivo: str, fecha: Optional[str] = None) -> Dict[str, Any]:
-    """Única vía a «firmado» (FR-008). Exige ambas frases completas y consistentes."""
+    """Única vía a «firmado» (FR-008). Exige ambas frases completas y consistentes, y el encargo
+    de origen sin cambios ni pasos con origen alterado."""
     firmante = alcance.limpiar(_exigir(firmante, "el nombre del firmante"))
     motivo = _texto_libre(motivo, "la justificación de la firma")
-    contenido = cargar(raiz)
+    contenido = _cargar_vigente(raiz)
     if contenido["estado_aprobacion"] != "revisado":
         raise FrasesError("solo se firman frases «revisadas»: registre una corrección o una revisión")
     problemas = _inconsistencias(contenido)
+    alterados = _entrega_actual(raiz).get("pasos_alterados") or []
+    if alterados:
+        problemas.append(f"encargo con {len(alterados)} paso(s) de «origen alterado»")
     if problemas:
         raise FrasesError("no se puede firmar con inconsistencias: " + "; ".join(problemas))
     p = _rutas(raiz)
     firma = {"archivo": Path(ARCHIVO_JSON).name, "sha256": sha256_file(p["json"]), "firmante": firmante,
              "fecha": fecha or now_iso(), "motivo": motivo,
-             "conteos_al_firmar": dict(contenido["conteos"]), "nota": NOTA_FIRMA}
+             "conteos_al_firmar": json.loads(json.dumps(contenido["conteos"])), "nota": NOTA_FIRMA}
     p["firma"].write_bytes(alcance.serializar(firma))
     escribir_vista(raiz)
     return firma
@@ -333,17 +465,20 @@ def verificar(raiz) -> Dict[str, Any]:
     except ValueError:
         contenido = {"frases": {}, "origen": {}, "conteos": {}}
         ilegible = True
-    entrega_ok = True
+    entrega_ok, alterados = True, []
     if contenido.get("origen"):
         try:
+            entrega = _entrega_actual(raiz)
+            alterados = list(entrega.get("pasos_alterados") or [])
             entrega_ok = (sha256_file(p["encargo"]) == contenido["origen"]["sha256"]
-                          and sha256_bytes(alcance.serializar(_entrega_actual(raiz)))
-                          == contenido["origen"]["entrega_sha256"])
-        except encargo.EncargoError:
+                          and sha256_bytes(alcance.serializar(entrega)) == contenido["origen"]["entrega_sha256"])
+        except (encargo.EncargoError, OSError, ValueError):
             entrega_ok = False
     inconsistencias = [] if ilegible else _inconsistencias(contenido)
     r: Dict[str, Any] = {"sha256_actual": actual, "sha256_firmado": None, "huella_ok": None,
-                         "entrega_ok": entrega_ok, "inconsistencias": inconsistencias}
+                         "entrega_ok": entrega_ok, "inconsistencias": inconsistencias,
+                         "pasos_origen_alterado": alterados,
+                         "marcas": {f: ([MARCA_ALTERADO] if alterados else []) for f in FRASES}}
     if not p["firma"].exists():
         r["estado"] = "sin firma"
     else:
@@ -356,21 +491,24 @@ def verificar(raiz) -> Dict[str, Any]:
         else:
             r["estado"] = "revisado (firma no aplica)"
     if ilegible:
-        r["estado"] = "revisado (json ilegible)"
-        r["estado_informado"] = r["estado"]
-        r["integro"] = False
+        r.update(estado="revisado (json ilegible)", estado_informado="revisado (json ilegible)",
+                 integro=False, codigo=3)
         return r
-    if r["estado"] == "firmado" and (inconsistencias or not entrega_ok):
-        partes = []
-        if inconsistencias:
-            partes.append("inconsistencia entre frases")
-        if not entrega_ok:
-            partes.append("origen cambiado")
-        r["estado_informado"] = "firmado con " + " y con ".join(partes)
+    partes = []
+    if inconsistencias:
+        partes.append("inconsistencia entre frases")
+    if not entrega_ok:
+        partes.append("origen cambiado")
+    if alterados:
+        partes.append(MARCA_ALTERADO)
+    r["estado_informado"] = (f"{r['estado']} con " + " y con ".join(partes)) if partes else r["estado"]
+    r["integro"] = not partes and not r["estado"].startswith("revisado")
+    if r["estado"].startswith("revisado") or inconsistencias:
+        r["codigo"] = 3
+    elif partes:
+        r["codigo"] = 4
     else:
-        r["estado_informado"] = r["estado"]
-    r["integro"] = (not inconsistencias and entrega_ok
-                    and not r["estado"].startswith("revisado"))
+        r["codigo"] = 0
     return r
 
 
@@ -384,19 +522,36 @@ def estado_efectivo(raiz) -> str:
 
 
 def entregar(raiz) -> Dict[str, Any]:
-    """Lo que recibe S09: las dos frases con los conteos verificados (FR-013)."""
+    """Lo que recibe S09: las dos frases con los conteos verificados (FR-013). Con una
+    inconsistencia abierta no se entrega (US4 escenario 1): código 3."""
     contenido = cargar(raiz)
     v = verificar(raiz)
+    if v["inconsistencias"]:
+        raise FrasesError("las dos frases no dicen lo mismo; no se entregan a S09 hasta que el "
+                          "auditor corrija: " + "; ".join(v["inconsistencias"]), 3)
     return {"producto": PRODUCTO, "firmado": v["estado"] == "firmado", "estado": v["estado_informado"],
             "origen": contenido["origen"], "gerencia": contenido["frases"]["gerencia"]["texto"],
             "tecnica": contenido["frases"]["tecnica"]["texto"], "conteos": contenido["conteos"],
-            "inconsistencias": v["inconsistencias"]}
+            "inconsistencias": v["inconsistencias"], "integro": v["integro"], "marcas": v["marcas"],
+            "pasos_origen_alterado": v["pasos_origen_alterado"]}
 
 
 # --- Vista legible y fichas (FR-012, principio VIII) --------------------------
 
 def _celda(t: Any) -> str:
-    return str(t if t not in (None, "") else "—").replace("|", "\\|")
+    return str(t if t not in (None, "") else "—").replace("|", "\\|").replace("\n", " ")
+
+
+def _resumen_vacios(contenido: Dict[str, Any]) -> List[str]:
+    c = contenido["conteos"]
+    L = ["| Frase | Vacíos | Por causa |", "|---|---|---|"]
+    for nombre in FRASES:
+        leidos = contar(contenido["frases"][nombre]["texto"], nombre, tuple(c.get("causas", {})))
+        causas = "; ".join(f"{m}: {', '.join(map(str, n))}" for m, n in leidos["causas"].items()) or "—"
+        L.append(f"| {nombre} | {', '.join(map(str, leidos['vacios'])) or '—'} | {_celda(causas)} |")
+    causas = "; ".join(f"{m}: {n}" for m, n in c.get("causas", {}).items()) or "—"
+    L.append(f"| registrado en el encargo | {c['vacios']} | {_celda(causas)} |")
+    return L
 
 
 def vista(raiz) -> str:
@@ -407,7 +562,7 @@ def vista(raiz) -> str:
     c = contenido["conteos"]
     L = [f"# Las dos frases (S08) — {v['estado_informado'] if estado == 'firmado' else estado}", "",
          "> Producto de la herramienta C4A. La herramienta propone; el auditor corrige y firma.",
-         f"> {NOTA_PARIDAD}", "",
+         f"> {NOTA_PARIDAD}", f"> {NOTA_VACIO}", "",
          f"- **Estado de aprobación**: {estado}",
          f"- **Huella SHA-256 de `{ARCHIVO_JSON}`**: `{v['sha256_actual']}`"]
     if v["estado"] == "firmado":
@@ -417,40 +572,49 @@ def vista(raiz) -> str:
         L.append("- **Firma**: no aplica: la huella firmada no coincide con el archivo guardado")
     else:
         L.append("- **Firma**: sin firma")
-    L += [f"- **Encargo de origen**: `{origen['archivo']}` · huella `{origen['sha256']}`",
+    L += [f"- **Encargo de origen**: `{origen['archivo']}` · huella `{origen['sha256']}` · sin firma "
+          "por diseño (S07)",
           f"- **Conteos verificados**: {c['riesgos']} riesgos · {c['vacios']} vacíos · "
-          f"{c['controles']} controles · {c['pendientes']} pendientes", "",
-          "## Frase para la gerencia", "", contenido["frases"]["gerencia"]["texto"], "",
+          f"{c.get('dominios', 0)} dominios con vacíos · {c['controles']} controles · "
+          f"{c['pendientes']} pendientes", "",
+          "## Estado de firma de las entregas del encargo", "",
+          "| Sprint | Estado | Firmado |", "|---|---|---|"]
+    for s, x in sorted(origen.get("cadena", {}).items()):
+        L.append(f"| {s} | {x.get('estado', '—')} | {'sí' if x.get('firmado') is True else 'no'} |")
+    L += ["", "## Frase para la gerencia", "", contenido["frases"]["gerencia"]["texto"], "",
           "## Frase para quien corrige", "", contenido["frases"]["tecnica"]["texto"], "",
-          f"## Inconsistencias ({len(v['inconsistencias'])})", ""]
+          "## Vacíos declarados por frase", ""] + _resumen_vacios(contenido)
+    L += ["", f"## Inconsistencias ({len(v['inconsistencias'])})", ""]
     if v["inconsistencias"]:
-        L += [f"- {p}" for p in v["inconsistencias"]]
+        L += [f"- {x}" for x in v["inconsistencias"]]
     else:
         L.append("Ninguna: ambas frases dicen lo mismo.")
-    L += ["", f"## Historial ({len(contenido['historial'])})", ""]
-    if contenido["historial"]:
-        L += ["| Fecha | Tipo | Autor | Frase | Motivo |", "|---|---|---|---|---|"]
-        for e in contenido["historial"]:
-            L.append(f"| {e['fecha']} | {e['tipo']} | {_celda(e['autor'])} | {_celda(e.get('frase'))} | "
-                     f"{_celda(e.get('motivo'))} |")
-    else:
-        L.append("Sin eventos.")
+    L += ["", f"## Historial ({len(contenido['historial'])})", "",
+          "| Fecha | Tipo | Autor | Frase | Motivo |", "|---|---|---|---|---|"]
+    for e in contenido["historial"]:
+        L.append(f"| {e['fecha']} | {e['tipo']} | {_celda(e['autor'])} | {_celda(e.get('frase'))} | "
+                 f"{_celda(e.get('motivo'))} |")
     if contenido["avisos"]:
         L += ["", "## Avisos", ""] + [f"- {a}" for a in contenido["avisos"]]
     L += ["", NOTA_FIRMA]
     return "\n".join(L) + "\n"
 
 
+def _ficha(nombre: str, f: Dict[str, Any], contenido: Dict[str, Any]) -> str:
+    correcciones = "\n".join(f"- {x['fecha']} · {x['autor']} · {x['motivo']}"
+                             for x in f["correcciones"]) or "Sin correcciones."
+    titulo = "Frase para la gerencia" if nombre == "gerencia" else "Frase para quien corrige"
+    return (f"# {titulo} (S08)\n\n> Producto de la herramienta C4A (S08 — Las dos frases). {NOTA_PARIDAD}\n\n"
+            f"- **Estado de la frase**: {f.get('estado_aprobacion', 'borrador')}\n"
+            f"- **Encargo de origen**: `{contenido['origen']['archivo']}` · huella "
+            f"`{contenido['origen']['sha256']}`\n\n{f['texto']}\n\n"
+            f"## Correcciones ({len(f['correcciones'])})\n\n{correcciones}\n")
+
+
 def escribir_vista(raiz) -> Path:
     p = _rutas(raiz)
     p["md"].write_bytes(vista(raiz).encode("utf-8"))
     contenido = cargar(raiz)
-    for nombre, ruta in (("gerencia", p["raiz"] / FICHA_GERENCIA),
-                         ("tecnica", p["raiz"] / FICHA_TECNICA)):
-        f = contenido["frases"][nombre]
-        correcciones = "\n".join(f"- {x['fecha']} · {x['autor']} · {x['motivo']}"
-                                 for x in f["correcciones"]) or "Sin correcciones."
-        titulo = "Frase para la gerencia" if nombre == "gerencia" else "Frase para quien corrige"
-        ruta.write_text(f"# {titulo} (S08)\n\n{f['texto']}\n\n## Correcciones "
-                        f"({len(f['correcciones'])})\n\n{correcciones}\n", encoding="utf-8")
+    for nombre, rel in (("gerencia", FICHA_GERENCIA), ("tecnica", FICHA_TECNICA)):
+        (p["raiz"] / rel).write_bytes(_ficha(nombre, contenido["frases"][nombre], contenido).encode("utf-8"))
     return p["md"]

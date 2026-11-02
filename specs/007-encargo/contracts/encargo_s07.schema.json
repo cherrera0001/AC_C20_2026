@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Encargo S07 — El encargo (01_plan/encargo_s07.json)",
+  "type": "object",
+  "required": ["producto", "version_esquema", "cadena", "pasos", "resumen", "contados", "estado_aprobacion", "historial", "avisos", "nota"],
+  "additionalProperties": false,
+  "properties": {
+    "producto": { "const": "S07 — El encargo" },
+    "version_esquema": { "const": "1" },
+    "cadena": {
+      "type": "object",
+      "required": ["S01", "S02", "S03", "S04", "S05", "S06"],
+      "additionalProperties": false,
+      "properties": {
+        "S01": { "$ref": "#/$defs/entrega" },
+        "S02": { "$ref": "#/$defs/entrega" },
+        "S03": { "$ref": "#/$defs/entrega" },
+        "S04": { "$ref": "#/$defs/entrega" },
+        "S05": { "$ref": "#/$defs/entrega" },
+        "S06": { "$ref": "#/$defs/entrega" }
+      }
+    },
+    "pasos": { "type": "array", "items": { "$ref": "#/$defs/paso" } },
+    "resumen": {
+      "type": "object",
+      "required": ["activo", "dominios", "hechos", "vacios", "vacios_causas", "vacios_por_causa", "riesgos", "citas", "funciones_con_material", "controles_seleccionados", "controles_pendientes", "condiciones", "condiciones_heredadas", "dominios_condicionados"],
+      "additionalProperties": false,
+      "properties": {
+        "activo": { "type": "string" },
+        "dominios": { "type": "integer" },
+        "hechos": { "type": "integer" },
+        "vacios": { "type": "integer" },
+        "vacios_causas": { "type": "array", "items": { "type": "string" } },
+        "vacios_por_causa": { "type": "object" },
+        "riesgos": { "type": "integer" },
+        "citas": { "type": "integer" },
+        "funciones_con_material": { "type": "integer" },
+        "controles_seleccionados": { "type": "integer" },
+        "controles_pendientes": { "type": "integer" },
+        "condiciones": { "type": "integer" },
+        "condiciones_heredadas": { "type": "integer" },
+        "dominios_condicionados": { "type": "integer" }
+      }
+    },
+    "contados": {
+      "type": "object",
+      "required": ["pasos", "repetibles", "condicionados", "no_repetibles", "condiciones", "condiciones_heredadas"],
+      "additionalProperties": false,
+      "properties": {
+        "pasos": { "type": "integer" },
+        "repetibles": { "type": "integer" },
+        "condicionados": { "type": "integer" },
+        "no_repetibles": { "type": "integer" },
+        "condiciones": { "type": "integer" },
+        "condiciones_heredadas": { "type": "integer" }
+      }
+    },
+    "estado_aprobacion": { "enum": ["borrador", "revisado"] },
+    "historial": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tipo", "autor", "fecha", "motivo"],
+        "properties": {
+          "tipo": { "enum": ["propuesta", "correccion", "alta", "condicion", "exclusion", "inclusion", "revision", "actualizacion_origen"] },
+          "autor": { "type": "string" },
+          "fecha": { "type": "string" },
+          "motivo": { "type": "string" }
+        }
+      }
+    },
+    "avisos": { "type": "array", "items": { "type": "string" } },
+    "nota": { "type": "string" }
+  },
+  "$defs": {
+    "entrega": {
+      "type": "object",
+      "required": ["archivo", "sha256", "estado", "firmado"],
+      "additionalProperties": false,
+      "properties": {
+        "archivo": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "estado": { "type": "string" },
+        "firmado": { "type": "boolean" }
+      }
+    },
+    "paso": {
+      "type": "object",
+      "required": ["id", "sprint", "descripcion", "entrada", "salida_esperada", "huella_origen", "dominio", "tipo_evidencia", "repetibilidad", "condicion", "condiciones", "marcas", "estado_aprobacion", "correcciones"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^E-[0-9a-f]{10}$" },
+        "sprint": { "enum": ["S01", "S02", "S03", "S04", "S05", "S06", "MAN"] },
+        "descripcion": { "type": "string" },
+        "entrada": { "type": "string" },
+        "salida_esperada": { "type": "string" },
+        "huella_origen": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "dominio": {
+          "type": ["object", "null"],
+          "required": ["fila", "valor"],
+          "additionalProperties": false,
+          "properties": { "fila": { "type": ["string", "null"] }, "valor": { "type": "string" } }
+        },
+        "tipo_evidencia": { "enum": ["documental", "técnica, solo con la compuerta vigente", null] },
+        "repetibilidad": { "enum": ["inmediata", "condicionada", "no repetible"] },
+        "condicion": { "type": ["string", "null"] },
+        "condiciones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "origen", "vacio", "motivo", "texto"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": "^K-[0-9a-f]{10}$" },
+              "origen": { "enum": ["S01", "S02", "S03", "auditor"] },
+              "vacio": { "type": ["string", "null"] },
+              "motivo": { "type": "string" },
+              "texto": { "type": "string" }
+            }
+          }
+        },
+        "marcas": { "type": "array", "items": { "enum": ["origen retirado"] } },
+        "estado_aprobacion": { "enum": ["borrador", "revisado"] },
+        "correcciones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["autor", "fecha", "campo", "anterior", "nuevo", "motivo"],
+            "additionalProperties": false,
+            "properties": {
+              "autor": { "type": "string" },
+              "fecha": { "type": "string" },
+              "campo": { "type": "string" },
+              "anterior": { "type": "string" },
+              "nuevo": { "type": "string" },
+              "motivo": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Frases S08 — Las dos frases (04_informe/frases_s08.json)",
+  "type": "object",
+  "required": ["producto", "version_esquema", "origen", "frases", "conteos", "estado_aprobacion", "historial", "avisos"],
+  "additionalProperties": false,
+  "properties": {
+    "producto": { "const": "S08 — Las dos frases" },
+    "version_esquema": { "const": "1" },
+    "origen": {
+      "type": "object",
+      "required": ["archivo", "sha256", "entrega_sha256", "firmado", "integro", "estado", "cadena"],
+      "additionalProperties": false,
+      "properties": {
+        "archivo": { "const": "01_plan/encargo_s07.json" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "entrega_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "firmado": { "const": false },
+        "integro": { "type": "boolean" },
+        "estado": { "enum": ["borrador", "revisado"] },
+        "cadena": {
+          "type": "object",
+          "required": ["S01", "S02", "S03", "S04", "S05", "S06"],
+          "additionalProperties": false,
+          "properties": {
+            "S01": { "$ref": "#/$defs/firma_entrega" },
+            "S02": { "$ref": "#/$defs/firma_entrega" },
+            "S03": { "$ref": "#/$defs/firma_entrega" },
+            "S04": { "$ref": "#/$defs/firma_entrega" },
+            "S05": { "$ref": "#/$defs/firma_entrega" },
+            "S06": { "$ref": "#/$defs/firma_entrega" }
+          }
+        }
+      }
+    },
+    "frases": {
+      "type": "object",
+      "required": ["gerencia", "tecnica"],
+      "additionalProperties": false,
+      "properties": {
+        "gerencia": { "$ref": "#/$defs/frase" },
+        "tecnica": { "$ref": "#/$defs/frase" }
+      }
+    },
+    "conteos": {
+      "type": "object",
+      "required": ["riesgos", "vacios", "controles", "pendientes", "causas", "dominios"],
+      "additionalProperties": false,
+      "properties": {
+        "riesgos": { "type": "integer" },
+        "vacios": { "type": "integer" },
+        "controles": { "type": "integer" },
+        "pendientes": { "type": "integer" },
+        "causas": { "type": "object" },
+        "dominios": { "type": "integer" }
+      }
+    },
+    "estado_aprobacion": { "enum": ["borrador", "revisado"] },
+    "historial": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tipo", "autor", "fecha", "motivo"],
+        "properties": {
+          "tipo": { "enum": ["propuesta", "correccion", "revision", "firma_anulada"] },
+          "autor": { "type": "string" },
+          "fecha": { "type": "string" },
+          "motivo": { "type": "string" },
+          "frase": { "enum": ["gerencia", "tecnica"] }
+        }
+      }
+    },
+    "avisos": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "firma_entrega": {
+      "type": "object",
+      "required": ["firmado", "estado"],
+      "additionalProperties": false,
+      "properties": { "firmado": { "type": "boolean" }, "estado": { "type": "string" } }
+    },
+    "frase": {
+      "type": "object",
+      "required": ["texto", "estado_aprobacion", "correcciones"],
+      "additionalProperties": false,
+      "properties": {
+        "texto": { "type": "string" },
+        "estado_aprobacion": { "enum": ["borrador", "revisado"] },
+        "correcciones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["autor", "fecha", "anterior", "nuevo", "motivo"],
+            "additionalProperties": false,
+            "properties": {
+              "autor": { "type": "string" },
+              "fecha": { "type": "string" },
+              "anterior": { "type": "string" },
+              "nuevo": { "type": "string" },
+              "motivo": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

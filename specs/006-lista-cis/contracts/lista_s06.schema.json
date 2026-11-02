@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lista S06 — La lista (03_hallazgos/lista_s06.json)",
+  "type": "object",
+  "required": ["producto", "version_esquema", "origen", "catalogo", "filas", "vacios", "candidatos_alcance", "estado_aprobacion", "historial", "avisos"],
+  "additionalProperties": false,
+  "properties": {
+    "producto": { "const": "S06 — La lista" },
+    "version_esquema": { "const": "1" },
+    "origen": {
+      "type": "object",
+      "required": ["archivo", "sha256", "entrega_sha256", "firmado", "estado"],
+      "additionalProperties": false,
+      "properties": {
+        "archivo": { "const": "03_hallazgos/perfil_s05.json" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "entrega_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "firmado": { "type": "boolean" },
+        "estado": { "type": "string" }
+      }
+    },
+    "catalogo": {
+      "type": "object",
+      "required": ["archivo", "marco", "version", "fuente", "controles"],
+      "additionalProperties": false,
+      "properties": {
+        "archivo": { "const": "platform/c4a/knowledge/controls_cis.json" },
+        "marco": { "const": "CIS Controls" },
+        "version": { "enum": ["v8.1", "v8"] },
+        "fuente": { "type": ["string", "null"] },
+        "controles": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "filas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "control", "identificador", "marco", "version", "fuente", "por", "justificacion", "anclajes", "estado_aplicabilidad", "estado_confirmacion", "nota_documental", "evidencias", "estado_aprobacion", "marcas", "correcciones"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^L-[0-9a-f]{10}$" },
+          "control": { "type": "string", "minLength": 1 },
+          "identificador": { "type": "string", "minLength": 1 },
+          "marco": { "const": "CIS Controls" },
+          "version": { "enum": ["v8.1", "v8"] },
+          "fuente": { "type": "string", "minLength": 1 },
+          "por": { "enum": ["herramienta", "auditor"] },
+          "justificacion": { "type": "string" },
+          "anclajes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["tipo", "id", "funcion", "cita", "riesgo", "dominio", "texto"],
+              "properties": {
+                "tipo": { "enum": ["hecho", "riesgo"] },
+                "funcion": { "enum": ["Gobernar", "Identificar", "Proteger", "Detectar", "Responder", "Recuperar", null] }
+              }
+            }
+          },
+          "estado_aplicabilidad": { "enum": ["propuesto", "seleccionado", "descartado"] },
+          "estado_confirmacion": { "enum": ["confirmado", "pendiente-confirmar", "pendiente-documental"] },
+          "nota_documental": { "type": ["string", "null"] },
+          "evidencias": { "type": "array" },
+          "estado_aprobacion": { "enum": ["borrador", "revisado"] },
+          "marcas": { "type": "array", "items": { "enum": ["evidencia alterada", "ancla no vigente"] } },
+          "correcciones": { "type": "array" }
+        }
+      }
+    },
+    "vacios": {
+      "type": "array",
+      "items": { "type": "object", "required": ["id", "funcion", "dominio", "motivo"] }
+    },
+    "candidatos_alcance": {
+      "type": "array",
+      "items": { "type": "object", "required": ["identificador", "control", "vacios", "documental"] }
+    },
+    "estado_aprobacion": { "enum": ["borrador", "revisado"] },
+    "historial": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tipo", "autor", "fecha", "motivo"],
+        "properties": { "tipo": { "enum": ["propuesta", "actualizacion", "correccion", "alta", "descarte", "recuperacion", "revision", "firma_anulada"] } }
+      }
+    },
+    "avisos": { "type": "array", "items": { "type": "string" } }
+  }
+}

@@ -2,7 +2,8 @@
 
 Reglas: algoritmos rotos (MD5/SHA1 para seguridad, DES/RC4), verificación TLS
 desactivada (rejectUnauthorized:false, verify=False, InsecureSkipVerify) y
-endpoints sensibles sobre http://.
+endpoints sensibles sobre http://. Los identificadores de esquema
+(json-schema.org, espacios de nombres de www.w3.org) no son endpoints: se excluyen.
 """
 from __future__ import annotations
 
@@ -21,7 +22,7 @@ _RULES: List[Tuple[str, "re.Pattern", str, List[str], str]] = [
     ("tls-verify-off", re.compile(r"(?i)(rejectUnauthorized\s*:\s*false|verify\s*=\s*False|InsecureSkipVerify\s*:\s*true|CURLOPT_SSL_VERIFYPEER\s*,\s*0)"),  # c4a:ignore
      "verificación TLS desactivada", ["CWE-319", "CWE-327"],
      "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"),
-    ("cleartext-endpoint", re.compile(r"http://(?!localhost|127\.0\.0\.1|0\.0\.0\.0)[A-Za-z0-9.\-]+"),  # c4a:ignore
+    ("cleartext-endpoint", re.compile(r"http://(?!localhost|127\.0\.0\.1|0\.0\.0\.0|json-schema\.org|www\.w3\.org)[A-Za-z0-9.\-]+"),  # c4a:ignore
      "endpoint sobre http:// (texto claro)", ["CWE-319"],
      "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"),
 ]

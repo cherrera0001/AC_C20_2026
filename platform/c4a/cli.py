@@ -6,6 +6,9 @@ Subcomandos:
   reproduce  re-ejecuta y compara con una corrida previa (por id y hash)
   catalog    lista detectores y normativas disponibles
   runs       lista las ejecuciones registradas en el ledger
+  baseline   M2: fija o muestra la línea base (una corrida registrada)
+  diff       M2: nuevos / conocidos / resueltos entre línea base y corrida
+  tendencia  M2: conteos observables por corrida registrada (sin dictamen)
   alcance    S01: propone, corrige, firma y consulta el alcance (scope/)
   registro   S02: abre, alimenta, corrige, firma y entrega el registro (02_evidencia/)
   enunciado  S03: propone riesgos desde el registro, corrige, firma y entrega (03_hallazgos/)
@@ -24,6 +27,7 @@ from . import config as config_mod
 from . import orchestrator
 from . import reproduction
 from . import triage as triage_mod
+from . import baseline as baseline_mod
 from . import alcance as alcance_mod
 from . import registro as registro_mod
 from . import enunciado as enunciado_mod
@@ -36,6 +40,9 @@ from . import borrador as borrador_mod
 from . import cierre as cierre_mod
 from .detectors import catalog as det_catalog
 from .ledger import Ledger
+from . import cli_red
+from . import cli_coherencia
+from . import fases as fases_mod
 
 _DEFAULT_CONFIG = "config/audit.example.json"
 
@@ -62,7 +69,13 @@ def _cmd_init(args) -> int:
 
 def _cmd_run(args) -> int:
     cfg = _load(args)
-    run, findings, _ = orchestrator.run_audit(cfg, person=args.person or cfg.person)
+    try:
+        # Compuerta de fases (#21): sin 01_plan/plan.md la Fase 2 no avanza, salvo --sin-plan.
+        run, findings, _ = orchestrator.run_audit(cfg, person=args.person or cfg.person,
+                                                  exigir_plan=True, sin_plan=args.sin_plan)
+    except fases_mod.FaseBloqueada as e:
+        print(f"✗ {e}", file=sys.stderr)
+        return fases_mod.FaseBloqueada.codigo
     s = run.result_summary
     print(f"✓ auditoría {run.run_id} · {run.status} · {run.duration_s}s")
     print(f"  archivos analizados: {s['files_scanned']}")
@@ -91,7 +104,11 @@ def _cmd_run(args) -> int:
 
 def _cmd_reproduce(args) -> int:
     cfg = _load(args)
-    cmp = orchestrator.reproduce(cfg, args.run)
+    try:
+        cmp = orchestrator.reproduce(cfg, args.run, exigir_plan=True, sin_plan=args.sin_plan)
+    except fases_mod.FaseBloqueada as e:
+        print(f"✗ {e}", file=sys.stderr)
+        return fases_mod.FaseBloqueada.codigo
     estado = "REPRODUCIDO (hash idéntico)" if cmp["reproduced"] else "DIFERENCIAS detectadas"
     print(f"{'✓' if cmp['reproduced'] else '⚠'} {estado}")
     print(f"  previa {cmp['prior_run']} → nueva {cmp['new_run']}")
@@ -137,6 +154,11 @@ def _cmd_catalog(args) -> int:
             if k.startswith("_"):
                 continue
             print(f"  - {k:12} {v.get('nombre','')}")
+        print("\nPerfiles normativos (config «perfil_normativo»):")
+        for k, v in cfg.perfiles.items():
+            if k.startswith("_"):
+                continue
+            print(f"  - {k:18} {', '.join(v.get('normativas', []))}")
     return 0
 
 
@@ -444,27 +466,28 @@ def _parser_enunciado(sub) -> None:
 
 
 def _cmd_cita(args) -> int:
-    """S04 — La cita: la herramienta propone; el auditor corrige y firma."""
+    """S04 — La cita: la herramienta propone; el auditor corrige y firma (contracts/cli-cita.md)."""
     _consola()
     raiz = Path(args.raiz)
     try:
         if args.accion == "abrir":
             c = cita_mod.abrir(raiz, args.fecha or None)
-            pend = sum(1 for x in c["citas"] if x["estado_identificador"] == cita_mod.PENDIENTE)
-            print(f"✓ cita abierta · {len(c['citas'])} citas · {pend} identificadores pendientes · "
-                  f"estado {cita_mod.estado_efectivo(raiz)}")
+            pend = sum(1 for x in c["citas"] if x["identificador"]["estado"] == cita_mod.PENDIENTE)
+            print(f"✓ cita abierta · {len(c['citas'])} citas · {pend} pendientes de confirmar · "
+                  f"{len(c['vacios'])} vacíos heredados · estado {cita_mod.estado_efectivo(raiz)}")
             print(f"  {cita_mod.ARCHIVO_JSON} · {cita_mod.ARCHIVO_MD}")
             for a in c["avisos"]:
                 print(f"  aviso: {a}")
         elif args.accion == "corregir":
             x = cita_mod.corregir(raiz, args.cita, args.campo, args.valor, args.motivo,
                                   args.autor, args.fecha or None)
-            print(f"✓ corrección registrada en {x['id']} ({args.campo}) · cita «revisado»")
-        elif args.accion == "anadir":
-            x = cita_mod.anadir_correspondencia(raiz, args.cita, args.marco, args.version,
-                                                args.identificador, args.fundamento, args.motivo,
-                                                args.autor, args.fecha or None)
-            print(f"✓ correspondencia añadida a {x['id']} ({len(x['correspondencias'])} adicionales)")
+            print(f"✓ corrección registrada en {x['id']} ({args.campo}) · identificador "
+                  f"{x['identificador']['estado']} · cita «revisado»")
+        elif args.accion == "agregar":
+            x = cita_mod.agregar(raiz, args.cita, args.marco, args.control, args.fundamento, args.motivo,
+                                 args.autor, args.fecha or None, args.fuente or None)
+            print(f"✓ correspondencia agregada a {x['id']} "
+                  f"({len(x['correspondencias_adicionales'])} adicionales)")
         elif args.accion in ("descartar", "restablecer"):
             f = cita_mod.descartar if args.accion == "descartar" else cita_mod.restablecer
             x = f(raiz, args.cita, args.motivo, args.autor, args.fecha or None)
@@ -483,17 +506,24 @@ def _cmd_cita(args) -> int:
             print(f"{v['estado_informado']} · sha256 actual {v['sha256_actual']}")
             for e in v["evidencias_alteradas"]:
                 print(f"  {cita_mod.MARCA_ALTERADA}: {e}")
-            if not v["integro"]:
-                return 3
+            for e in v["riesgos_no_vigentes"]:
+                print(f"  {cita_mod.MARCA_RIESGO_NO_VIGENTE}: {e}")
+            for e in v["identificadores_sin_base"]:
+                print(f"  identificador que dejó de constar en el catálogo: {e}")
+            if not v["entrega_ok"]:
+                print("  el enunciado de origen (S03) cambió desde que se abrió la cita")
+            return v["codigo"]
         elif args.accion == "entregar":
             d = cita_mod.entregar(raiz)
             if args.json:
                 print(json.dumps(d, ensure_ascii=False, indent=2, sort_keys=True))
             else:
-                print(f"{len(d['citas'])} citas vigentes para S05 · estado {d['estado']}")
+                print(f"{len(d['citas'])} citas vigentes para S05 · {d['pendientes']} pendientes de confirmar · "
+                      f"{len(d['vacios'])} vacíos heredados · estado {d['estado']}")
                 for x in d["citas"]:
-                    print(f"  {x['id']} · {x['marco']} {x['version']} · {x['identificador']}")
-    except (cita_mod.CitaError, enunciado_mod.EnunciadoError) as e:
+                    print(f"  {x['id']} · {x['marco'] or 'sin marco'} · "
+                          f"{x['control'] or cita_mod.PENDIENTE} ({x['identificador']['estado']})")
+    except (cita_mod.CitaError, enunciado_mod.EnunciadoError, registro_mod.RegistroError) as e:
         print(f"✗ {e}", file=sys.stderr)
         return e.codigo
     return 0
@@ -514,18 +544,19 @@ def _parser_cita(sub) -> None:
         a.add_argument("--fecha", default="")
 
     a = nuevo("abrir", "propone una cita por riesgo vigente de la entrega de S03")
-    a.add_argument("--fecha", default="")
-    a = nuevo("corregir", "corrige el marco, la versión, el identificador o el fundamento")
+    a.add_argument("--fecha", default="", help="AAAA-MM-DDThh:mm:ssZ (solo para el historial; uso determinista)")
+    a = nuevo("corregir", "corrige el marco, el control, el fundamento o la fuente del identificador")
     a.add_argument("--cita", required=True)
     a.add_argument("--campo", required=True, choices=list(cita_mod.CAMPOS_CORREGIBLES))
-    a.add_argument("--valor", required=True)
+    a.add_argument("--valor", required=True,
+                   help=f"marco: {', '.join(cita_mod.MARCOS)}; control: «{cita_mod.PENDIENTE}» lo deja sin control")
     autor_motivo(a)
-    a = nuevo("anadir", "añade una correspondencia adicional al riesgo")
+    a = nuevo("agregar", "agrega una correspondencia adicional del auditor")
     a.add_argument("--cita", required=True)
-    a.add_argument("--marco", required=True)
-    a.add_argument("--version", required=True)
-    a.add_argument("--identificador", required=True)
+    a.add_argument("--marco", required=True, help="fuera de la constitución se registra como «aporte del auditor»")
+    a.add_argument("--control", required=True)
     a.add_argument("--fundamento", required=True)
+    a.add_argument("--fuente", default="", help="fuente declarada del identificador (opcional)")
     autor_motivo(a)
     for nombre, ayuda in (("descartar", "marca una cita descartada; no la borra"),
                           ("restablecer", "revierte un descarte")):
@@ -534,7 +565,7 @@ def _parser_cita(sub) -> None:
         autor_motivo(a)
     a = nuevo("revisar", "marca la cita «revisada»")
     autor_motivo(a)
-    a = nuevo("firmar", "firma la cita revisada con marco y versión completos (no abre la compuerta)")
+    a = nuevo("firmar", "firma la cita revisada con marco en cada cita vigente (no abre la compuerta)")
     a.add_argument("--firmante", required=True)
     a.add_argument("--motivo", required=True, help="justificación de la firma (principio I)")
     a.add_argument("--fecha", default="")
@@ -545,7 +576,7 @@ def _parser_cita(sub) -> None:
 
 
 def _cmd_perfil(args) -> int:
-    """S05 — El perfil: la herramienta propone; el auditor corrige y firma."""
+    """S05 — El perfil: la herramienta propone; el auditor corrige y firma (contracts/cli-perfil.md)."""
     _consola()
     raiz = Path(args.raiz)
     try:
@@ -553,7 +584,8 @@ def _cmd_perfil(args) -> int:
             c = perfil_mod.abrir(raiz, args.fecha or None)
             con_material = sum(1 for s in c["secciones"] if s["riesgos"])
             print(f"✓ perfil abierto · 6 funciones · {con_material} con material · "
-                  f"{len(c['sin_asignar'])} sin asignar · estado {perfil_mod.estado_efectivo(raiz)}")
+                  f"{6 - con_material} «no consta» · {len(c['sin_asignar'])} sin asignar · "
+                  f"estado {perfil_mod.estado_efectivo(raiz)}")
             print(f"  {perfil_mod.ARCHIVO_JSON} · {perfil_mod.ARCHIVO_MD}")
             for a in c["avisos"]:
                 print(f"  aviso: {a}")
@@ -562,9 +594,14 @@ def _cmd_perfil(args) -> int:
                                     args.autor, args.fecha or None)
             print(f"✓ síntesis corregida en {s['funcion']} · sección «revisada»")
         elif args.accion == "asignar":
-            perfil_mod.reasignar(raiz, args.cita, args.funcion or None, args.motivo,
-                                 args.autor, args.fecha or None)
-            print(f"✓ {args.cita} asignado a {args.funcion or 'ninguna función'}")
+            if args.adicional:
+                perfil_mod.agregar_funcion(raiz, args.cita, args.funcion or None, args.motivo,
+                                           args.autor, args.fecha or None)
+                print(f"✓ {args.cita} informa además la función {args.funcion}")
+            else:
+                perfil_mod.reasignar(raiz, args.cita, args.funcion or None, args.motivo,
+                                     args.autor, args.fecha or None)
+                print(f"✓ {args.cita} asignado a {args.funcion or perfil_mod.NO_ASIGNADO}")
         elif args.accion == "revisar":
             perfil_mod.revisar(raiz, args.autor, args.motivo, args.fecha or None)
             print("✓ perfil «revisado»")
@@ -575,16 +612,23 @@ def _cmd_perfil(args) -> int:
         elif args.accion == "verificar":
             v = perfil_mod.verificar(raiz)
             print(f"{v['estado_informado']} · sha256 actual {v['sha256_actual']}")
-            if not v["integro"]:
-                return 3
+            for e in v["evidencias_alteradas"]:
+                print(f"  {perfil_mod.MARCA_ALTERADA}: {e}")
+            for e in v["riesgos_no_vigentes"]:
+                print(f"  {perfil_mod.MARCA_RIESGO_NO_VIGENTE}: {e}")
+            if not v["entrega_ok"]:
+                print("  la cita de origen (S04) cambió desde que se abrió el perfil")
+            return v["codigo"]
         elif args.accion == "entregar":
             d = perfil_mod.entregar(raiz)
             if args.json:
                 print(json.dumps(d, ensure_ascii=False, indent=2, sort_keys=True))
             else:
-                print(f"6 secciones para S06 · estado {d['estado']}")
+                print(f"6 secciones para S06 · {d['contados']['con_material']} con material · "
+                      f"{d['contados']['no_consta']} «no consta» · estado {d['estado']}")
                 for s in d["secciones"]:
-                    print(f"  {s['funcion']}: {len(s['riesgos'])} riesgo(s)")
+                    print(f"  {s['funcion']}: {len(s['riesgos'])} riesgo(s)"
+                          + (f" · no consta: {s['no_consta']}" if s["no_consta"] else ""))
     except (perfil_mod.PerfilError, cita_mod.CitaError) as e:
         print(f"✗ {e}", file=sys.stderr)
         return e.codigo
@@ -606,19 +650,21 @@ def _parser_perfil(sub) -> None:
         a.add_argument("--fecha", default="")
 
     a = nuevo("abrir", "propone la lectura del activo por las seis funciones del NIST CSF 2.0")
-    a.add_argument("--fecha", default="")
+    a.add_argument("--fecha", default="", help="AAAA-MM-DDThh:mm:ssZ (solo para el historial; uso determinista)")
     a = nuevo("corregir", "corrige la síntesis de una función")
     a.add_argument("--funcion", required=True, choices=list(perfil_mod.FUNCIONES))
     a.add_argument("--campo", required=True, choices=list(perfil_mod.CAMPOS_CORREGIBLES))
     a.add_argument("--valor", required=True)
     autor_motivo(a)
-    a = nuevo("asignar", "reasigna un riesgo citado a otra función (o a ninguna)")
+    a = nuevo("asignar", "mueve un riesgo citado a otra función, le agrega una (--adicional) o lo deja sin asignar")
     a.add_argument("--cita", required=True)
-    a.add_argument("--funcion", default="", choices=list(perfil_mod.FUNCIONES))
+    a.add_argument("--funcion", default="", choices=list(perfil_mod.FUNCIONES),
+                   help="sin --funcion el riesgo queda «no asignado», declarado")
+    a.add_argument("--adicional", action="store_true", help="agrega la función sin quitar las que ya informa")
     autor_motivo(a)
     a = nuevo("revisar", "marca el perfil «revisado»")
     autor_motivo(a)
-    a = nuevo("firmar", "firma el perfil revisado con las seis síntesis completas (no abre la compuerta)")
+    a = nuevo("firmar", "firma el perfil revisado con las seis síntesis del auditor (no abre la compuerta)")
     a.add_argument("--firmante", required=True)
     a.add_argument("--motivo", required=True, help="justificación de la firma (principio I)")
     a.add_argument("--fecha", default="")
@@ -629,16 +675,17 @@ def _parser_perfil(sub) -> None:
 
 
 def _cmd_lista(args) -> int:
-    """S06 — La lista: la herramienta propone; el auditor corrige y firma."""
+    """S06 — La lista: la herramienta propone; el auditor corrige y firma (contracts/cli-lista.md)."""
     _consola()
     raiz = Path(args.raiz)
     try:
         if args.accion == "abrir":
             c = lista_mod.abrir(raiz, args.fecha or None)
-            sel = sum(1 for f in c["filas"] if f["estado_aplicabilidad"] != "descartado")
-            pend = sum(1 for f in c["filas"] if f["estado_confirmacion"] != lista_mod.CONF_CONFIRMADO)
-            print(f"✓ lista abierta · {len(c['filas'])} controles propuestos · {sel} seleccionados · "
-                  f"{pend} pendientes · estado {lista_mod.estado_efectivo(raiz)}")
+            sel = [f for f in c["filas"] if f["estado_aplicabilidad"] != "descartado"]
+            pend = sum(1 for f in sel if f["estado_confirmacion"] != lista_mod.CONF_CONFIRMADO)
+            print(f"✓ lista abierta · {len(c['filas'])} filas · {len(sel)} seleccionadas · {pend} pendientes · "
+                  f"{len(c['candidatos_alcance'])} candidatos desde el alcance · "
+                  f"estado {lista_mod.estado_efectivo(raiz)}")
             print(f"  {lista_mod.ARCHIVO_JSON} · {lista_mod.ARCHIVO_MD}")
             for a in c["avisos"]:
                 print(f"  aviso: {a}")
@@ -653,7 +700,7 @@ def _cmd_lista(args) -> int:
         elif args.accion in ("descartar", "recuperar"):
             f = lista_mod.descartar if args.accion == "descartar" else lista_mod.recuperar
             x = f(raiz, args.fila, args.motivo, args.autor, args.fecha or None)
-            print(f"✓ {x['id']} {'descartado' if args.accion == 'descartar' else 'recuperado'}")
+            print(f"✓ {x['id']} {'descartado (no se borra)' if args.accion == 'descartar' else 'recuperado'}")
         elif args.accion == "revisar":
             lista_mod.revisar(raiz, args.autor, args.motivo, args.fecha or None)
             print("✓ lista «revisada»")
@@ -665,8 +712,13 @@ def _cmd_lista(args) -> int:
         elif args.accion == "verificar":
             v = lista_mod.verificar(raiz)
             print(f"{v['estado_informado']} · sha256 actual {v['sha256_actual']}")
-            if not v["integro"]:
-                return 3
+            for e in v["filas_alteradas"]:
+                print(f"  {lista_mod.MARCA_ALTERADA}: {e}")
+            for e in v["anclas_no_vigentes"]:
+                print(f"  {lista_mod.MARCA_ANCLA_NO_VIGENTE}: {e}")
+            if not v["entrega_ok"]:
+                print("  el perfil de origen (S05) cambió desde que se abrió la lista")
+            return v["codigo"]
         elif args.accion == "entregar":
             d = lista_mod.entregar(raiz)
             if args.json:
@@ -674,6 +726,8 @@ def _cmd_lista(args) -> int:
             else:
                 print(f"{d['contados']['seleccionados']} controles seleccionados para S07 · "
                       f"{d['contados']['pendientes']} pendientes · estado {d['estado']}")
+                for f in d["controles"]:
+                    print(f"  {f['id']} · {f['control']} ({f['estado_confirmacion']})")
     except (lista_mod.ListaError, perfil_mod.PerfilError) as e:
         print(f"✗ {e}", file=sys.stderr)
         return e.codigo
@@ -695,19 +749,19 @@ def _parser_lista(sub) -> None:
         a.add_argument("--fecha", default="")
 
     a = nuevo("abrir", "propone los CIS Controls aplicables partiendo por el inventario")
-    a.add_argument("--fecha", default="")
+    a.add_argument("--fecha", default="", help="AAAA-MM-DDThh:mm:ssZ (solo para el historial; uso determinista)")
     a = nuevo("corregir", "corrige la justificación de aplicabilidad de una fila")
     a.add_argument("--fila", required=True)
     a.add_argument("--campo", required=True, choices=list(lista_mod.CAMPOS_CORREGIBLES))
     a.add_argument("--valor", required=True)
     autor_motivo(a)
-    a = nuevo("anadir", "añade un control a mano, con fuente (queda pendiente de confirmar)")
+    a = nuevo("anadir", "añade un control a mano, con justificación y fuente")
     a.add_argument("--control", required=True)
     a.add_argument("--identificador", required=True)
     a.add_argument("--justificacion", required=True)
     a.add_argument("--fuente", required=True)
     autor_motivo(a)
-    for nombre, ayuda in (("descartar", "marca un control descartado (no aplica); no lo borra"),
+    for nombre, ayuda in (("descartar", "marca un control descartado (no aplica a este activo); no lo borra"),
                           ("recuperar", "recupera un control descartado")):
         a = nuevo(nombre, ayuda)
         a.add_argument("--fila", required=True)
@@ -725,17 +779,18 @@ def _parser_lista(sub) -> None:
 
 
 def _cmd_encargo(args) -> int:
-    """S07 — El encargo: trabajo escrito para repetir, sin firmar."""
+    """S07 — El encargo: trabajo escrito para repetir, sin firmar (contracts/cli-encargo.md)."""
     _consola()
     raiz = Path(args.raiz)
     try:
         if args.accion == "abrir":
-            c = encargo_mod.abrir(raiz, args.fecha or None)
-            print(f"✓ encargo abierto · {c['contados']['pasos']} pasos · "
-                  f"{c['contados']['repetibles']} repetibles · {c['contados']['condicionados']} condicionados · "
-                  f"{c['contados']['no_repetibles']} no repetibles")
-            print(f"  {encargo_mod.ARCHIVO_JSON} · {encargo_mod.ARCHIVO_MD}")
-            print(f"  sin firma de aprobación, por diseño (guía S07)")
+            c = encargo_mod.abrir(raiz, args.fecha or None, args.autor or None, args.motivo or None)
+            k = c["contados"]
+            print(f"✓ encargo abierto · {k['pasos']} pasos · {k['repetibles']} repetibles · "
+                  f"{k['condicionados']} condicionados · {k['no_repetibles']} no repetibles · "
+                  f"{k['condiciones']} condiciones ({k['condiciones_heredadas']} heredadas de S03)")
+            print(f"  {encargo_mod.ARCHIVO_JSON} · {encargo_mod.ARCHIVO_MD} · {encargo_mod.ARCHIVO_INTEGRIDAD}")
+            print("  sin firma de aprobación, por diseño (guía S07)")
             for a in c["avisos"]:
                 print(f"  aviso: {a}")
         elif args.accion == "corregir":
@@ -746,6 +801,10 @@ def _cmd_encargo(args) -> int:
             p = encargo_mod.anadir(raiz, args.descripcion, args.entrada, args.salida,
                                    args.motivo, args.autor, args.fecha or None)
             print(f"✓ paso añadido {p['id']}")
+        elif args.accion == "condicionar":
+            p = encargo_mod.condicionar(raiz, args.paso, args.condicion, args.motivo,
+                                        args.autor, args.fecha or None)
+            print(f"✓ condición añadida a {p['id']} · ahora «{p['repetibilidad']}»")
         elif args.accion in ("excluir", "incluir"):
             f = encargo_mod.excluir if args.accion == "excluir" else encargo_mod.incluir
             p = f(raiz, args.paso, args.motivo, args.autor, args.fecha or None)
@@ -756,14 +815,21 @@ def _cmd_encargo(args) -> int:
         elif args.accion == "verificar":
             v = encargo_mod.verificar(raiz)
             print(f"{v['estado']} · sha256 actual {v['sha256_actual']}")
-            if not v["integro"]:
-                return 3
+            for rel in v["archivos_alterados"]:
+                print(f"  integridad: {rel} no corresponde a la huella registrada")
+            for s in v["sprints_alterados"]:
+                print(f"  origen: la entrega {s} cambió")
+            for x in v["pasos_alterados"]:
+                print(f"  {x}: origen alterado")
+            return v["codigo"]
         elif args.accion == "entregar":
             d = encargo_mod.entregar(raiz)
             if args.json:
                 print(json.dumps(d, ensure_ascii=False, indent=2, sort_keys=True))
             else:
-                print(f"{len(d['pasos'])} pasos para S08 · integro: {'sí' if d['integro'] else 'no'}")
+                print(f"{len(d['pasos'])} pasos para S08 · {d['contados']['repetibles']} repetibles · "
+                      f"{len(d['condiciones'])} condiciones · {len(d['exclusiones'])} exclusiones · "
+                      f"integro: {'sí' if d['integro'] else 'no'}")
     except encargo_mod.EncargoError as e:
         print(f"✗ {e}", file=sys.stderr)
         return e.codigo
@@ -786,7 +852,9 @@ def _parser_encargo(sub) -> None:
 
     a = nuevo("abrir", "consolida el trabajo S01–S06 como pasos repetibles")
     a.add_argument("--fecha", default="")
-    a = nuevo("corregir", "corrige la descripción de un paso (autoría registrada, sin firma)")
+    a.add_argument("--autor", default="", help="solo si la cadena cambió: decisión del auditor")
+    a.add_argument("--motivo", default="", help="solo si la cadena cambió: motivo de la decisión")
+    a = nuevo("corregir", "corrige la redacción de un paso (autoría registrada, sin firma)")
     a.add_argument("--paso", required=True)
     a.add_argument("--campo", required=True, choices=list(encargo_mod.CAMPOS_CORREGIBLES))
     a.add_argument("--valor", required=True)
@@ -796,6 +864,10 @@ def _parser_encargo(sub) -> None:
     a.add_argument("--entrada", required=True)
     a.add_argument("--salida", required=True)
     autor_motivo(a)
+    a = nuevo("condicionar", "añade una condición de la repetición a un paso")
+    a.add_argument("--paso", required=True)
+    a.add_argument("--condicion", required=True)
+    autor_motivo(a)
     for nombre, ayuda in (("excluir", "marca un paso «no repetible» (no se borra)"),
                           ("incluir", "revierte la exclusión")):
         a = nuevo(nombre, ayuda)
@@ -803,14 +875,14 @@ def _parser_encargo(sub) -> None:
         autor_motivo(a)
     a = nuevo("revisar", "marca el encargo «revisado»")
     autor_motivo(a)
-    nuevo("verificar", "recalcula la huella de integridad y la cadena S01–S06")
+    nuevo("verificar", "recalcula la integridad (JSON, vista, fichas) y la cadena S01–S06")
     a = nuevo("entregar", "encargo completo para S08")
     a.add_argument("--json", action="store_true")
     sp.set_defaults(func=_cmd_encargo)
 
 
 def _cmd_frases(args) -> int:
-    """S08 — Las dos frases: la herramienta propone; el auditor corrige y firma."""
+    """S08 — Las dos frases: la herramienta propone; el auditor corrige y firma (contracts/cli-frases.md)."""
     _consola()
     raiz = Path(args.raiz)
     try:
@@ -837,8 +909,9 @@ def _cmd_frases(args) -> int:
             print(f"{v['estado_informado']} · sha256 actual {v['sha256_actual']}")
             for p in v["inconsistencias"]:
                 print(f"  inconsistencia: {p}")
-            if not v["integro"]:
-                return 3
+            for x in v.get("pasos_origen_alterado", []):
+                print(f"  encargo: paso {x} con «origen alterado»")
+            return v["codigo"]
         elif args.accion == "entregar":
             d = frases_mod.entregar(raiz)
             if args.json:
@@ -885,14 +958,17 @@ def _parser_frases(sub) -> None:
 
 
 def _cmd_borrador(args) -> int:
-    """S09 — El borrador: la herramienta propone; el auditor corrige y firma."""
+    """S09 — El borrador: la herramienta propone; el auditor corrige y firma.
+    Códigos (specs/009-borrador-informe/contracts/cli-borrador.md): 0 hecho · 1 regla ·
+    2 falta S08, el producto o un argumento · 3 huella o enlace que no verifica · 4 origen cambió."""
     _consola()
     raiz = Path(args.raiz)
     try:
         if args.accion == "abrir":
-            c = borrador_mod.abrir(raiz, args.fecha or None)
-            print(f"✓ borrador abierto · {len(c['secciones'])} secciones · cliente {c['cliente']} · "
-                  f"estado {borrador_mod.estado_efectivo(raiz)}")
+            c = borrador_mod.abrir(raiz, args.fecha or None, args.autor or None, args.motivo or None)
+            n = c["conteos"]
+            print(f"✓ borrador abierto · {n['secciones']} secciones ({n['partes_no_consta']} partes «no consta») · "
+                  f"{n['enlaces']} enlaces · cliente {c['cliente']} · estado {borrador_mod.estado_efectivo(raiz)}")
             print(f"  {borrador_mod.ARCHIVO_JSON} · {borrador_mod.ARCHIVO_MD}")
             for a in c["avisos"]:
                 print(f"  aviso: {a}")
@@ -900,6 +976,9 @@ def _cmd_borrador(args) -> int:
             s = borrador_mod.corregir(raiz, args.seccion, args.valor, args.motivo,
                                       args.autor, args.fecha or None)
             print(f"✓ sección «{s['nombre']}» corregida (contradicción con el origen verificada)")
+        elif args.accion == "agregar":
+            s = borrador_mod.agregar(raiz, args.titulo, args.valor, args.motivo, args.autor, args.fecha or None)
+            print(f"✓ sección «{s['nombre']}» añadida como aporte del auditor")
         elif args.accion == "revisar":
             borrador_mod.revisar(raiz, args.autor, args.motivo, args.fecha or None)
             print("✓ borrador «revisado»")
@@ -910,18 +989,21 @@ def _cmd_borrador(args) -> int:
         elif args.accion == "verificar":
             v = borrador_mod.verificar(raiz)
             print(f"{v['estado_informado']} · sha256 actual {v['sha256_actual']}")
-            for a in v["anexo_rotos"]:
-                print(f"  anexo roto: {a}")
-            if not v["integro"]:
-                return 3
+            for s in v["cadena_alteradas"]:
+                print(f"  entrega alterada: {s}")
+            for s in v["secciones_alteradas"]:
+                print(f"  sección con origen alterado: {s}")
+            for e in v["enlaces_rotos"]:
+                print(f"  enlace roto {e['id']} · {e['ficha']}: {e['causa']}")
+            return v["codigo"]
         elif args.accion == "entregar":
             d = borrador_mod.entregar(raiz)
             if args.json:
                 print(json.dumps(d, ensure_ascii=False, indent=2, sort_keys=True))
             else:
-                print(f"{len(d['secciones'])} secciones para S10 · firmado: "
-                      f"{'sí' if d['firmado'] else 'no'}")
-    except (borrador_mod.BorradorError, frases_mod.FrasesError) as e:
+                print(f"{len(d['secciones'])} secciones y {len(d['enlaces'])} enlaces para S10 · firmado: "
+                      f"{'sí' if d['firmado'] else 'no'} · {len(d['inconsistencias'])} inconsistencias")
+    except (borrador_mod.BorradorError, frases_mod.FrasesError, encargo_mod.EncargoError) as e:
         print(f"✗ {e}", file=sys.stderr)
         return e.codigo
     return 0
@@ -943,8 +1025,14 @@ def _parser_borrador(sub) -> None:
 
     a = nuevo("abrir", "ensambla el borrador del informe de cierre desde la entrega de S08")
     a.add_argument("--fecha", default="")
+    a.add_argument("--autor", default="", help="solo para rehacer un borrador firmado cuyo origen cambió")
+    a.add_argument("--motivo", default="", help="solo para rehacer un borrador firmado cuyo origen cambió")
     a = nuevo("corregir", "corrige una sección; se rechaza si contradice su entrega de origen")
-    a.add_argument("--seccion", required=True, choices=list(borrador_mod.SECCIONES))
+    a.add_argument("--seccion", required=True, help=f"{', '.join(borrador_mod.SECCIONES)} o un aporte-<slug>")
+    a.add_argument("--valor", required=True)
+    autor_motivo(a)
+    a = nuevo("agregar", "añade una sección escrita por el auditor (su aporte)")
+    a.add_argument("--titulo", required=True)
     a.add_argument("--valor", required=True)
     autor_motivo(a)
     a = nuevo("revisar", "marca el borrador «revisado»")
@@ -953,36 +1041,47 @@ def _parser_borrador(sub) -> None:
     a.add_argument("--firmante", required=True)
     a.add_argument("--motivo", required=True, help="justificación de la firma (principio I)")
     a.add_argument("--fecha", default="")
-    nuevo("verificar", "recalcula huellas, el origen y cada enlace del anexo")
+    nuevo("verificar", "recalcula huellas, el origen, cada sección y cada enlace del anexo")
     a = nuevo("entregar", "borrador completo para S10")
     a.add_argument("--json", action="store_true")
     sp.set_defaults(func=_cmd_borrador)
 
 
 def _cmd_cierre(args) -> int:
-    """S10 — El cierre: la herramienta propone; el auditor corrige y firma."""
+    """S10 — El cierre: la herramienta propone; el auditor corrige y firma; el tercero recorre.
+    Códigos (specs/010-cierre/contracts/cli-cierre.md): 0 hecho · 1 regla · 2 falta S09, el
+    producto o un argumento · 3 huella o enlace sin resolver · 4 origen cambió · 5 S09 sin firmar."""
     _consola()
     raiz = Path(args.raiz)
     try:
         if args.accion == "abrir":
-            c = cierre_mod.abrir(raiz, args.fecha or None)
-            print(f"✓ cierre abierto · {c['conteos']['entradas']} entradas de recorrido · "
-                  f"{c['conteos']['verifican']} verifican · {c['conteos']['pendientes']} pendientes · "
+            c = cierre_mod.abrir(raiz, args.fecha or None, args.autor or None, args.motivo or None)
+            n = c["conteos"]
+            print(f"✓ cierre abierto · {n['entradas']} entradas de recorrido · {n['verifican']} verifican · "
+                  f"{n['no_verifican'] + n['ilegibles'] + n['pendientes']} sin resolver · "
                   f"estado {cierre_mod.estado_efectivo(raiz)}")
             print(f"  {cierre_mod.ARCHIVO_JSON} · {cierre_mod.ARCHIVO_MD}")
             print("  publicar o entregar el informe es decisión del dueño: el cierre no lo ejecuta")
             for a in c["avisos"]:
                 print(f"  aviso: {a}")
         elif args.accion == "corregir":
-            e = cierre_mod.corregir(raiz, args.entrada, args.valor, args.motivo,
-                                    args.autor, args.fecha or None)
-            print(f"✓ entrada {e['id']} corregida (contradicción con el borrador verificada)")
+            r = cierre_mod.corregir(raiz, args.entrada or None, args.valor, args.motivo, args.autor,
+                                    args.fecha or None, campo=args.campo, seccion=args.seccion or None)
+            objeto = f"sección «{r['nombre']}»" if args.seccion else f"entrada {r['id']}"
+            print(f"✓ {objeto} corregida (contradicción con el borrador verificada)")
         elif args.accion == "resolver":
-            e = cierre_mod.resolver(raiz, args.entrada, args.motivo, args.autor, args.fecha or None)
-            print(f"✓ entrada {e['id']} declarada con motivo")
+            e = cierre_mod.resolver(raiz, args.entrada, args.motivo, args.autor, args.fecha or None,
+                                    modo=args.modo)
+            print(f"✓ entrada {e['id']} resuelta ({args.modo}) · estado {e['estado']}")
+        elif args.accion == "concluir":
+            k = cierre_mod.concluir(raiz, args.texto, args.motivo, args.autor, args.fecha or None)
+            print(f"✓ conclusión {k['id']} registrada como texto del auditor")
         elif args.accion == "registrar":
-            reg = cierre_mod.registrar(raiz, args.tercero, args.observaciones, fecha=args.fecha or None)
-            print(f"✓ recorrido registrado por {reg['tercero']} · {reg['fecha']}")
+            entendido = {"si": True, "no": False}.get(args.entendido)
+            reg = cierre_mod.registrar(raiz, args.tercero, args.observaciones, args.recorridos,
+                                       args.verificados, args.no_verifica, entendido, args.fecha or None)
+            print(f"✓ recorrido registrado por {reg['tercero']} · {reg['fecha']} · "
+                  f"{len(reg['discrepancias'])} discrepancias con la herramienta")
         elif args.accion == "revisar":
             cierre_mod.revisar(raiz, args.autor, args.motivo, args.fecha or None)
             print("✓ cierre «revisado»")
@@ -993,8 +1092,11 @@ def _cmd_cierre(args) -> int:
         elif args.accion == "verificar":
             v = cierre_mod.verificar(raiz)
             print(f"{v['estado_informado']} · sha256 actual {v['sha256_actual']}")
-            if not v["integro"]:
-                return 3
+            for e in v["enlaces_rotos"]:
+                print(f"  enlace roto {e['id']} · {e['ficha']}: {e['causa']}")
+            if v["enlaces_abiertos"]:
+                print(f"  {len(v['enlaces_abiertos'])} entradas sin resolver")
+            return v["codigo"]
     except (cierre_mod.CierreError, borrador_mod.BorradorError) as e:
         print(f"✗ {e}", file=sys.stderr)
         return e.codigo
@@ -1002,7 +1104,7 @@ def _cmd_cierre(args) -> int:
 
 
 def _parser_cierre(sub) -> None:
-    sp = sub.add_parser("cierre", help="S10 — abrir, corregir, firmar el informe de cierre")
+    sp = sub.add_parser("cierre", help="S10 — abrir, corregir, firmar y recorrer el informe de cierre")
     acc = sp.add_subparsers(dest="accion", required=True)
 
     def nuevo(nombre, ayuda):
@@ -1017,15 +1119,29 @@ def _parser_cierre(sub) -> None:
 
     a = nuevo("abrir", "informe de cierre a partir del borrador firmado de S09")
     a.add_argument("--fecha", default="")
-    a = nuevo("corregir", "corrige la afirmación de una entrada de la tabla de recorrido")
-    a.add_argument("--entrada", required=True)
+    a.add_argument("--autor", default="", help="solo para rehacer un cierre firmado cuyo origen cambió")
+    a.add_argument("--motivo", default="", help="solo para rehacer un cierre firmado cuyo origen cambió")
+    a = nuevo("corregir", "corrige una entrada de la tabla (afirmación o sección) o la redacción de una sección")
+    a.add_argument("--entrada", default="")
+    a.add_argument("--campo", default="afirmacion", choices=list(cierre_mod.CAMPOS_ENTRADA))
+    a.add_argument("--seccion", default="", help="corrige la redacción de esta sección del informe")
     a.add_argument("--valor", required=True)
     autor_motivo(a)
-    a = nuevo("resolver", "declara con motivo un enlace que no verifica (lo revisa el auditor)")
+    a = nuevo("resolver", "resuelve un enlace abierto: lo declara con motivo o lo da por corregido")
     a.add_argument("--entrada", required=True)
+    a.add_argument("--modo", default="declarar", choices=list(cierre_mod.MODOS_RESOLUCION))
     autor_motivo(a)
-    a = nuevo("registrar", "registra el recorrido del tercero (la herramienta no lo simula)")
+    a = nuevo("concluir", "registra una conclusión del auditor, identificada como su texto")
+    a.add_argument("--texto", required=True)
+    autor_motivo(a)
+    a = nuevo("registrar", "registra el recorrido del tercero sobre el informe firmado (no lo simula)")
     a.add_argument("--tercero", required=True)
+    a.add_argument("--recorridos", type=int, required=True)
+    a.add_argument("--verificados", type=int, required=True)
+    a.add_argument("--no-verifica", dest="no_verifica", action="append", default=[],
+                   help="entrada que el tercero no pudo verificar (repetible)")
+    a.add_argument("--entendido", choices=["si", "no"], default=None,
+                   help="el tercero declara si entendió el informe sin haber estado en la sala")
     a.add_argument("--observaciones", required=True)
     a.add_argument("--fecha", default="")
     a = nuevo("revisar", "marca el cierre «revisado»")
@@ -1036,6 +1152,97 @@ def _parser_cierre(sub) -> None:
     a.add_argument("--fecha", default="")
     nuevo("verificar", "recalcula huellas, el origen y el estado de cada enlace")
     sp.set_defaults(func=_cmd_cierre)
+
+
+# --- M2: línea base, diff y tendencia ---------------------------------------
+
+def _utf8_safe() -> None:
+    for flujo in (sys.stdout, sys.stderr):
+        if hasattr(flujo, "reconfigure"):
+            flujo.reconfigure(errors="replace")
+
+
+def _cmd_baseline(args) -> int:
+    _utf8_safe()
+    cfg = _load(args)
+    try:
+        if args.fijar:
+            e = baseline_mod.set_baseline(cfg, args.fijar, args.por, args.motivo)
+            print(f"✓ línea base fijada: {e['run_id']} · por {e['por']} · {e['fecha']}")
+            if e["motivo"]:
+                print(f"  motivo: {e['motivo']}")
+            return 0
+        e = baseline_mod.get_baseline(cfg)
+        if not e:
+            print("sin línea base fijada (use --fijar <RUN-ID>)")
+            return 0
+        print(f"línea base: {e['run_id']} · por {e.get('por','')} · {e.get('fecha','')}")
+        if e.get("motivo"):
+            print(f"  motivo: {e['motivo']}")
+    except baseline_mod.BaselineError as exc:
+        print(f"✗ {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
+def _cmd_diff(args) -> int:
+    _utf8_safe()
+    cfg = _load(args)
+    try:
+        d = baseline_mod.diff_runs(cfg, args.base, args.run)
+    except baseline_mod.BaselineError as exc:
+        print(f"✗ {exc}", file=sys.stderr)
+        return 2
+    c = d["counts"]
+    print(f"Diff · base {d['base']['run_id']}{' (fijada)' if d['base']['fijada'] else ''} → corrida {d['run']['run_id']}")
+    print(f"  nuevos: {c['nuevos']} · conocidos: {c['conocidos']} · resueltos (ya no observados): {c['resueltos']}")
+    for key, marca in (("nuevos", "+"), ("resueltos", "-")):
+        for r in d[key]:
+            print(f"  {marca} {r['id']} [{r['severity']}] triaje={r['triage']} {r['component']} — {r['title']}")
+    tri = [r for r in d["conocidos"] if r["triage"] != baseline_mod.SIN_TRIAR]
+    if tri:
+        print(f"  conocidos triados: {len(tri)} (" + ", ".join(f"{r['id']}={r['triage']}" for r in tri[:10])
+              + (", …" if len(tri) > 10 else "") + ")")
+    print(f"  vista: {cfg.phase['informe'] / 'diff_corridas.md'}")
+    return 0
+
+
+def _cmd_tendencia(args) -> int:
+    _utf8_safe()
+    cfg = _load(args)
+    t = baseline_mod.trend(cfg)
+    print(f"Tendencia · {t['corridas']} corrida(s) registradas · {t['con_datos']} con datos")
+    print("  conteos observables por corrida; no es dictamen de cumplimiento")
+    for r in t["serie"]:
+        if not r["datos"]:
+            print(f"  {r['run_id']} · sin datos")
+            continue
+        d = "—" if r["delta_abiertos"] is None else f"{r['delta_abiertos']:+d}"
+        print(f"  {r['run_id']} · hallazgos {r['hallazgos']} · abiertos {r['abiertos_total']} (Δ {d}) "
+              f"{json.dumps(r['abiertos'], ensure_ascii=False)} · triados {json.dumps(r['triados'], ensure_ascii=False)} "
+              f"· controles con obs. {r['controles_con_observaciones']} · no evaluados "
+              f"{'—' if r['controles_no_evaluados'] is None else r['controles_no_evaluados']}")
+    print(f"  vista: {cfg.phase['informe'] / 'tendencia_corridas.md'}")
+    return 0
+
+
+def _parser_m2(sub) -> None:
+    sp = sub.add_parser("baseline", help="M2 — fijar o mostrar la línea base")
+    sp.add_argument("--config", default=_DEFAULT_CONFIG, help="ruta a la config JSON del encargo")
+    sp.add_argument("--fijar", default="", help="run_id registrado que pasa a ser la línea base")
+    sp.add_argument("--por", default="", help="quién fija la línea base")
+    sp.add_argument("--motivo", default="", help="por qué se fija")
+    sp.set_defaults(func=_cmd_baseline)
+
+    sp = sub.add_parser("diff", help="M2 — nuevos / conocidos / resueltos entre dos corridas registradas")
+    sp.add_argument("--config", default=_DEFAULT_CONFIG, help="ruta a la config JSON del encargo")
+    sp.add_argument("--base", default="", help="run_id de la línea base (por defecto, la fijada)")
+    sp.add_argument("--run", default="", help="run_id a comparar (por defecto, la última del ledger)")
+    sp.set_defaults(func=_cmd_diff)
+
+    sp = sub.add_parser("tendencia", help="M2 — conteos observables por corrida registrada")
+    sp.add_argument("--config", default=_DEFAULT_CONFIG, help="ruta a la config JSON del encargo")
+    sp.set_defaults(func=_cmd_tendencia)
 
 
 def main(argv=None) -> int:
@@ -1061,6 +1268,10 @@ def main(argv=None) -> int:
                             help="código de salida !=0 si hay hallazgos abiertos en o sobre esta severidad (para CI)")
         if extra == "repro":
             sp.add_argument("--run", required=True, help="run_id de la corrida a reproducir")
+        if extra is True or extra == "repro":
+            sp.add_argument("--sin-plan", default="", dest="sin_plan", metavar="MOTIVO",
+                            help="excepción del ciclo estático (sin red): avanza sin 01_plan/plan.md; "
+                                 "el motivo queda en el ledger y en la custodia")
         if extra == "verify":
             sp.add_argument("--run", required=True, help="run_id a verificar por hallazgo")
             sp.add_argument("--finding", default="", help="verificar solo este id de hallazgo")
@@ -1082,6 +1293,9 @@ def main(argv=None) -> int:
     _parser_frases(sub)
     _parser_borrador(sub)
     _parser_cierre(sub)
+    cli_red.registrar(sub)
+    cli_coherencia.registrar(sub)
+    _parser_m2(sub)
 
     args = p.parse_args(argv)
     return args.func(args)

@@ -13,13 +13,22 @@ from typing import Dict, List
 
 from .config import Config
 from .model import Evidence, Finding, Run
-from . import risk
+from . import correlation, risk
 
 
 def _w(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(text)
+
+
+def _prio(f: Finding) -> str:
+    """Prioridad combinada con coma decimal (castellano, DoD de docs/historia_usuario.md).
+
+    Solo en las vistas legibles: el CSV canónico y los puntajes/vectores CVSS conservan
+    la notación con punto (formato de máquina y notación oficial de FIRST).
+    """
+    return str(risk.priority(f)).replace(".", ",")
 
 
 def _ordered(findings: List[Finding]) -> List[Finding]:
@@ -46,19 +55,85 @@ def write_findings_json(cfg: Config, run_id: str, findings: List[Finding], corre
     return p
 
 
+MATRIZ_CONTROLES_COLS = ["control", "objetivo", "propietario", "implementacion", "evidencia",
+                         "frecuencia", "responsable", "estado", "resultado", "riesgo",
+                         "cumplimiento", "dictamen", "aprobacion", "observaciones_tecnicas",
+                         "referencia", "requisito", "evidencia_tecnica", "ultima_validacion"]
+
+
 def write_matrix_csv(cfg: Config, rows: List[Dict]) -> Path:
+    """Matriz POR CONTROL (vista auxiliar): 04_informe/matriz_controles.csv.
+
+    La matriz canónica de la Fase 3 es por hallazgo y vive en
+    03_hallazgos/matriz_cumplimiento.csv (ver write_compliance_matrix y
+    docs/DECISIONES_DISCREPANCIAS.md).
+    """
+    p = cfg.phase["informe"] / "matriz_controles.csv"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with open(p, "w", encoding="utf-8", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=MATRIZ_CONTROLES_COLS)
+        writer.writeheader()
+        for r in rows:
+            writer.writerow({c: r.get(c, "") for c in MATRIZ_CONTROLES_COLS})
+    return p
+
+
+def write_compliance_matrix(cfg: Config, findings: List[Finding]) -> Path:
+    """Matriz canónica de docs/AUDIT_PROMPT.md (Fase 3): una fila por hallazgo,
+    trazable hasta control ISO, artículo legal (o VALIDAR) y acción."""
     p = cfg.phase["hallazgos"] / "matriz_cumplimiento.csv"
     p.parent.mkdir(parents=True, exist_ok=True)
-    cols = ["control", "objetivo", "propietario", "implementacion", "evidencia",
-            "frecuencia", "responsable", "estado", "resultado", "riesgo",
-            "cumplimiento", "referencia", "requisito", "evidencia_tecnica",
-            "ultima_validacion"]
+    cols = correlation.COLUMNAS_CANONICAS
     with open(p, "w", encoding="utf-8", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=cols)
         writer.writeheader()
-        for r in rows:
+        for r in correlation.compliance_matrix(findings, cfg):
             writer.writerow({c: r.get(c, "") for c in cols})
     return p
+
+
+def _lineas_cvss(f: Finding) -> List[str]:
+    """CVSS de la ficha: v4.0 (objetivo) y v3.1 (línea base del detector, rotulada)."""
+    lines: List[str] = []
+    v4 = f.cvss_v4 or {}
+    if v4:
+        if v4.get("base_score") is not None:
+            punt = f"**{v4['base_score']}** ({v4.get('base_severity', '')})"
+        else:
+            punt = f"no calculado — {v4.get('motivo', 'sin puntaje')}"
+        lines += [
+            "## CVSS v4.0 (versión objetivo)",
+            f"- Vector: `{v4.get('vector') or 'VALIDAR'}`",
+            f"- Puntaje base: {punt}",
+            f"- Origen: {v4.get('origen', '')} · estado: **{v4.get('estado', 'VALIDAR')}**",
+            "",
+        ]
+    if f.cvss:
+        ver = f.cvss.get("version", "3.1")
+        lines += [
+            f"## CVSS v{ver} (línea base del detector, rotulada como v{ver})",
+            f"- Vector: `{f.cvss.get('vector','')}`",
+            f"- Puntaje base: **{f.cvss.get('base_score','')}** ({f.cvss.get('base_severity','')})",
+            f"- Fuente: {f.cvss.get('source','')} — {f.cvss.get('nota','')}",
+            "",
+        ]
+    return lines
+
+
+def _lineas_ley(f: Finding, cfg: Config) -> List[str]:
+    if not f.ley_articulo:
+        return [f"- **Artículo legal afectado:** {correlation.texto_ley_articulo([], cfg)}"]
+    lines = ["- **Artículo legal afectado:**"]
+    for e in f.ley_articulo:
+        if e["articulo"] == correlation.VALIDAR:
+            lines.append(f"  - {e['cita']}: **VALIDAR** — {e['motivo']} · {e['rotulo']}")
+        else:
+            lines.append(f"  - {e['cita']}, {e['epigrafe']} — fuente oficial {e['url']} "
+                         f"(verificado {e['fecha_verificacion']}) · {e['rotulo']} · "
+                         f"aplicabilidad: {e['aplicabilidad']} · por qué: {e['porque']} "
+                         f"(correspondencia con {', '.join(e['controles'])}; revisión humana "
+                         f"{e['revision_humana']})")
+    return lines
 
 
 def write_finding_cards(cfg: Config, findings: List[Finding], ev_by_id: Dict[str, Evidence]) -> List[Path]:
@@ -71,7 +146,7 @@ def write_finding_cards(cfg: Config, findings: List[Finding], ev_by_id: Dict[str
         lines = [
             f"# {f.id} — {f.title}", "",
             f"- **Tipo:** {f.finding_type}",
-            f"- **Severidad:** {f.severity}  ·  **Prioridad combinada:** {risk.priority(f)}",
+            f"- **Severidad:** {f.severity}  ·  **Prioridad combinada:** {_prio(f)}",
             f"- **Estado:** {f.status}  ·  **Confianza:** {f.confidence}",
             f"- **Probabilidad:** {f.probability}  ·  **Impacto:** {f.impact}",
             f"- **Componente:** `{f.component}`",
@@ -80,14 +155,7 @@ def write_finding_cards(cfg: Config, findings: List[Finding], ev_by_id: Dict[str
             "",
             "## Descripción", f.description, "",
         ]
-        if f.cvss:
-            lines += [
-                "## CVSS v3.1",
-                f"- Vector: `{f.cvss.get('vector','')}`",
-                f"- Puntaje base: **{f.cvss.get('base_score','')}** ({f.cvss.get('base_severity','')})",
-                f"- Fuente: {f.cvss.get('source','')} — {f.cvss.get('nota','')}",
-                "",
-            ]
+        lines += _lineas_cvss(f)
         cwe_txt = ", ".join(f"{c} ({cfg.cwe.get(c,{}).get('name','')})" for c in f.cwe) or "n/d"
         lines += [
             "## Clasificación",
@@ -95,7 +163,9 @@ def write_finding_cards(cfg: Config, findings: List[Finding], ev_by_id: Dict[str
             f"- **CVE:** {', '.join(f.cve) if f.cve else 'sin correlación automática — revisión manual'}",
             f"- **Controles ISO:** {', '.join(f.control) or 'n/d'}",
             f"- **Normativas:** {', '.join(f.norma) or 'n/d'}",
+            *_lineas_ley(f, cfg),
             f"- **Impacto de cumplimiento:** {f.impact_compliance or 'n/d'}",
+            f"- **Dictamen de cumplimiento:** no-evaluado ({correlation.PENDIENTE}; lo firma el auditor)",
             "",
             "## Evidencia",
         ]
@@ -124,6 +194,8 @@ def write_finding_cards(cfg: Config, findings: List[Finding], ev_by_id: Dict[str
         p = cfg.phase["hallazgos"] / f"{f.id}.md"
         _w(p, "\n".join(lines))
         out.append(p)
+    # La matriz canónica acompaña a las fichas (salida de la Fase 3).
+    out.append(write_compliance_matrix(cfg, findings))
     return out
 
 
@@ -160,8 +232,7 @@ def _sev_table(counts: Dict[str, int]) -> str:
 
 
 def _resumen_ejecutivo(cfg, run, ordered, counts, inventory, matrix, all_findings=None) -> Path:
-    no_cumple = sum(1 for r in matrix if r["cumplimiento"] == "no-cumple")
-    parcial = sum(1 for r in matrix if r["cumplimiento"] == "parcial")
+    con_obs = sum(1 for r in matrix if r.get("observaciones_tecnicas"))
     all_findings = all_findings if all_findings is not None else ordered
     n_fp = sum(1 for f in all_findings if f.status == "false-positive")
     n_acc = sum(1 for f in all_findings if f.status == "accepted-risk")
@@ -175,8 +246,9 @@ permanece tras su compuerta de autorización y no forma parte de esta ejecución
 ## Estado en una línea
 
 Se analizaron {inventory['totals']['files_scanned']} archivos y hay {len(ordered)}
-hallazgos ABIERTOS. Controles con incumplimiento: {no_cumple}; parciales: {parcial}.
-Triaje humano: {n_fp} descartado(s) como falso positivo, {n_acc} con riesgo aceptado
+hallazgos ABIERTOS. Controles con observaciones técnicas: {con_obs} de {len(matrix)}
+en la matriz; el dictamen de cumplimiento de todos queda «pendiente de validación»
+(no-evaluado): la herramienta no lo deriva de la severidad. Triaje humano: {n_fp} descartado(s) como falso positivo, {n_acc} con riesgo aceptado
 (trazados en registro_triaje.md, fuera de este recuento).
 
 ## Hallazgos por severidad
@@ -188,17 +260,22 @@ Triaje humano: {n_fp} descartado(s) como falso positivo, {n_acc} con riesgo acep
 """
     if top:
         for f in top:
-            body += f"- **[{f.severity}]** {f.title} — `{f.component}` (prioridad {risk.priority(f)}, {', '.join(f.norma) or 'sin normativa'})\n"
+            body += f"- **[{f.severity}]** {f.title} — `{f.component}` (prioridad {_prio(f)}, {', '.join(f.norma) or 'sin normativa'})\n"
     else:
         body += "- Sin hallazgos en este ciclo.\n"
+    if "LEY-21719" in cfg.normativas:
+        body += (f"\n**Ley 21.719:** {correlation.estado_ley('LEY-21719', cfg)}. Su componente se "
+                 "entrega como análisis de brecha y hoja de ruta, no como incumplimiento sancionable.\n")
     body += """
 ## Qué significa y qué sigue
 
-Cada hallazgo tiene evidencia con hash, un CVSS calculado y su encuadre en
-controles y normativas. Los de confianza indirecta están marcados como
-*requiere validación*: son observaciones que un segundo rol debe confirmar antes
-de tratarlas como incumplimiento. El plan de remediación ordena el trabajo por
-prioridad combinada (técnica + obligación legal).
+Cada hallazgo tiene evidencia con hash, CVSS (v4.0 como objetivo y la línea base
+v3.1 rotulada) y su encuadre en controles, normativas y, cuando el catálogo lo
+respalda, artículo legal (si no, VALIDAR). Son observaciones técnicas: el
+dictamen de cumplimiento lo firma el auditor con criterio, aplicabilidad y
+evidencia. Los de confianza indirecta están marcados como *requiere validación*.
+El plan de remediación ordena el trabajo por prioridad combinada (técnica +
+obligación legal).
 """
     p = cfg.phase["informe"] / "resumen_ejecutivo.md"
     _w(p, body)
@@ -213,9 +290,27 @@ def _informe_tecnico(cfg, run, ordered, inventory) -> Path:
             "## Metodología", "",
             "Auditoría estática de solo lectura en 4 fases (planificar, recopilar, "
             "analizar, informar). Detectores deterministas sobre el árbol del "
-            "repositorio; evidencia con hash SHA-256 y timestamp; CVSS v3.1 "
-            "calculado del vector; correlación curada a CWE, controles ISO 27001 y "
-            "normativas declaradas. No se ejecutó nada contra sistemas de red.", "",
+            "repositorio; evidencia con hash SHA-256 y timestamp; correlación curada a "
+            "CWE, controles ISO/IEC 27001:2022 (catálogo del Anexo A, 93 controles) y "
+            "normativas declaradas por el encargo"
+            + (f" (perfil normativo «{cfg.perfil_normativo}»)" if cfg.perfil_normativo else "")
+            + ". No se ejecutó nada contra sistemas de red.", "",
+            "- **CVSS:** la versión objetivo es CVSS v4.0 (scope/alcance.md §7). Cada "
+            "hallazgo conserva el vector v3.1 de la línea base del detector, rotulado como "
+            "v3.1, y un bloque v4.0 con vector, origen y estado. El vector v4.0 se "
+            "transcribe con una regla registrada (docs/DECISIONES_DISCREPANCIAS.md) y queda "
+            "VALIDAR hasta que el auditor lo ajuste; el puntaje v4.0 se calcula con el "
+            "paquete opcional `cvss` "
+            + ("(instalado en esta ejecución)" if correlation.cvss4.disponible()
+               else "(NO instalado en esta ejecución: no se calculó ningún puntaje v4.0)")
+            + ". La severidad y la prioridad de este informe siguen derivándose de la "
+            "línea base v3.1.",
+            "- **Artículo legal:** solo cuando el catálogo oficial (BCN, verificado "
+            "2026-11-02) respalda una correspondencia control→artículo; si no, VALIDAR. "
+            "La aplicabilidad al sujeto auditado la declara el encargo o queda VALIDAR.",
+            "- **Cumplimiento:** ninguna severidad ni CVSS produce por sí sola un dictamen; "
+            "los controles quedan «no-evaluado» (pendiente de validación) hasta la firma "
+            "del auditor.", "",
             "## Entorno evaluado", "",
             f"- Lenguajes: {', '.join(inventory['languages']) or 'n/d'}",
             f"- Gestores de paquetes: {len(inventory['package_managers'])}",
@@ -232,9 +327,13 @@ def _informe_tecnico(cfg, run, ordered, inventory) -> Path:
     for f in ordered:
         body += [
             f"### {f.id} — {f.title}",
-            f"- Severidad **{f.severity}** · prioridad {risk.priority(f)} · estado {f.status} · confianza {f.confidence}",
+            f"- Severidad **{f.severity}** · prioridad {_prio(f)} · estado {f.status} · confianza {f.confidence}",
             f"- Componente `{f.component}` · detector {f.source}",
-            f"- CVSS `{f.cvss.get('vector','n/d')}` = **{f.cvss.get('base_score','n/d')}**" if f.cvss else "- CVSS n/d",
+            (f"- CVSS v4.0 `{f.cvss_v4.get('vector') or 'VALIDAR'}` = "
+             f"**{f.cvss_v4.get('base_score') if f.cvss_v4.get('base_score') is not None else 'no calculado'}** "
+             f"({f.cvss_v4.get('estado', 'VALIDAR')})") if f.cvss_v4 else "- CVSS v4.0 n/d",
+            f"- CVSS v{f.cvss.get('version','3.1')} `{f.cvss.get('vector','n/d')}` = **{f.cvss.get('base_score','n/d')}** (línea base)" if f.cvss else "- CVSS n/d",
+            f"- Artículo legal: {correlation.texto_ley_articulo(f.ley_articulo, cfg)}",
             f"- CWE {', '.join(f.cwe) or 'n/d'} · CVE {', '.join(f.cve) if f.cve else 'manual'} · Controles {', '.join(f.control) or 'n/d'} · Normativas {', '.join(f.norma) or 'n/d'}",
             f"- Evidencia: {', '.join(f.evidence)}",
             f"- Reproducir: `{f.reproduction.get('command','')}`",
@@ -254,7 +353,7 @@ def _plan_remediacion(cfg, ordered) -> Path:
     for f in ordered:
         plazo = _plazo(f.severity)
         action = (f.remediation or "n/d").replace("\n", " ")[:160]
-        body.append(f"| {risk.priority(f)} | {f.id} | {f.title[:50]} | `{f.component}` | {action} | {f.responsible_roles[0] if f.responsible_roles else 'n/d'} | {plazo} |")
+        body.append(f"| {_prio(f)} | {f.id} | {f.title[:50]} | `{f.component}` | {action} | {f.responsible_roles[0] if f.responsible_roles else 'n/d'} | {plazo} |")
     if not ordered:
         body.append("| - | - | sin hallazgos | - | - | - | - |")
     p = cfg.phase["informe"] / "plan_remediacion.md"
@@ -272,7 +371,7 @@ def _riesgos(cfg, ordered) -> Path:
             "| ID | Severidad | Probabilidad | Impacto | Prioridad | Estado |",
             "|---|---|---|---|---|---|"]
     for f in ordered:
-        body.append(f"| {f.id} | {f.severity} | {f.probability} | {f.impact} | {risk.priority(f)} | {f.status} |")
+        body.append(f"| {f.id} | {f.severity} | {f.probability} | {f.impact} | {_prio(f)} | {f.status} |")
     if not ordered:
         body.append("| - | - | - | - | - | - |")
     p = cfg.phase["informe"] / "riesgos.md"
@@ -289,26 +388,42 @@ def _mapa_cve_cwe_cvss(cfg, ordered) -> Path:
         nota = ("CVE: en este ciclo no corrió SCA; se marca para revisión manual "
                 "con una herramienta de SCA. CWE y CVSS sí están presentes.")
     body = ["# Mapa CVE / CWE / CVSS", "", nota, "",
-            "| ID | CWE | CVSS (vector → base) | CVE |", "|---|---|---|---|"]
+            "CVSS v4.0 es la versión objetivo; la columna v3.1 es la línea base del "
+            "detector, rotulada como tal. Un v4.0 transcrito queda VALIDAR.", "",
+            "| ID | CWE | CVSS v4.0 (vector → base, estado) | CVSS v3.1 (vector → base) | CVE |",
+            "|---|---|---|---|---|"]
     for f in ordered:
         cwe = ", ".join(f.cwe) or "n/d"
         cvss = f"`{f.cvss.get('vector','')}` → {f.cvss.get('base_score','')}" if f.cvss else "n/d"
+        v4 = f.cvss_v4 or {}
+        cvss4_txt = (f"`{v4.get('vector') or 'VALIDAR'}` → "
+                     f"{v4.get('base_score') if v4.get('base_score') is not None else 'no calculado'}, "
+                     f"{v4.get('estado', 'VALIDAR')}") if v4 else "n/d"
         cve = ", ".join(f.cve) if f.cve else "revisión manual"
-        body.append(f"| {f.id} | {cwe} | {cvss} | {cve} |")
+        body.append(f"| {f.id} | {cwe} | {cvss4_txt} | {cvss} | {cve} |")
     if not ordered:
-        body.append("| - | - | - | - |")
+        body.append("| - | - | - | - | - |")
     p = cfg.phase["informe"] / "mapa_cve_cwe_cvss.md"
     _w(p, "\n".join(body))
     return p
 
 
 def _matriz_normativas(cfg, matrix) -> Path:
+    perfil = f" (perfil normativo «{cfg.perfil_normativo}»)" if cfg.perfil_normativo else ""
     body = ["# Matriz de normativas y controles", "",
-            f"Normativas aplicables declaradas: {', '.join(cfg.normativas)}", "",
-            "| Control | Objetivo | Cumplimiento | Riesgo | Referencia | Última validación |",
-            "|---|---|---|---|---|---|"]
+            f"Normativas aplicables declaradas: {', '.join(cfg.normativas)}{perfil}", "",
+            "Vista por control (auxiliar; CSV en `matriz_controles.csv`). La matriz canónica "
+            "por hallazgo es `../03_hallazgos/matriz_cumplimiento.csv`. El cumplimiento queda "
+            "«no-evaluado» (pendiente de validación) hasta la firma del auditor: las "
+            "observaciones técnicas no son un dictamen (principio II).", ""]
+    if "LEY-21719" in cfg.normativas:
+        body += [f"Ley 21.719: {correlation.estado_ley('LEY-21719', cfg)}; se informa como brecha.", ""]
+    body += ["| Control | Título | Observaciones técnicas | Cumplimiento | Riesgo técnico | Referencia | Última validación |",
+             "|---|---|---|---|---|---|---|"]
     for r in matrix:
-        body.append(f"| {r['control']} | {r['objetivo'][:48]} | {r['cumplimiento']} | {r['riesgo']} | {r['referencia']} | {r['ultima_validacion']} |")
+        body.append(f"| {r['control']} | {r['objetivo'][:48]} | {r.get('observaciones_tecnicas', 0)} | {r['cumplimiento']} ({r.get('dictamen', '')}) | {r['riesgo']} | {r['referencia']} | {r['ultima_validacion']} |")
+    if not matrix:
+        body.append("| - | (ISO-27001 fuera del perfil normativo) | - | - | - | - | - |")
     p = cfg.phase["informe"] / "matriz_normativas.md"
     _w(p, "\n".join(body))
     return p
@@ -376,7 +491,8 @@ def _indice(cfg, run, paths) -> Path:
              "- Mapa navegable (HTML, abrir en el navegador): [mapa.html](mapa.html)",
              "- SARIF 2.1.0 (CI / code scanning): `hallazgos.sarif.json`",
              "- Inventario: `../02_evidencia/inventario.json`",
-             "- Fichas de hallazgo y matriz: `../03_hallazgos/`",
+             "- Fichas de hallazgo y matriz canónica: `../03_hallazgos/` (`matriz_cumplimiento.csv`)",
+             "- Matriz por control (auxiliar): `matriz_controles.csv`",
              "- Evidencia cruda con hash: `../evidence/" + run.run_id + "/`",
              "- Ledger de ejecución: `../.c4a/runs.jsonl`"]
     p = cfg.phase["informe"] / "README.md"

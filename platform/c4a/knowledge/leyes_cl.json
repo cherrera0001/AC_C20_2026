@@ -1,0 +1,1365 @@
+{
+ "_nota": "Catálogo de artículos de la Ley 21.663 y de la Ley 21.719 (esta última, a través del texto de la Ley 19.628 que sustituye y que rige desde 2026-12-01). Registra número, epígrafe e identificadores oficiales; el texto completo se consulta en la fuente. Generado del XML oficial de la Biblioteca del Congreso Nacional (servicio obtxml de Ley Chile).",
+ "_fuente": "Biblioteca del Congreso Nacional de Chile, Ley Chile (https://www.bcn.cl/leychile)",
+ "_fecha_verificacion": "2026-11-02",
+ "_condicion_uso": "Texto legal oficial y de acceso público. La herramienta registra número y epígrafe; la aplicabilidad al sujeto auditado no se infiere: la declara el encargo (config «aplicabilidad_legal») o queda VALIDAR. Una correspondencia control→artículo es una sugerencia explicada, nunca prueba de incumplimiento (principio IV).",
+ "_revision_humana": {
+  "estado": "pendiente",
+  "revisor": null,
+  "fecha": null,
+  "nota": "El auditor firma la revisión del catálogo y de las correspondencias; la herramienta no la marca como revisada."
+ },
+ "LEY-21663": {
+  "nombre": "Ley 21.663, Ley Marco de Ciberseguridad",
+  "id_norma": 1202434,
+  "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434",
+  "promulgacion": "2024-03-26",
+  "publicacion": "2024-04-08",
+  "version_consultada": "2024-04-08",
+  "sha256_xml_consultado": "2302f99063d5603ec74a9efbc3ebfb47d988e4cfb535a2383a609f3f37a9cb62",
+  "vigencia_desde": "2025-01-01",
+  "nota_vigencia": "Vigencia general desde 2025-01-01 y disposiciones diferidas (entre ellas los arts. 8 y 9) desde 2025-03-01, según el DFL publicado el 2024-12-24. Dato tomado de fuentes secundarias: VALIDAR contra el DFL en BCN.",
+  "rotulo": "obligación exigible a los sujetos obligados (art. 4)",
+  "cita_articulo": "Ley 21.663 art. {art}",
+  "articulos": {
+   "1": {
+    "epigrafe": "Objeto",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496161",
+    "id_parte": "10496161",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "2": {
+    "epigrafe": "Definiciones",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496162",
+    "id_parte": "10496162",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "3": {
+    "epigrafe": "Principios rectores",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496163",
+    "id_parte": "10496163",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "4": {
+    "epigrafe": "Ámbito de aplicación",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496166",
+    "id_parte": "10496166",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "5": {
+    "epigrafe": "Operadores de importancia vital",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496167",
+    "id_parte": "10496167",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "6": {
+    "epigrafe": "Procedimiento de calificación de los operadores de importancia vital",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496168",
+    "id_parte": "10496168",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "7": {
+    "epigrafe": "Deberes generales",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496170",
+    "id_parte": "10496170",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "8": {
+    "epigrafe": "Deberes específicos de los operadores de importancia vital",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496171",
+    "id_parte": "10496171",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "9": {
+    "epigrafe": "Deber de reportar",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496172",
+    "id_parte": "10496172",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "10": {
+    "epigrafe": "Agencia Nacional de Ciberseguridad",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496175",
+    "id_parte": "10496175",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "11": {
+    "epigrafe": "Atribuciones",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496176",
+    "id_parte": "10496176",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "12": {
+    "epigrafe": "Dirección de la Agencia",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496178",
+    "id_parte": "10496178",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "13": {
+    "epigrafe": "Subdirección",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496179",
+    "id_parte": "10496179",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "14": {
+    "epigrafe": "Atribuciones del Director o Directora Nacional",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496180",
+    "id_parte": "10496180",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "15": {
+    "epigrafe": "Del patrimonio de la Agencia",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496181",
+    "id_parte": "10496181",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "16": {
+    "epigrafe": "Nombramiento de autoridades",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496182",
+    "id_parte": "10496182",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "17": {
+    "epigrafe": "Del personal de la Agencia",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496183",
+    "id_parte": "10496183",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "18": {
+    "epigrafe": "Prohibiciones e inhabilidades",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496184",
+    "id_parte": "10496184",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "19": {
+    "epigrafe": "Notificación responsable de vulnerabilidades",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496185",
+    "id_parte": "10496185",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "20": {
+    "epigrafe": "Consejo Multisectorial sobre Ciberseguridad",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496187",
+    "id_parte": "10496187",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "21": {
+    "epigrafe": "Funcionamiento del Consejo",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496188",
+    "id_parte": "10496188",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "22": {
+    "epigrafe": "De las causales de cesación",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496189",
+    "id_parte": "10496189",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "23": {
+    "epigrafe": "Red de Conectividad Segura del Estado",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496191",
+    "id_parte": "10496191",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "24": {
+    "epigrafe": "Equipo Nacional de Respuesta a Incidentes de Seguridad Informática",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496193",
+    "id_parte": "10496193",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "25": {
+    "epigrafe": "Coordinación regulatoria",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496195",
+    "id_parte": "10496195",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "26": {
+    "epigrafe": "Normativa sectorial",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496196",
+    "id_parte": "10496196",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "27": {
+    "epigrafe": "Incidentes de efecto significativo",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496197",
+    "id_parte": "10496197",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "28": {
+    "epigrafe": "Centros de Certificación",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496198",
+    "id_parte": "10496198",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "29": {
+    "epigrafe": "Equipo de Respuesta a Incidentes de Seguridad Informática de la Defensa Nacional",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496200",
+    "id_parte": "10496200",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "30": {
+    "epigrafe": "De las funciones del CSIRT de la Defensa Nacional",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496201",
+    "id_parte": "10496201",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "31": {
+    "epigrafe": "De los Equipos de Respuesta a Incidentes de Seguridad Informática Institucionales de la Defensa Nacional",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496202",
+    "id_parte": "10496202",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "32": {
+    "epigrafe": "Deber de reporte al CSIRT de la Defensa Nacional",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496203",
+    "id_parte": "10496203",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "33": {
+    "epigrafe": "De la reserva de información",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496205",
+    "id_parte": "10496205",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "34": {
+    "epigrafe": "Extensión de la obligación de reserva",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496206",
+    "id_parte": "10496206",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "35": {
+    "epigrafe": "Deber de reserva de la Agencia",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496207",
+    "id_parte": "10496207",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "36": {
+    "epigrafe": "Sanciones",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496208",
+    "id_parte": "10496208",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "37": {
+    "epigrafe": "Competencia de la autoridad sectorial",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496210",
+    "id_parte": "10496210",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "38": {
+    "epigrafe": "Infracciones",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496211",
+    "id_parte": "10496211",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "39": {
+    "epigrafe": "De las infracciones de los operadores de importancia vital",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496212",
+    "id_parte": "10496212",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "40": {
+    "epigrafe": "De las sanciones",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496213",
+    "id_parte": "10496213",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "41": {
+    "epigrafe": "Procedimiento simplificado",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496214",
+    "id_parte": "10496214",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "42": {
+    "epigrafe": "Procedimiento administrativo sancionador",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496215",
+    "id_parte": "10496215",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "43": {
+    "epigrafe": "De los recursos",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496216",
+    "id_parte": "10496216",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "44": {
+    "epigrafe": "Forma de pago de las multas",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496217",
+    "id_parte": "10496217",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "45": {
+    "epigrafe": "Pronto pago",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496218",
+    "id_parte": "10496218",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "46": {
+    "epigrafe": "Procedimiento de reclamación judicial",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496219",
+    "id_parte": "10496219",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "47": {
+    "epigrafe": "Responsabilidad administrativa del jefe superior del organismo de la Administración del Estado",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496220",
+    "id_parte": "10496220",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "48": {
+    "epigrafe": "Comité Interministerial sobre Ciberseguridad",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496222",
+    "id_parte": "10496222",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "49": {
+    "epigrafe": "De los integrantes del Comité",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496223",
+    "id_parte": "10496223",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "50": {
+    "epigrafe": "De la Secretaría Ejecutiva",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496224",
+    "id_parte": "10496224",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "51": {
+    "epigrafe": "De la información reservada",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496225",
+    "id_parte": "10496225",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "52": {
+    "epigrafe": "Del reglamento",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496226",
+    "id_parte": "10496226",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "53": {
+    "epigrafe": "Regímenes especiales",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496228",
+    "id_parte": "10496228",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "54": {
+    "epigrafe": "sin epígrafe en el texto oficial; modifica el art. 25 de la Ley 20.424",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496230",
+    "id_parte": "10496230",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   },
+   "55": {
+    "epigrafe": "sin epígrafe en el texto oficial; modifica la Ley 21.459",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434&idParte=10496231",
+    "id_parte": "10496231",
+    "version_texto": "2024-04-08",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn"
+   }
+  },
+  "correspondencias": {
+   "A.8.8": {
+    "articulos": [
+     "7"
+    ],
+    "porque": "El art. 7 obliga a aplicar de forma permanente medidas para prevenir, reportar y resolver incidentes; la gestión de vulnerabilidades técnicas es una de esas medidas.",
+    "revision_humana": "pendiente"
+   },
+   "A.5.1": {
+    "articulos": [
+     "8"
+    ],
+    "porque": "El art. 8 letra a) exige a los operadores de importancia vital un sistema de gestión de seguridad de la información (solo si el auditado es OIV).",
+    "revision_humana": "pendiente"
+   },
+   "A.5.24": {
+    "articulos": [
+     "9"
+    ],
+    "porque": "El art. 9 fija el deber de reportar al CSIRT Nacional (alerta temprana, actualización e informe final).",
+    "revision_humana": "pendiente"
+   },
+   "A.5.25": {
+    "articulos": [
+     "9"
+    ],
+    "porque": "La evaluación de eventos decide si el incidente puede tener efecto significativo (art. 27) y activa el deber de reporte del art. 9.",
+    "revision_humana": "pendiente"
+   },
+   "A.5.26": {
+    "articulos": [
+     "9"
+    ],
+    "porque": "La respuesta a incidentes incluye el reporte al CSIRT Nacional que exige el art. 9.",
+    "revision_humana": "pendiente"
+   },
+   "A.5.29": {
+    "articulos": [
+     "8"
+    ],
+    "porque": "El art. 8 letra c) exige planes de continuidad operacional y ciberseguridad (solo OIV).",
+    "revision_humana": "pendiente"
+   },
+   "A.5.30": {
+    "articulos": [
+     "8"
+    ],
+    "porque": "El art. 8 letra c) exige planes de continuidad operacional (solo OIV).",
+    "revision_humana": "pendiente"
+   },
+   "A.8.16": {
+    "articulos": [
+     "8"
+    ],
+    "porque": "El art. 8 letra d) exige revisión y análisis continuo de redes y sistemas para detectar acciones que comprometan la ciberseguridad (solo OIV).",
+    "revision_humana": "pendiente"
+   }
+  }
+ },
+ "LEY-21719": {
+  "nombre": "Ley 21.719, regula la protección y el tratamiento de los datos personales y crea la Agencia de Protección de Datos Personales",
+  "id_norma": 1209272,
+  "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+  "promulgacion": "2024-11-25",
+  "publicacion": "2024-12-13",
+  "sha256_xml_consultado": "4b60e4c81b043b7f74f744c711ea9a382be2f38db6732ab6b8a0728a5c64480c",
+  "vigencia_desde": "2026-12-01",
+  "fundamento_vigencia": "Art. primero transitorio de la Ley 21.719: las modificaciones a la Ley 19.628 entran en vigencia el día primero del mes vigésimo cuarto posterior a su publicación (2024-12-13, por lo tanto 2026-12-01). Sin modificación en BCN al 2026-11-02.",
+  "nota_vigencia": "Hay un proyecto de ley de postergación (a 2027-12-01 según scope/alcance.md §3). Mientras no se publique como ley, la fecha oficial es 2026-12-01. VALIDAR al inicio de cada encargo.",
+  "rotulo": "brecha/preparación mientras no rija",
+  "norma_modificada": {
+   "nombre": "Ley 19.628, texto que rige desde 2026-12-01",
+   "id_norma": 141599,
+   "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idVersion=2026-12-01",
+   "sha256_xml_consultado": "3e3d2f5fd5bb2f75f5b70d1916cd34357ce28e9469434c1162a3c01d0dbda000"
+  },
+  "cita_articulo": "Ley 21.719 (Ley 19.628 art. {art})",
+  "articulos": {
+   "1": {
+    "epigrafe": "Objeto y ámbito de aplicación",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=8642681",
+    "id_parte": "8642681",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "1 bis": {
+    "epigrafe": "Ámbito de aplicación territorial",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10527821",
+    "id_parte": "10527821",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "2": {
+    "epigrafe": "Definiciones",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=8642683",
+    "id_parte": "8642683",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "3": {
+    "epigrafe": "Principios",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=8642684",
+    "id_parte": "8642684",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "4": {
+    "epigrafe": "Derechos del titular de datos",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528044",
+    "id_parte": "10528044",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "5": {
+    "epigrafe": "Derecho de acceso",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528045",
+    "id_parte": "10528045",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "6": {
+    "epigrafe": "Derecho de rectificación",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528046",
+    "id_parte": "10528046",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "7": {
+    "epigrafe": "Derecho de supresión",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528047",
+    "id_parte": "10528047",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "8": {
+    "epigrafe": "Derecho de Oposición",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528048",
+    "id_parte": "10528048",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "8 bis": {
+    "epigrafe": "Decisiones individuales automatizadas, incluida la elaboración de perfiles",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528049",
+    "id_parte": "10528049",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "8 ter": {
+    "epigrafe": "Derecho de bloqueo del tratamiento",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528050",
+    "id_parte": "10528050",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "9": {
+    "epigrafe": "Derecho a la portabilidad de los datos personales",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528051",
+    "id_parte": "10528051",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "10": {
+    "epigrafe": "Forma y medios de ejercer los derechos del titular de datos",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528052",
+    "id_parte": "10528052",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "11": {
+    "epigrafe": "Procedimiento ante el responsable de datos",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528053",
+    "id_parte": "10528053",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "12": {
+    "epigrafe": "Regla general del tratamiento de datos",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528055",
+    "id_parte": "10528055",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "13": {
+    "epigrafe": "Otras fuentes de licitud del tratamiento de datos",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528056",
+    "id_parte": "10528056",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "14": {
+    "epigrafe": "Obligaciones del responsable de datos",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528057",
+    "id_parte": "10528057",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "14 bis": {
+    "epigrafe": "Deber de secreto o confidencialidad",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528058",
+    "id_parte": "10528058",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "14 ter": {
+    "epigrafe": "Deber de información y transparencia",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528059",
+    "id_parte": "10528059",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "14 quáter": {
+    "epigrafe": "Deber de protección desde el diseño y por defecto",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528060",
+    "id_parte": "10528060",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "14 quinquies": {
+    "epigrafe": "Deber de adoptar medidas de seguridad",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528061",
+    "id_parte": "10528061",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "14 sexies": {
+    "epigrafe": "Deber de reportar las vulneraciones a las medidas de seguridad",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528062",
+    "id_parte": "10528062",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "14 septies": {
+    "epigrafe": "Diferenciación de estándares de cumplimiento",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528063",
+    "id_parte": "10528063",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "15": {
+    "epigrafe": "Cesión de datos personales",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528064",
+    "id_parte": "10528064",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "15 bis": {
+    "epigrafe": "Tratamiento de datos a través de un tercero mandatario o encargado",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528065",
+    "id_parte": "10528065",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "15 ter": {
+    "epigrafe": "Evaluación de impacto en protección de datos personales",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528066",
+    "id_parte": "10528066",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "16": {
+    "epigrafe": "Regla general para el tratamiento de datos personales sensibles",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528068",
+    "id_parte": "10528068",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "16 bis": {
+    "epigrafe": "Datos personales sensibles relativos a la salud y al perfil biológico humano",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528069",
+    "id_parte": "10528069",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "16 ter": {
+    "epigrafe": "Datos personales biométricos",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528070",
+    "id_parte": "10528070",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "16 quáter": {
+    "epigrafe": "Datos personales relativos a los niños, niñas y adolescentes",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528072",
+    "id_parte": "10528072",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "16 quinquies": {
+    "epigrafe": "Datos personales con fines históricos, estadísticos, científicos y de estudios o investigaciones",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528073",
+    "id_parte": "10528073",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "16 sexies": {
+    "epigrafe": "Datos de geolocalización",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528074",
+    "id_parte": "10528074",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "17": {
+    "epigrafe": "Regla general del tratamiento de datos relativos a obligaciones de carácter financiero, bancario o comercial",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=8642700",
+    "id_parte": "8642700",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "18": {
+    "epigrafe": "Limitación del tratamiento de datos para obligaciones financieras, bancarias o comerciales",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=8642702",
+    "id_parte": "8642702",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "19": {
+    "epigrafe": "Efectos de la extinción de la obligación económica, bancaria o comercial",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=8642703",
+    "id_parte": "8642703",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "20": {
+    "epigrafe": "Regla general del tratamiento de datos por órganos públicos",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=8642704",
+    "id_parte": "8642704",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "21": {
+    "epigrafe": "Principios y normas aplicables al tratamiento de datos de los órganos públicos",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=8642706",
+    "id_parte": "8642706",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "22": {
+    "epigrafe": "Comunicación o cesión de datos por un órgano público",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=8642707",
+    "id_parte": "8642707",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "23": {
+    "epigrafe": "Ejercicio de los derechos del titular, procedimiento administrativo de tutela y reclamo de ilegalidad",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10527873",
+    "id_parte": "10527873",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "24": {
+    "epigrafe": "Regímenes especiales",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10527874",
+    "id_parte": "10527874",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "25": {
+    "epigrafe": "Datos relativos a infracciones penales, civiles, administrativas y disciplinarias",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10527875",
+    "id_parte": "10527875",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "26": {
+    "epigrafe": "Reglamento",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10527876",
+    "id_parte": "10527876",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "27": {
+    "epigrafe": "Regla general de autorización",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=8642708",
+    "id_parte": "8642708",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "28": {
+    "epigrafe": "Regla de determinación de países adecuados y demás normas aplicables a la transferencia internacional de datos",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10527822",
+    "id_parte": "10527822",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "29": {
+    "epigrafe": "Fiscalización",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10527823",
+    "id_parte": "10527823",
+    "version_texto": "2026-12-01",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "30": {
+    "epigrafe": "Agencia de Protección de Datos Personales",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528497",
+    "id_parte": "10528497",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "30 bis": {
+    "epigrafe": "Funciones y atribuciones de la Agencia",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528498",
+    "id_parte": "10528498",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "30 ter": {
+    "epigrafe": "Dirección de la Agencia",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528499",
+    "id_parte": "10528499",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "30 quáter": {
+    "epigrafe": "Miembros del Consejo Directivo de la Agencia",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528500",
+    "id_parte": "10528500",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "30 quinquies": {
+    "epigrafe": "Inhabilidades e incompatibilidades",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528501",
+    "id_parte": "10528501",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "30 sexies": {
+    "epigrafe": "Remoción de consejeros y causales de cesación",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528502",
+    "id_parte": "10528502",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "30 septies": {
+    "epigrafe": "Remuneración",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528503",
+    "id_parte": "10528503",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "30 octies": {
+    "epigrafe": "Estatutos Agencia",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528504",
+    "id_parte": "10528504",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "30 nonies": {
+    "epigrafe": "Funciones y atribuciones del presidente del Consejo Directivo de la Agencia",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528505",
+    "id_parte": "10528505",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "31": {
+    "epigrafe": "Coordinación regulatoria con el Consejo para la Transparencia",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528506",
+    "id_parte": "10528506",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "32": {
+    "epigrafe": "Personal de la Agencia y fiscalización",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528507",
+    "id_parte": "10528507",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "32 bis": {
+    "epigrafe": "Del patrimonio",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528508",
+    "id_parte": "10528508",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "33": {
+    "epigrafe": "Régimen general de responsabilidad",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528510",
+    "id_parte": "10528510",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "34": {
+    "epigrafe": "Infracciones leves, graves y gravísimas",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528512",
+    "id_parte": "10528512",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "34 bis": {
+    "epigrafe": "Infracciones leves",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528513",
+    "id_parte": "10528513",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "34 ter": {
+    "epigrafe": "Infracciones graves",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528514",
+    "id_parte": "10528514",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "34 quáter": {
+    "epigrafe": "Infracciones gravísimas",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528515",
+    "id_parte": "10528515",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "35": {
+    "epigrafe": "Sanciones",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528516",
+    "id_parte": "10528516",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "36": {
+    "epigrafe": "Circunstancias atenuantes y agravantes de responsabilidad",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528517",
+    "id_parte": "10528517",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "37": {
+    "epigrafe": "Determinación del monto de las multas",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528518",
+    "id_parte": "10528518",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "38": {
+    "epigrafe": "Sanciones accesorias",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528519",
+    "id_parte": "10528519",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "39": {
+    "epigrafe": "Registro Nacional de Sanciones y Cumplimiento",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528520",
+    "id_parte": "10528520",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "40": {
+    "epigrafe": "Prescripción",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528521",
+    "id_parte": "10528521",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "41": {
+    "epigrafe": "Procedimiento administrativo de tutela de derechos",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528523",
+    "id_parte": "10528523",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "42": {
+    "epigrafe": "Procedimiento administrativo por infracción de ley",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528524",
+    "id_parte": "10528524",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "43": {
+    "epigrafe": "Procedimiento de reclamación judicial",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528526",
+    "id_parte": "10528526",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "44": {
+    "epigrafe": "Responsabilidad administrativa del jefe superior del órgano público",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528528",
+    "id_parte": "10528528",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "45": {
+    "epigrafe": "Responsabilidad del funcionario infractor",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528529",
+    "id_parte": "10528529",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "46": {
+    "epigrafe": "Deber de los funcionarios de reserva y confidencialidad",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528530",
+    "id_parte": "10528530",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "47": {
+    "epigrafe": "Norma general",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528532",
+    "id_parte": "10528532",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "48": {
+    "epigrafe": "Prevención de infracciones",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528533",
+    "id_parte": "10528533",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "49": {
+    "epigrafe": "Modelo de prevención de infracciones",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528534",
+    "id_parte": "10528534",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "50": {
+    "epigrafe": "Atribuciones del delegado",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528535",
+    "id_parte": "10528535",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "51": {
+    "epigrafe": "Certificación, registro, supervisión del modelo de prevención de infracciones y reglamento",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528536",
+    "id_parte": "10528536",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "52": {
+    "epigrafe": "Vigencia de los certificados",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528537",
+    "id_parte": "10528537",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "53": {
+    "epigrafe": "Revocación de la certificación",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528538",
+    "id_parte": "10528538",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "54": {
+    "epigrafe": "Regla general del tratamiento de datos personales",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528540",
+    "id_parte": "10528540",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   },
+   "55": {
+    "epigrafe": "Ejercicio de los derechos y reclamaciones",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=141599&idParte=10528541",
+    "id_parte": "10528541",
+    "version_texto": "2024-12-13",
+    "fecha_verificacion": "2026-11-02",
+    "verificacion": "verificado-bcn",
+    "norma": "Ley 19.628, texto dado por la Ley 21.719"
+   }
+  },
+  "correspondencias": {
+   "A.8.24": {
+    "articulos": [
+     "14 quinquies"
+    ],
+    "porque": "El art. 14 quinquies (deber de adoptar medidas de seguridad) menciona expresamente la seudonimización y el cifrado de datos personales.",
+    "revision_humana": "pendiente"
+   },
+   "A.8.3": {
+    "articulos": [
+     "14 quinquies"
+    ],
+    "porque": "El art. 14 quinquies exige medidas que eviten el acceso no autorizado a los datos personales.",
+    "revision_humana": "pendiente"
+   },
+   "A.8.11": {
+    "articulos": [
+     "14 quinquies"
+    ],
+    "porque": "El enmascaramiento de datos es una forma de seudonimización, medida citada en el art. 14 quinquies.",
+    "revision_humana": "pendiente"
+   },
+   "A.8.12": {
+    "articulos": [
+     "14 quinquies"
+    ],
+    "porque": "La prevención de fuga de datos protege la confidencialidad que exige el art. 14 quinquies.",
+    "revision_humana": "pendiente"
+   },
+   "A.8.13": {
+    "articulos": [
+     "14 quinquies"
+    ],
+    "porque": "El art. 14 quinquies letra c) exige poder restaurar la disponibilidad y el acceso a los datos tras un incidente.",
+    "revision_humana": "pendiente"
+   },
+   "A.5.34": {
+    "articulos": [
+     "14 quinquies"
+    ],
+    "porque": "Privacidad y protección de datos personales: el deber de seguridad del art. 14 quinquies es su anclaje directo.",
+    "revision_humana": "pendiente"
+   },
+   "A.8.25": {
+    "articulos": [
+     "14 quáter"
+    ],
+    "porque": "El art. 14 quáter exige protección de los datos desde el diseño y por defecto.",
+    "revision_humana": "pendiente"
+   },
+   "A.8.27": {
+    "articulos": [
+     "14 quáter"
+    ],
+    "porque": "Los principios de arquitectura segura concretan la protección desde el diseño del art. 14 quáter.",
+    "revision_humana": "pendiente"
+   },
+   "A.5.24": {
+    "articulos": [
+     "14 sexies"
+    ],
+    "porque": "El art. 14 sexies exige reportar a la Agencia las vulneraciones a las medidas de seguridad.",
+    "revision_humana": "pendiente"
+   },
+   "A.5.26": {
+    "articulos": [
+     "14 sexies"
+    ],
+    "porque": "La respuesta a incidentes con datos personales incluye el reporte del art. 14 sexies.",
+    "revision_humana": "pendiente"
+   }
+  }
+ }
+}

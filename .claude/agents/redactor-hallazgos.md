@@ -9,8 +9,8 @@ corrige y firma (principio I).
 
 ## Entradas
 
-- Evidencia registrada en `evidence/MANIFEST.md` (ruta + hash). Sin evidencia
-  registrada no hay ficha.
+- Evidencia registrada en `evidence/<run_id>/SHA256SUMS.txt` (ruta + hash de los bytes
+  guardados) y asentada en `evidence/CUSTODIA.jsonl`. Sin evidencia registrada no hay ficha.
 - Formato de ficha en `03_hallazgos/README.md`.
 
 ## Reglas (principios II y IV)

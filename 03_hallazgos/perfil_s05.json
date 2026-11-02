@@ -2,6 +2,7 @@
   "avisos": [
     "El perfil se basa en una cita no firmada."
   ],
+  "citas_excluidas": [],
   "estado_aprobacion": "borrador",
   "historial": [
     {
@@ -13,10 +14,10 @@
   ],
   "origen": {
     "archivo": "03_hallazgos/citas_s04.json",
-    "entrega_sha256": "217dfc43c7de98bcd16b142958cc46d40265418de5e83120311e58abb2404858",
+    "entrega_sha256": "dfc753e33929346942b4685415140febaf0315af352eff496d4114b1582ee13d",
     "estado": "sin firma",
     "firmado": false,
-    "sha256": "caa20b0f97e984a102b401ff5d166f20d36675d732fe56c6393c163ac351b967"
+    "sha256": "09b325a0385585fc0641082eca0cffd626fab374a0e739b1d9c25a41f43417a0"
   },
   "producto": "S05 — El perfil",
   "secciones": [
@@ -25,12 +26,17 @@
       "estado_aprobacion": "borrador",
       "evidencias": [],
       "falta": [
-        "requiere solicitud documental"
+        "síntesis del auditor",
+        "no consta: requiere solicitud documental; función que requiere políticas, personas o procesos: una prueba de red no la acredita",
+        "vacío N-e67d5a69f4: requiere solicitud documental"
       ],
       "funcion": "Gobernar",
       "id": "P-e7352c0b4a",
+      "marcas": [],
+      "no_consta": "requiere solicitud documental; función que requiere políticas, personas o procesos: una prueba de red no la acredita",
       "riesgos": [],
       "sintesis": "Borrador: la función Gobernar recoge 0 riesgo(s) citado(s) y 1 vacío(s) con motivo. Lo completa el auditor con su lectura.",
+      "sintesis_por": "herramienta",
       "vacios": [
         {
           "activo": "Metasploitable2",
@@ -52,15 +58,19 @@
       "estado_aprobacion": "borrador",
       "evidencias": [],
       "falta": [
-        "compuerta cerrada",
-        "compuerta cerrada",
-        "sin evidencia",
-        "compuerta cerrada"
+        "síntesis del auditor",
+        "no consta: compuerta cerrada; sin evidencia",
+        "vacío N-6fe7ab3a93: compuerta cerrada",
+        "vacío N-a7de244d2f: sin evidencia",
+        "vacío N-fa2c174a34: compuerta cerrada"
       ],
       "funcion": "Identificar",
       "id": "P-54f2c03a90",
+      "marcas": [],
+      "no_consta": "compuerta cerrada; sin evidencia",
       "riesgos": [],
-      "sintesis": "Borrador: la función Identificar recoge 0 riesgo(s) citado(s) y 4 vacío(s) con motivo. Lo completa el auditor con su lectura.",
+      "sintesis": "Borrador: la función Identificar recoge 0 riesgo(s) citado(s) y 3 vacío(s) con motivo. Lo completa el auditor con su lectura.",
+      "sintesis_por": "herramienta",
       "vacios": [
         {
           "activo": "Metasploitable2",
@@ -69,19 +79,6 @@
             "valor": "Vulnerabilidades conocidas (CVE) y configuraciones inseguras"
           },
           "id": "N-6fe7ab3a93",
-          "marcas": [
-            "alcance pendiente"
-          ],
-          "motivo": "compuerta cerrada",
-          "resultado": "no-ejecutado"
-        },
-        {
-          "activo": "Metasploitable2",
-          "dominio": {
-            "fila": "A-ad0247cfde",
-            "valor": "Cifrado en tránsito (TLS/SSH) y exposición de datos"
-          },
-          "id": "N-7ed136fffd",
           "marcas": [
             "alcance pendiente"
           ],
@@ -121,12 +118,18 @@
       "estado_aprobacion": "borrador",
       "evidencias": [],
       "falta": [
-        "compuerta cerrada"
+        "síntesis del auditor",
+        "no consta: compuerta cerrada",
+        "vacío N-196c7c4a76: compuerta cerrada",
+        "vacío N-7ed136fffd: compuerta cerrada"
       ],
       "funcion": "Proteger",
       "id": "P-9f944b0487",
+      "marcas": [],
+      "no_consta": "compuerta cerrada",
       "riesgos": [],
-      "sintesis": "Borrador: la función Proteger recoge 0 riesgo(s) citado(s) y 1 vacío(s) con motivo. Lo completa el auditor con su lectura.",
+      "sintesis": "Borrador: la función Proteger recoge 0 riesgo(s) citado(s) y 2 vacío(s) con motivo. Lo completa el auditor con su lectura.",
+      "sintesis_por": "herramienta",
       "vacios": [
         {
           "activo": "Metasploitable2",
@@ -140,6 +143,19 @@
           ],
           "motivo": "compuerta cerrada",
           "resultado": "no-ejecutado"
+        },
+        {
+          "activo": "Metasploitable2",
+          "dominio": {
+            "fila": "A-ad0247cfde",
+            "valor": "Cifrado en tránsito (TLS/SSH) y exposición de datos"
+          },
+          "id": "N-7ed136fffd",
+          "marcas": [
+            "alcance pendiente"
+          ],
+          "motivo": "compuerta cerrada",
+          "resultado": "no-ejecutado"
         }
       ]
     },
@@ -147,33 +163,51 @@
       "correcciones": [],
       "estado_aprobacion": "borrador",
       "evidencias": [],
-      "falta": [],
+      "falta": [
+        "síntesis del auditor",
+        "no consta: sin riesgos citados ni vacíos con esta función en la entrega de S04"
+      ],
       "funcion": "Detectar",
       "id": "P-f13e749f99",
+      "marcas": [],
+      "no_consta": "sin riesgos citados ni vacíos con esta función en la entrega de S04",
       "riesgos": [],
       "sintesis": "",
+      "sintesis_por": "herramienta",
       "vacios": []
     },
     {
       "correcciones": [],
       "estado_aprobacion": "borrador",
       "evidencias": [],
-      "falta": [],
+      "falta": [
+        "síntesis del auditor",
+        "no consta: sin riesgos citados ni vacíos con esta función en la entrega de S04; función que requiere políticas, personas o procesos: una prueba de red no la acredita"
+      ],
       "funcion": "Responder",
       "id": "P-8630a0dc25",
+      "marcas": [],
+      "no_consta": "sin riesgos citados ni vacíos con esta función en la entrega de S04; función que requiere políticas, personas o procesos: una prueba de red no la acredita",
       "riesgos": [],
       "sintesis": "",
+      "sintesis_por": "herramienta",
       "vacios": []
     },
     {
       "correcciones": [],
       "estado_aprobacion": "borrador",
       "evidencias": [],
-      "falta": [],
+      "falta": [
+        "síntesis del auditor",
+        "no consta: sin riesgos citados ni vacíos con esta función en la entrega de S04; función que requiere políticas, personas o procesos: una prueba de red no la acredita"
+      ],
       "funcion": "Recuperar",
       "id": "P-e340bb728d",
+      "marcas": [],
+      "no_consta": "sin riesgos citados ni vacíos con esta función en la entrega de S04; función que requiere políticas, personas o procesos: una prueba de red no la acredita",
       "riesgos": [],
       "sintesis": "",
+      "sintesis_por": "herramienta",
       "vacios": []
     }
   ],

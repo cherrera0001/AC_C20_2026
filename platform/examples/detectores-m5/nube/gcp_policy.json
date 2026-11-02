@@ -1,0 +1,8 @@
+{
+  "_c4a_fixture": "FIXTURE SINTÉTICO C4A (M5): política IAM de GCP ficticia.",
+  "bindings": [
+    {"role": "roles/owner", "members": ["user:dueno@example.org"]},
+    {"role": "roles/storage.objectViewer", "members": ["allUsers"]},
+    {"role": "roles/viewer", "members": ["group:lectores@example.org"]}
+  ]
+}

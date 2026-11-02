@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Borrador S09 — El borrador (04_informe/borrador_s09.json)",
+  "type": "object",
+  "required": ["producto", "version_esquema", "cliente", "origen", "cadena", "secciones", "enlaces", "conteos", "estado_aprobacion", "historial", "avisos"],
+  "additionalProperties": false,
+  "properties": {
+    "producto": { "const": "S09 — El borrador" },
+    "version_esquema": { "const": "1" },
+    "cliente": { "const": "Comercial Andes Sur SpA" },
+    "origen": {
+      "type": "object",
+      "required": ["archivo", "sha256", "entrega_sha256", "firmado", "estado"],
+      "additionalProperties": false,
+      "properties": {
+        "archivo": { "const": "04_informe/frases_s08.json" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "entrega_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "firmado": { "type": "boolean" },
+        "estado": { "type": ["string", "null"] }
+      }
+    },
+    "cadena": {
+      "type": "object",
+      "required": ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08"],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^S0[1-8]$": {
+          "type": "object",
+          "required": ["archivo", "sha256", "estado"],
+          "additionalProperties": false,
+          "properties": {
+            "archivo": { "type": "string" },
+            "sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+            "estado": { "type": "string" }
+          }
+        }
+      }
+    },
+    "secciones": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["id", "nombre", "titulo", "origen", "origenes", "contenido", "no_consta", "aporte", "estado_aprobacion", "marcas", "correcciones"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^B-[0-9a-f]{10}$" },
+          "nombre": { "type": "string", "pattern": "^(encabezado|resumen|desarrollo|acciones|vacios|anexo|aporte-[a-z0-9-]+)$" },
+          "titulo": { "type": "string", "minLength": 1 },
+          "origen": { "type": "string" },
+          "origenes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["archivo", "sha256"],
+              "additionalProperties": false,
+              "properties": { "archivo": { "type": "string" }, "sha256": { "type": ["string", "null"] } }
+            }
+          },
+          "contenido": { "type": "string", "minLength": 1 },
+          "no_consta": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["parte", "motivo"],
+              "additionalProperties": false,
+              "properties": { "parte": { "type": "string" }, "motivo": { "type": "string", "minLength": 1 } }
+            }
+          },
+          "aporte": { "type": "boolean" },
+          "estado_aprobacion": { "enum": ["borrador", "revisado"] },
+          "marcas": { "type": "array", "items": { "enum": ["contradice el origen"] } },
+          "correcciones": { "type": "array" }
+        }
+      }
+    },
+    "enlaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "seccion", "afirmacion", "tipo", "ficha", "huella_ficha", "origen", "huella_origen", "sin_copia", "nota"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^V-[0-9a-f]{10}$" },
+          "seccion": { "type": "string" },
+          "afirmacion": { "type": "string", "minLength": 1 },
+          "tipo": { "enum": ["entrega", "ficha", "evidencia"] },
+          "ficha": { "type": "string" },
+          "huella_ficha": { "type": ["string", "null"] },
+          "origen": { "type": "string" },
+          "huella_origen": { "type": ["string", "null"] },
+          "sin_copia": { "type": "boolean" },
+          "nota": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "conteos": {
+      "type": "object",
+      "required": ["riesgos", "vacios", "controles", "pendientes", "secciones", "secciones_con_material", "secciones_no_consta", "partes_no_consta", "enlaces", "evidencias", "referencias_sin_copia"],
+      "additionalProperties": false
+    },
+    "estado_aprobacion": { "enum": ["borrador", "revisado"] },
+    "historial": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tipo", "autor", "fecha", "motivo"],
+        "properties": { "tipo": { "enum": ["propuesta", "correccion", "aporte", "revision", "firma_anulada"] } }
+      }
+    },
+    "avisos": { "type": "array", "items": { "type": "string" } }
+  }
+}

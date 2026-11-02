@@ -1,8 +1,15 @@
 {
   "avisos": [
-    "La cita se basa en un enunciado no firmado."
+    "La cita se basa en un enunciado no firmado.",
+    "El enunciado de origen se basa en un registro no firmado."
   ],
   "citas": [],
+  "entrega": {
+    "archivo": "03_hallazgos/enunciados_s03.json",
+    "entrega_sha256": "f310e6eda72e225c51fbc9a12c827ab4ebe3d384bdb9dc5cd45790b4f24bb162",
+    "firmado": false,
+    "sha256": "d2b7aff468351a606d6f64082493b57e75d47592c3180093e758e16852e7ad5d"
+  },
   "estado_aprobacion": "borrador",
   "historial": [
     {
@@ -12,13 +19,6 @@
       "tipo": "propuesta"
     }
   ],
-  "origen": {
-    "archivo": "03_hallazgos/enunciados_s03.json",
-    "entrega_sha256": "f310e6eda72e225c51fbc9a12c827ab4ebe3d384bdb9dc5cd45790b4f24bb162",
-    "estado": "sin firma",
-    "firmado": false,
-    "sha256": "f7b8d1e13704ae58c86e15e9c30be63cd3d3c20621b8bb3c22d7c7b1a3253941"
-  },
   "producto": "S04 — La cita",
   "vacios": [
     {

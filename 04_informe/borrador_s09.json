@@ -1,6 +1,387 @@
 {
   "avisos": [],
+  "cadena": {
+    "S01": {
+      "archivo": "scope/alcance_s01.json",
+      "estado": "borrador",
+      "sha256": "0cb39a0a26ef03cf63c3b4c058be32c73b8fde695b5e69a55f2558757b60757d"
+    },
+    "S02": {
+      "archivo": "02_evidencia/registro_s02.json",
+      "estado": "borrador",
+      "sha256": "e2152c749e92d6c80efb2743271cdb5f241403cee0bbf4e949c14dc92319ac15"
+    },
+    "S03": {
+      "archivo": "03_hallazgos/enunciados_s03.json",
+      "estado": "borrador",
+      "sha256": "d2b7aff468351a606d6f64082493b57e75d47592c3180093e758e16852e7ad5d"
+    },
+    "S04": {
+      "archivo": "03_hallazgos/citas_s04.json",
+      "estado": "borrador",
+      "sha256": "09b325a0385585fc0641082eca0cffd626fab374a0e739b1d9c25a41f43417a0"
+    },
+    "S05": {
+      "archivo": "03_hallazgos/perfil_s05.json",
+      "estado": "borrador",
+      "sha256": "3f9928bc412dfc687fdddd6ed0d3ec35f10c6361588775e2f62fda8c83b78260"
+    },
+    "S06": {
+      "archivo": "03_hallazgos/lista_s06.json",
+      "estado": "borrador",
+      "sha256": "77a77ff8b7fd0e66df4bdeef8b00390c3c6277338798b63085f62f5e33c8f274"
+    },
+    "S07": {
+      "archivo": "01_plan/encargo_s07.json",
+      "estado": "borrador · íntegro",
+      "sha256": "21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf"
+    },
+    "S08": {
+      "archivo": "04_informe/frases_s08.json",
+      "estado": "sin firma",
+      "sha256": "989cc41385b0a30ed321a5076e4d00746954e09dff4529200fcdc0ed39db7683"
+    }
+  },
   "cliente": "Comercial Andes Sur SpA",
+  "conteos": {
+    "controles": 0,
+    "enlaces": 27,
+    "evidencias": 0,
+    "partes_no_consta": 5,
+    "pendientes": 0,
+    "referencias_sin_copia": 0,
+    "riesgos": 0,
+    "secciones": 6,
+    "secciones_con_material": 6,
+    "secciones_no_consta": 0,
+    "vacios": 8
+  },
+  "enlaces": [
+    {
+      "afirmacion": "El alcance del ejercicio es el declarado y firmado en S01",
+      "ficha": "scope/alcance_s01.md",
+      "huella_ficha": "8b4c66aa012b298f009e8a74b38ed9d5d9ae760b54ae59aa2b277fceadc2b55f",
+      "huella_origen": "0cb39a0a26ef03cf63c3b4c058be32c73b8fde695b5e69a55f2558757b60757d",
+      "id": "V-29d9ebd8fc",
+      "nota": null,
+      "origen": "scope/alcance_s01.json",
+      "seccion": "encabezado",
+      "sin_copia": false,
+      "tipo": "ficha"
+    },
+    {
+      "afirmacion": "El resumen para la gerencia es la frase de gerencia de S08",
+      "ficha": "04_informe/frase-gerencia.md",
+      "huella_ficha": "64cd35a19521788283967a57daa0bc2f0b6362c28007c31cba2d1c6361f16c85",
+      "huella_origen": "989cc41385b0a30ed321a5076e4d00746954e09dff4529200fcdc0ed39db7683",
+      "id": "V-068e2ecfef",
+      "nota": null,
+      "origen": "04_informe/frases_s08.json",
+      "seccion": "resumen",
+      "sin_copia": false,
+      "tipo": "ficha"
+    },
+    {
+      "afirmacion": "La función Gobernar del perfil recoge 0 riesgo(s) citado(s)",
+      "ficha": "03_hallazgos/perfil-gobernar.md",
+      "huella_ficha": "081fd6db04e4b9fc1f9589aeb68d86a88e74a27b7972ace31486879983306f61",
+      "huella_origen": "3f9928bc412dfc687fdddd6ed0d3ec35f10c6361588775e2f62fda8c83b78260",
+      "id": "V-6f60d80ba0",
+      "nota": null,
+      "origen": "03_hallazgos/perfil_s05.json",
+      "seccion": "desarrollo",
+      "sin_copia": false,
+      "tipo": "ficha"
+    },
+    {
+      "afirmacion": "La función Identificar del perfil recoge 0 riesgo(s) citado(s)",
+      "ficha": "03_hallazgos/perfil-identificar.md",
+      "huella_ficha": "bb269c2a9abef7ae73e37856d7345ff621a9eb15ccf231f2f398c12f23fa794c",
+      "huella_origen": "3f9928bc412dfc687fdddd6ed0d3ec35f10c6361588775e2f62fda8c83b78260",
+      "id": "V-a738ce9912",
+      "nota": null,
+      "origen": "03_hallazgos/perfil_s05.json",
+      "seccion": "desarrollo",
+      "sin_copia": false,
+      "tipo": "ficha"
+    },
+    {
+      "afirmacion": "La función Proteger del perfil recoge 0 riesgo(s) citado(s)",
+      "ficha": "03_hallazgos/perfil-proteger.md",
+      "huella_ficha": "076300df6a65a55a1768b6f7b0ca472ad57adab52bebce9d3f22775479afacaa",
+      "huella_origen": "3f9928bc412dfc687fdddd6ed0d3ec35f10c6361588775e2f62fda8c83b78260",
+      "id": "V-0046bc1000",
+      "nota": null,
+      "origen": "03_hallazgos/perfil_s05.json",
+      "seccion": "desarrollo",
+      "sin_copia": false,
+      "tipo": "ficha"
+    },
+    {
+      "afirmacion": "La función Detectar del perfil recoge 0 riesgo(s) citado(s)",
+      "ficha": "03_hallazgos/perfil-detectar.md",
+      "huella_ficha": "13c3e50052da54a8fd5cc15d362a3415f24f49f9a61dfdc9d14e39d94d09f6f8",
+      "huella_origen": "3f9928bc412dfc687fdddd6ed0d3ec35f10c6361588775e2f62fda8c83b78260",
+      "id": "V-d923ccb278",
+      "nota": null,
+      "origen": "03_hallazgos/perfil_s05.json",
+      "seccion": "desarrollo",
+      "sin_copia": false,
+      "tipo": "ficha"
+    },
+    {
+      "afirmacion": "La función Responder del perfil recoge 0 riesgo(s) citado(s)",
+      "ficha": "03_hallazgos/perfil-responder.md",
+      "huella_ficha": "fe481a1112738bcd7afc161a3f00c3b0bc8a7d44f563aae53a44fe2c819c245a",
+      "huella_origen": "3f9928bc412dfc687fdddd6ed0d3ec35f10c6361588775e2f62fda8c83b78260",
+      "id": "V-39938f7541",
+      "nota": null,
+      "origen": "03_hallazgos/perfil_s05.json",
+      "seccion": "desarrollo",
+      "sin_copia": false,
+      "tipo": "ficha"
+    },
+    {
+      "afirmacion": "La función Recuperar del perfil recoge 0 riesgo(s) citado(s)",
+      "ficha": "03_hallazgos/perfil-recuperar.md",
+      "huella_ficha": "4afd3245e09a78973cd0f72177e65a77bb1007415070c0f60d47eb3e21a29bc2",
+      "huella_origen": "3f9928bc412dfc687fdddd6ed0d3ec35f10c6361588775e2f62fda8c83b78260",
+      "id": "V-31e025b7ee",
+      "nota": null,
+      "origen": "03_hallazgos/perfil_s05.json",
+      "seccion": "desarrollo",
+      "sin_copia": false,
+      "tipo": "ficha"
+    },
+    {
+      "afirmacion": "La frase para quien corrige es la frase técnica de S08",
+      "ficha": "04_informe/frase-tecnica.md",
+      "huella_ficha": "3ec48f7330f96c68e8e2e1fcff1502b26d32668122f647419b2c77e980139d5d",
+      "huella_origen": "989cc41385b0a30ed321a5076e4d00746954e09dff4529200fcdc0ed39db7683",
+      "id": "V-cd29a65e6f",
+      "nota": null,
+      "origen": "04_informe/frases_s08.json",
+      "seccion": "acciones",
+      "sin_copia": false,
+      "tipo": "ficha"
+    },
+    {
+      "afirmacion": "El paso E-3601ef79e8 del encargo queda condicionado",
+      "ficha": "01_plan/encargo-E-3601ef79e8.md",
+      "huella_ficha": "da5a1878964f323e2840fd6469320d57166a4c6ba79da7d1452a950a90d06395",
+      "huella_origen": "21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf",
+      "id": "V-00e0cb5c7d",
+      "nota": null,
+      "origen": "01_plan/encargo_s07.json",
+      "seccion": "acciones",
+      "sin_copia": false,
+      "tipo": "ficha"
+    },
+    {
+      "afirmacion": "El paso E-3adad4e8ef del encargo queda condicionado",
+      "ficha": "01_plan/encargo-E-3adad4e8ef.md",
+      "huella_ficha": "8d8ffaec596b61580a88bd2bd3ef5196fb75b45ee5ed99ef2a84dc8cb06f940e",
+      "huella_origen": "21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf",
+      "id": "V-2c72c307f3",
+      "nota": null,
+      "origen": "01_plan/encargo_s07.json",
+      "seccion": "acciones",
+      "sin_copia": false,
+      "tipo": "ficha"
+    },
+    {
+      "afirmacion": "El paso E-5f0f370a56 del encargo queda condicionado",
+      "ficha": "01_plan/encargo-E-5f0f370a56.md",
+      "huella_ficha": "5bac7f4912e58f1784aa57a7b23f3716fe56dffc925744de03a815509fc060b8",
+      "huella_origen": "21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf",
+      "id": "V-cb4c732692",
+      "nota": null,
+      "origen": "01_plan/encargo_s07.json",
+      "seccion": "acciones",
+      "sin_copia": false,
+      "tipo": "ficha"
+    },
+    {
+      "afirmacion": "El paso E-72e88053a9 del encargo queda condicionado",
+      "ficha": "01_plan/encargo-E-72e88053a9.md",
+      "huella_ficha": "cf28f88f5d37f2be4966e78bcdda8f640d4d6c6b110ee4137e6ef6aba771d932",
+      "huella_origen": "21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf",
+      "id": "V-55f18210cc",
+      "nota": null,
+      "origen": "01_plan/encargo_s07.json",
+      "seccion": "acciones",
+      "sin_copia": false,
+      "tipo": "ficha"
+    },
+    {
+      "afirmacion": "El paso E-769783a840 del encargo queda condicionado",
+      "ficha": "01_plan/encargo-E-769783a840.md",
+      "huella_ficha": "ad102531314275db815c89e30793372e329d7ed05abee6096e0e8ddb5acfb00d",
+      "huella_origen": "21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf",
+      "id": "V-9258d74f25",
+      "nota": null,
+      "origen": "01_plan/encargo_s07.json",
+      "seccion": "acciones",
+      "sin_copia": false,
+      "tipo": "ficha"
+    },
+    {
+      "afirmacion": "El paso E-a46e8ca5f5 del encargo queda condicionado",
+      "ficha": "01_plan/encargo-E-a46e8ca5f5.md",
+      "huella_ficha": "1e31cc3bf9f8909b4f2e515dc8fbba33495a561395e1efc294fc2d258740182c",
+      "huella_origen": "21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf",
+      "id": "V-7df005ad28",
+      "nota": null,
+      "origen": "01_plan/encargo_s07.json",
+      "seccion": "acciones",
+      "sin_copia": false,
+      "tipo": "ficha"
+    },
+    {
+      "afirmacion": "El paso E-abdd19494a del encargo queda condicionado",
+      "ficha": "01_plan/encargo-E-abdd19494a.md",
+      "huella_ficha": "e6ae96dbc912c7319fc0b3442b9b083ee813fc72c2370e339c6c844b59cf326f",
+      "huella_origen": "21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf",
+      "id": "V-1ef75fce2d",
+      "nota": null,
+      "origen": "01_plan/encargo_s07.json",
+      "seccion": "acciones",
+      "sin_copia": false,
+      "tipo": "ficha"
+    },
+    {
+      "afirmacion": "El paso E-d1baeeb536 del encargo queda condicionado",
+      "ficha": "01_plan/encargo-E-d1baeeb536.md",
+      "huella_ficha": "5c45e900116bc87209249d02430c260c388cd20cad95f3f2e23c38f84088f7db",
+      "huella_origen": "21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf",
+      "id": "V-3e68b8ffa0",
+      "nota": null,
+      "origen": "01_plan/encargo_s07.json",
+      "seccion": "acciones",
+      "sin_copia": false,
+      "tipo": "ficha"
+    },
+    {
+      "afirmacion": "Los vacíos quedan escritos como condición en el encargo",
+      "ficha": "01_plan/encargo_s07.md",
+      "huella_ficha": "fffbd8085fd859dd3f0ceff18a5e3c6c9b80e040033420470830b3e6a2482670",
+      "huella_origen": "21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf",
+      "id": "V-9b7d82031c",
+      "nota": null,
+      "origen": "01_plan/encargo_s07.json",
+      "seccion": "vacios",
+      "sin_copia": false,
+      "tipo": "ficha"
+    },
+    {
+      "afirmacion": "Los vacíos provienen del registro de hechos de S02",
+      "ficha": "02_evidencia/registro_s02.md",
+      "huella_ficha": "401472821e0b5500eb3c33e08fb20d454bbb1a57da7ff66243c4186dc3433fba",
+      "huella_origen": "e2152c749e92d6c80efb2743271cdb5f241403cee0bbf4e949c14dc92319ac15",
+      "id": "V-456c9b4840",
+      "nota": null,
+      "origen": "02_evidencia/registro_s02.json",
+      "seccion": "vacios",
+      "sin_copia": false,
+      "tipo": "ficha"
+    },
+    {
+      "afirmacion": "La entrega S01 es la que cita este borrador",
+      "ficha": "scope/alcance_s01.json",
+      "huella_ficha": "0cb39a0a26ef03cf63c3b4c058be32c73b8fde695b5e69a55f2558757b60757d",
+      "huella_origen": "0cb39a0a26ef03cf63c3b4c058be32c73b8fde695b5e69a55f2558757b60757d",
+      "id": "V-9d8f339883",
+      "nota": null,
+      "origen": "scope/alcance_s01.json",
+      "seccion": "anexo",
+      "sin_copia": false,
+      "tipo": "entrega"
+    },
+    {
+      "afirmacion": "La entrega S02 es la que cita este borrador",
+      "ficha": "02_evidencia/registro_s02.json",
+      "huella_ficha": "e2152c749e92d6c80efb2743271cdb5f241403cee0bbf4e949c14dc92319ac15",
+      "huella_origen": "e2152c749e92d6c80efb2743271cdb5f241403cee0bbf4e949c14dc92319ac15",
+      "id": "V-7a211c8b3f",
+      "nota": null,
+      "origen": "02_evidencia/registro_s02.json",
+      "seccion": "anexo",
+      "sin_copia": false,
+      "tipo": "entrega"
+    },
+    {
+      "afirmacion": "La entrega S03 es la que cita este borrador",
+      "ficha": "03_hallazgos/enunciados_s03.json",
+      "huella_ficha": "d2b7aff468351a606d6f64082493b57e75d47592c3180093e758e16852e7ad5d",
+      "huella_origen": "d2b7aff468351a606d6f64082493b57e75d47592c3180093e758e16852e7ad5d",
+      "id": "V-4a3b61cae6",
+      "nota": null,
+      "origen": "03_hallazgos/enunciados_s03.json",
+      "seccion": "anexo",
+      "sin_copia": false,
+      "tipo": "entrega"
+    },
+    {
+      "afirmacion": "La entrega S04 es la que cita este borrador",
+      "ficha": "03_hallazgos/citas_s04.json",
+      "huella_ficha": "09b325a0385585fc0641082eca0cffd626fab374a0e739b1d9c25a41f43417a0",
+      "huella_origen": "09b325a0385585fc0641082eca0cffd626fab374a0e739b1d9c25a41f43417a0",
+      "id": "V-12220625e1",
+      "nota": null,
+      "origen": "03_hallazgos/citas_s04.json",
+      "seccion": "anexo",
+      "sin_copia": false,
+      "tipo": "entrega"
+    },
+    {
+      "afirmacion": "La entrega S05 es la que cita este borrador",
+      "ficha": "03_hallazgos/perfil_s05.json",
+      "huella_ficha": "3f9928bc412dfc687fdddd6ed0d3ec35f10c6361588775e2f62fda8c83b78260",
+      "huella_origen": "3f9928bc412dfc687fdddd6ed0d3ec35f10c6361588775e2f62fda8c83b78260",
+      "id": "V-2c0914c50f",
+      "nota": null,
+      "origen": "03_hallazgos/perfil_s05.json",
+      "seccion": "anexo",
+      "sin_copia": false,
+      "tipo": "entrega"
+    },
+    {
+      "afirmacion": "La entrega S06 es la que cita este borrador",
+      "ficha": "03_hallazgos/lista_s06.json",
+      "huella_ficha": "77a77ff8b7fd0e66df4bdeef8b00390c3c6277338798b63085f62f5e33c8f274",
+      "huella_origen": "77a77ff8b7fd0e66df4bdeef8b00390c3c6277338798b63085f62f5e33c8f274",
+      "id": "V-acab49647c",
+      "nota": null,
+      "origen": "03_hallazgos/lista_s06.json",
+      "seccion": "anexo",
+      "sin_copia": false,
+      "tipo": "entrega"
+    },
+    {
+      "afirmacion": "La entrega S07 es la que cita este borrador",
+      "ficha": "01_plan/encargo_s07.json",
+      "huella_ficha": "21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf",
+      "huella_origen": "21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf",
+      "id": "V-b0cc140d42",
+      "nota": null,
+      "origen": "01_plan/encargo_s07.json",
+      "seccion": "anexo",
+      "sin_copia": false,
+      "tipo": "entrega"
+    },
+    {
+      "afirmacion": "La entrega S08 es la que cita este borrador",
+      "ficha": "04_informe/frases_s08.json",
+      "huella_ficha": "989cc41385b0a30ed321a5076e4d00746954e09dff4529200fcdc0ed39db7683",
+      "huella_origen": "989cc41385b0a30ed321a5076e4d00746954e09dff4529200fcdc0ed39db7683",
+      "id": "V-8979c9da33",
+      "nota": null,
+      "origen": "04_informe/frases_s08.json",
+      "seccion": "anexo",
+      "sin_copia": false,
+      "tipo": "entrega"
+    }
+  ],
   "estado_aprobacion": "borrador",
   "historial": [
     {
@@ -12,74 +393,189 @@
   ],
   "origen": {
     "archivo": "04_informe/frases_s08.json",
-    "cadena": {
-      "S01": "borrador",
-      "S02": "borrador",
-      "S03": "borrador",
-      "S04": "borrador",
-      "S05": "borrador",
-      "S06": "borrador"
-    },
-    "entrega_sha256": "3f521587e5580c2d36b38f0229223ecf1e2a1d4ecf31a34b0597ef630f1e2b73",
+    "entrega_sha256": "781f0fd3846397b39100896c62d95407c7a030a6489f154c6d52793cd7ea0830",
     "estado": "sin firma",
     "firmado": false,
-    "sha256": "fab606c3d9ccd8aa204e002add9682e8cb6f8b8b18db71cf8755191098e52f76"
+    "sha256": "989cc41385b0a30ed321a5076e4d00746954e09dff4529200fcdc0ed39db7683"
   },
   "producto": "S09 — El borrador",
   "secciones": [
     {
-      "contenido": "Informe de cierre — Comercial Andes Sur SpA\n\nActivo auditado: Metasploitable2.\nAlcance: `scope/alcance_s01.json` (huella `0cb39a0a26ef03cf63c3b4c058be32c73b8fde695b5e69a55f2558757b60757d`).\nCliente: Comercial Andes Sur SpA.\nCadena de productos: S01–S08, con huellas en el anexo de trazabilidad.",
+      "aporte": false,
+      "contenido": "Informe de cierre — Comercial Andes Sur SpA\n\nActivo auditado: Metasploitable2.\nAlcance: `scope/alcance_s01.json` (huella `0cb39a0a26ef03cf63c3b4c058be32c73b8fde695b5e69a55f2558757b60757d`).\nCliente: Comercial Andes Sur SpA.\nCadena de productos: S01–S08, con su huella y estado de firma en el anexo de trazabilidad.",
       "correcciones": [],
       "estado_aprobacion": "borrador",
-      "huella_origen": "0cb39a0a26ef03cf63c3b4c058be32c73b8fde695b5e69a55f2558757b60757d",
       "id": "B-9f1ea5fbc9",
+      "marcas": [],
+      "no_consta": [],
       "nombre": "encabezado",
-      "origen": "S01 (alcance)"
+      "origen": "S01 (alcance)",
+      "origenes": [
+        {
+          "archivo": "scope/alcance_s01.json",
+          "sha256": "0cb39a0a26ef03cf63c3b4c058be32c73b8fde695b5e69a55f2558757b60757d"
+        }
+      ],
+      "titulo": "Encabezado"
     },
     {
-      "contenido": "La revisión de Metasploitable2 no dejó riesgos sobre lo verificado. Quedan 8 vacíos por verificar (compuerta cerrada; requiere solicitud documental). El resultado se organizó con las seis funciones del NIST CSF 2.0 y se proponen 13 medidas de protección aplicables (3 pendientes de confirmar). El detalle técnico y las acciones para quien corrige van en la parte técnica del informe.",
+      "aporte": false,
+      "contenido": "En la revisión de Metasploitable2 no se enunciaron riesgos sobre lo verificado; eso no significa ausencia de problemas: solo describe lo que se pudo verificar. Quedan 8 vacíos por verificar en 8 áreas (5 pendientes de autorización, 1 pendiente de documentación, 2 sin evidencia aportada): es trabajo pendiente, no un resultado favorable. La lectura se organizó con las seis funciones del NIST CSF 2.0 y se proponen 0 medidas de protección aplicables (0 pendientes de confirmar). El detalle técnico y lo que falta para quien corrige van en la parte técnica del informe.",
       "correcciones": [],
       "estado_aprobacion": "borrador",
-      "huella_origen": "f7964ec8d55097a2856d689195c11f21ddf13df1a6736bfa0457b757730c7c6c",
       "id": "B-61fab33486",
+      "marcas": [],
+      "no_consta": [],
       "nombre": "resumen",
-      "origen": "S08 (frases de gerencia)"
+      "origen": "S08 (frase de gerencia)",
+      "origenes": [
+        {
+          "archivo": "04_informe/frases_s08.json",
+          "sha256": "989cc41385b0a30ed321a5076e4d00746954e09dff4529200fcdc0ed39db7683"
+        }
+      ],
+      "titulo": "Resumen para la gerencia"
     },
     {
-      "contenido": "Riesgos citados (0):\n- no consta: sin riesgos citados.\n\nPerfil por funciones del NIST CSF 2.0:\n- Gobernar: 0 riesgo(s) citado(s)\n- Identificar: 0 riesgo(s) citado(s)\n- Proteger: 0 riesgo(s) citado(s)\n- Detectar: 0 riesgo(s) citado(s) · «no consta»\n- Responder: 0 riesgo(s) citado(s) · «no consta»\n- Recuperar: 0 riesgo(s) citado(s) · «no consta»\n\nControles CIS propuestos (13, 3 pendientes):\n- Control 5: Gestión de cuentas (confirmado)\n- Control 11: Recuperación de datos (confirmado)\n- Control 14: Concienciación y capacitación (pendiente-documental)\n- Control 8: Gestión de registros de auditoría (confirmado)\n- Control 12: Gestión de infraestructura de red (confirmado)\n- Control 4: Configuración segura de activos y software (confirmado)\n- Control 2: Inventario y control de software (confirmado)\n- Control 15: Gestión de proveedores de servicios (pendiente-documental)\n- Control 1: Inventario y control de activos (confirmado)\n- Control 3: Protección de datos (confirmado)\n- Control 7: Gestión continua de vulnerabilidades (confirmado)\n- Control 17: Gestión de respuesta a incidentes (pendiente-documental)\n- Control 6: Gestión de accesos (confirmado)",
+      "aporte": false,
+      "contenido": "Riesgos citados (0):\n- «No consta»: la entrega no trae riesgos citados.\n\nPerfil por funciones del NIST CSF 2.0:\n- Gobernar: 0 riesgo(s) citado(s); 1 vacío(s) con motivo\n- Identificar: 0 riesgo(s) citado(s); 3 vacío(s) con motivo\n- Proteger: 0 riesgo(s) citado(s); 2 vacío(s) con motivo\n- Detectar: «no consta» — sin riesgos citados ni vacíos registrados para la función\n- Responder: «no consta» — sin riesgos citados ni vacíos registrados para la función\n- Recuperar: «no consta» — sin riesgos citados ni vacíos registrados para la función\n\nControles CIS v8.1 propuestos (0, 0 pendientes de confirmar o documentales):\n- «No consta»: la lista no trae controles seleccionados.",
       "correcciones": [],
       "estado_aprobacion": "borrador",
-      "huella_origen": "caa20b0f97e984a102b401ff5d166f20d36675d732fe56c6393c163ac351b967",
       "id": "B-d418227f7d",
+      "marcas": [],
+      "no_consta": [
+        {
+          "motivo": "la entrega de S08 declara 0 riesgos: no hay riesgo citado que desarrollar",
+          "parte": "riesgos citados"
+        },
+        {
+          "motivo": "sin riesgos citados ni vacíos registrados para la función",
+          "parte": "perfil · Detectar"
+        },
+        {
+          "motivo": "sin riesgos citados ni vacíos registrados para la función",
+          "parte": "perfil · Responder"
+        },
+        {
+          "motivo": "sin riesgos citados ni vacíos registrados para la función",
+          "parte": "perfil · Recuperar"
+        },
+        {
+          "motivo": "la lista de S06 no trae controles seleccionados",
+          "parte": "controles CIS"
+        }
+      ],
       "nombre": "desarrollo",
-      "origen": "S04/S05/S06 (cita, perfil, lista)"
+      "origen": "S03–S06 (enunciado, cita, perfil, lista)",
+      "origenes": [
+        {
+          "archivo": "03_hallazgos/enunciados_s03.json",
+          "sha256": "d2b7aff468351a606d6f64082493b57e75d47592c3180093e758e16852e7ad5d"
+        },
+        {
+          "archivo": "03_hallazgos/citas_s04.json",
+          "sha256": "09b325a0385585fc0641082eca0cffd626fab374a0e739b1d9c25a41f43417a0"
+        },
+        {
+          "archivo": "03_hallazgos/perfil_s05.json",
+          "sha256": "3f9928bc412dfc687fdddd6ed0d3ec35f10c6361588775e2f62fda8c83b78260"
+        },
+        {
+          "archivo": "03_hallazgos/lista_s06.json",
+          "sha256": "77a77ff8b7fd0e66df4bdeef8b00390c3c6277338798b63085f62f5e33c8f274"
+        }
+      ],
+      "titulo": "Desarrollo"
     },
     {
-      "contenido": "Resultado técnico de la revisión de Metasploitable2 (huella del encargo: 1b2767827262d643…).\n\nSe enunciaron 0 riesgos (fichas en 03_hallazgos/enunciado-*.md y cita-*.md).\nCitas con marco y versión: 0; funciones del perfil con material: 0 de 6.\nControles CIS propuestos: 13 (3 pendientes de confirmar o documentales).\n\nVacíos declarados (misma causa en ambos registros):\n- 8 vacíos: compuerta cerrada; requiere solicitud documental\n\nQuien corrige: cada riesgo remite a su ficha y a sus evidencias con huella; lo que falta por verificar quedó escrito como condición en el encargo (01_plan/encargo_s07.json).\n\nAcciones sugeridas para quien corrige (sin responsables ni fechas: los define quien ejecuta):\n- Verificar según el paso `E-3601ef79e8`: Verificar el dominio «Superficie de red y servicios expuestos (puertos, versiones, banners)»: aportar evidencia del tipo que corresponda al dominio (técnica si la compuerta está vigente, documental con origen declarado).\n- Verificar según el paso `E-3adad4e8ef`: Verificar el dominio «Organizacionales (A.5): gestión de incidentes, políticas, proveedores»: aportar evidencia del tipo que corresponda al dominio (técnica si la compuerta está vigente, documental con origen declarado).\n- Verificar según el paso `E-5f0f370a56`: Verificar el dominio «Cifrado en tránsito (TLS/SSH) y exposición de datos»: aportar evidencia del tipo que corresponda al dominio (técnica si la compuerta está vigente, documental con origen declarado).\n- Verificar según el paso `E-769783a840`: Verificar el dominio «Autenticación, credenciales por defecto y débiles»: aportar evidencia del tipo que corresponda al dominio (técnica si la compuerta está vigente, documental con origen declarado).\n- Verificar según el paso `E-a46e8ca5f5`: Verificar el dominio «Vulnerabilidades conocidas (CVE) y configuraciones inseguras»: aportar evidencia del tipo que corresponda al dominio (técnica si la compuerta está vigente, documental con origen declarado).\n- Verificar según el paso `E-abdd19494a`: Verificar el dominio «Tecnológicos (A.8): gestión de vulnerabilidades, hardening, criptografía, logging»: aportar evidencia del tipo que corresponda al dominio (técnica si la compuerta está vigente, documental con origen declarado).\n- Verificar según el paso `E-d1baeeb536`: Verificar el dominio «Validación controlada de explotabilidad (solo prueba de concepto, no disrupción)»: aportar evidencia del tipo que corresponda al dominio (técnica si la compuerta está vigente, documental con origen declarado).",
+      "aporte": false,
+      "contenido": "Resultado técnico de la revisión de Metasploitable2. Encargo de origen: 01_plan/encargo_s07.json (huella 21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf).\n\nRiesgos enunciados: no se enunciaron riesgos sobre lo verificado (sin fichas de riesgo).\nCitas con marco y versión: 0; funciones del perfil con material: 0 de 6.\nControles CIS propuestos: 0 controles (0 pendientes de confirmar o documentales), con fichas en 03_hallazgos/lista-*.md.\n\nVacíos declarados: 8 vacíos en 8 dominios (misma causa en ambos registros):\n- 5 por compuerta cerrada\n- 1 por requiere solicitud documental\n- 2 por sin evidencia\n\nCondiciones de la repetición (01_plan/encargo_s07.json):\n- paso E-3601ef79e8 · Superficie de red y servicios expuestos (puertos, versiones, banners) · compuerta cerrada: Verificar este dominio cuando la autorización esté firmada y vigente en la corrida que repite; confirmar antes el dominio en el alcance (motivo heredado: compuerta cerrada).\n- paso E-3adad4e8ef · Organizacionales (A.5): gestión de incidentes, políticas, proveedores · requiere solicitud documental: Solicitar la evidencia documental del dominio, con origen declarado; no se acredita con una prueba técnica; confirmar antes el dominio en el alcance (motivo heredado: requiere solicitud documental).\n- paso E-5f0f370a56 · Cifrado en tránsito (TLS/SSH) y exposición de datos · compuerta cerrada: Verificar este dominio cuando la autorización esté firmada y vigente en la corrida que repite; confirmar antes el dominio en el alcance (motivo heredado: compuerta cerrada).\n- paso E-72e88053a9 · (el activo como un todo) · sin evidencia: Verificar cuando conste evidencia admisible para este dominio (motivo heredado: sin evidencia).\n- paso E-769783a840 · Autenticación, credenciales por defecto y débiles · compuerta cerrada: Verificar este dominio cuando la autorización esté firmada y vigente en la corrida que repite; confirmar antes el dominio en el alcance (motivo heredado: compuerta cerrada).\n- paso E-a46e8ca5f5 · Vulnerabilidades conocidas (CVE) y configuraciones inseguras · compuerta cerrada: Verificar este dominio cuando la autorización esté firmada y vigente en la corrida que repite; confirmar antes el dominio en el alcance (motivo heredado: compuerta cerrada).\n- paso E-abdd19494a · Tecnológicos (A.8): gestión de vulnerabilidades, hardening, criptografía, logging · sin evidencia: Verificar cuando conste evidencia admisible para este dominio; confirmar antes el dominio en el alcance (motivo heredado: sin evidencia).\n- paso E-d1baeeb536 · Validación controlada de explotabilidad (solo prueba de concepto, no disrupción) · compuerta cerrada: Verificar este dominio cuando la autorización esté firmada y vigente en la corrida que repite; confirmar antes el dominio en el alcance (motivo heredado: compuerta cerrada).\n\nQuien corrige: cada riesgo remite a su ficha y a sus evidencias con huella; lo que falta por verificar quedó escrito como condición en el encargo.\n\nAcciones sugeridas para quien corrige (sin responsables ni fechas: los define quien ejecuta):\n- Verificar según el paso `E-3601ef79e8`: Verificar el dominio «Superficie de red y servicios expuestos (puertos, versiones, banners)» con evidencia técnica, solo con la compuerta vigente, del activo y del alcance vigentes.\n- Verificar según el paso `E-3adad4e8ef`: Verificar el dominio «Organizacionales (A.5): gestión de incidentes, políticas, proveedores» con evidencia documental, del activo y del alcance vigentes.\n- Verificar según el paso `E-5f0f370a56`: Verificar el dominio «Cifrado en tránsito (TLS/SSH) y exposición de datos» con evidencia técnica, solo con la compuerta vigente, del activo y del alcance vigentes.\n- Verificar según el paso `E-72e88053a9`: Verificar el dominio «(el activo como un todo)» con evidencia técnica, solo con la compuerta vigente, del activo y del alcance vigentes.\n- Verificar según el paso `E-769783a840`: Verificar el dominio «Autenticación, credenciales por defecto y débiles» con evidencia técnica, solo con la compuerta vigente, del activo y del alcance vigentes.\n- Verificar según el paso `E-a46e8ca5f5`: Verificar el dominio «Vulnerabilidades conocidas (CVE) y configuraciones inseguras» con evidencia técnica, solo con la compuerta vigente, del activo y del alcance vigentes.\n- Verificar según el paso `E-abdd19494a`: Verificar el dominio «Tecnológicos (A.8): gestión de vulnerabilidades, hardening, criptografía, logging» con evidencia técnica, solo con la compuerta vigente, del activo y del alcance vigentes.\n- Verificar según el paso `E-d1baeeb536`: Verificar el dominio «Validación controlada de explotabilidad (solo prueba de concepto, no disrupción)» con evidencia técnica, solo con la compuerta vigente, del activo y del alcance vigentes.",
       "correcciones": [],
       "estado_aprobacion": "borrador",
-      "huella_origen": "f7964ec8d55097a2856d689195c11f21ddf13df1a6736bfa0457b757730c7c6c",
       "id": "B-857c5f5a45",
+      "marcas": [],
+      "no_consta": [],
       "nombre": "acciones",
-      "origen": "S08 (frase técnica) y S07 (condiciones)"
+      "origen": "S08 (frase técnica) y S07 (condiciones)",
+      "origenes": [
+        {
+          "archivo": "04_informe/frases_s08.json",
+          "sha256": "989cc41385b0a30ed321a5076e4d00746954e09dff4529200fcdc0ed39db7683"
+        },
+        {
+          "archivo": "01_plan/encargo_s07.json",
+          "sha256": "21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf"
+        }
+      ],
+      "titulo": "Acciones sugeridas para quien corrige"
     },
     {
-      "contenido": "Vacíos declarados: 8.\nCausas: compuerta cerrada; requiere solicitud documental; sin evidencia.\nLos vacíos no se presentan como resultado favorable: son trabajo pendiente.",
+      "aporte": false,
+      "contenido": "Vacíos declarados: 8.\nCausas: compuerta cerrada; requiere solicitud documental; sin evidencia.\nLos vacíos no se presentan como resultado favorable: son trabajo pendiente.\n\n- `N-14dab2a5a2` · (el activo como un todo) · motivo: sin evidencia\n- `N-aa4ab6a0b6` · Validación controlada de explotabilidad (solo prueba de concepto, no disrupción) · motivo: compuerta cerrada\n- `N-a7de244d2f` · Tecnológicos (A.8): gestión de vulnerabilidades, hardening, criptografía, logging · motivo: sin evidencia\n- `N-fa2c174a34` · Superficie de red y servicios expuestos (puertos, versiones, banners) · motivo: compuerta cerrada\n- `N-e67d5a69f4` · Organizacionales (A.5): gestión de incidentes, políticas, proveedores · motivo: requiere solicitud documental\n- `N-7ed136fffd` · Cifrado en tránsito (TLS/SSH) y exposición de datos · motivo: compuerta cerrada\n- `N-6fe7ab3a93` · Vulnerabilidades conocidas (CVE) y configuraciones inseguras · motivo: compuerta cerrada\n- `N-196c7c4a76` · Autenticación, credenciales por defecto y débiles · motivo: compuerta cerrada\n\nPartes «no consta» del borrador (5), cada una con su motivo:\n- desarrollo · riesgos citados: la entrega de S08 declara 0 riesgos: no hay riesgo citado que desarrollar\n- desarrollo · perfil · Detectar: sin riesgos citados ni vacíos registrados para la función\n- desarrollo · perfil · Responder: sin riesgos citados ni vacíos registrados para la función\n- desarrollo · perfil · Recuperar: sin riesgos citados ni vacíos registrados para la función\n- desarrollo · controles CIS: la lista de S06 no trae controles seleccionados\nSecciones con material: 6 de 6; secciones «no consta»: 0.",
       "correcciones": [],
       "estado_aprobacion": "borrador",
-      "huella_origen": "f7964ec8d55097a2856d689195c11f21ddf13df1a6736bfa0457b757730c7c6c",
       "id": "B-22b72a0027",
+      "marcas": [],
+      "no_consta": [],
       "nombre": "vacios",
-      "origen": "S07 (resumen del encargo)"
+      "origen": "S07 (resumen del encargo) y S04 (vacíos heredados)",
+      "origenes": [
+        {
+          "archivo": "01_plan/encargo_s07.json",
+          "sha256": "21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf"
+        },
+        {
+          "archivo": "03_hallazgos/citas_s04.json",
+          "sha256": "09b325a0385585fc0641082eca0cffd626fab374a0e739b1d9c25a41f43417a0"
+        }
+      ],
+      "titulo": "Vacíos declarados"
     },
     {
-      "contenido": "Trazabilidad de las entregas de las que deriva este borrador (huellas SHA-256 sobre los bytes guardados):\n- `scope/alcance_s01.json` · `0cb39a0a26ef03cf63c3b4c058be32c73b8fde695b5e69a55f2558757b60757d`\n- `02_evidencia/registro_s02.json` · `810db8b8afab348649a8b9b5265f1d07c10f3c03c19c0c5c6c37c7723d086394`\n- `03_hallazgos/enunciados_s03.json` · `f7b8d1e13704ae58c86e15e9c30be63cd3d3c20621b8bb3c22d7c7b1a3253941`\n- `03_hallazgos/citas_s04.json` · `caa20b0f97e984a102b401ff5d166f20d36675d732fe56c6393c163ac351b967`\n- `03_hallazgos/perfil_s05.json` · `a08fefb6dda1cca8362eef93e6f53f614f36bb94a14b22d4ae95ed4434d163f2`\n- `03_hallazgos/lista_s06.json` · `1b2767827262d643a0c44af2cca45be45cf51b48f58dab0ca9fd45d047a76097`\n- `01_plan/encargo_s07.json` · `f7964ec8d55097a2856d689195c11f21ddf13df1a6736bfa0457b757730c7c6c`\n- `04_informe/frases_s08.json` · `fab606c3d9ccd8aa204e002add9682e8cb6f8b8b18db71cf8755191098e52f76`",
+      "aporte": false,
+      "contenido": "Trazabilidad de las entregas de las que deriva este borrador (huellas SHA-256 sobre los bytes guardados y estado de firma):\n- S01 · `scope/alcance_s01.json` · `0cb39a0a26ef03cf63c3b4c058be32c73b8fde695b5e69a55f2558757b60757d` · estado: borrador\n- S02 · `02_evidencia/registro_s02.json` · `e2152c749e92d6c80efb2743271cdb5f241403cee0bbf4e949c14dc92319ac15` · estado: borrador\n- S03 · `03_hallazgos/enunciados_s03.json` · `d2b7aff468351a606d6f64082493b57e75d47592c3180093e758e16852e7ad5d` · estado: borrador\n- S04 · `03_hallazgos/citas_s04.json` · `09b325a0385585fc0641082eca0cffd626fab374a0e739b1d9c25a41f43417a0` · estado: borrador\n- S05 · `03_hallazgos/perfil_s05.json` · `3f9928bc412dfc687fdddd6ed0d3ec35f10c6361588775e2f62fda8c83b78260` · estado: borrador\n- S06 · `03_hallazgos/lista_s06.json` · `77a77ff8b7fd0e66df4bdeef8b00390c3c6277338798b63085f62f5e33c8f274` · estado: borrador\n- S07 · `01_plan/encargo_s07.json` · `21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf` · estado: borrador · íntegro\n- S08 · `04_informe/frases_s08.json` · `989cc41385b0a30ed321a5076e4d00746954e09dff4529200fcdc0ed39db7683` · estado: sin firma\n\nCada afirmación del borrador queda enlazada a su ficha, a su evidencia y a su entrega en la tabla de enlaces del anexo.",
       "correcciones": [],
       "estado_aprobacion": "borrador",
-      "huella_origen": "511cc875128fc24099a901038addef9b7dfff1dc8c751a46cb2d620ab9cf9bbf",
       "id": "B-be9ae4ef7a",
+      "marcas": [],
+      "no_consta": [],
       "nombre": "anexo",
-      "origen": "S01–S08"
+      "origen": "S01–S08",
+      "origenes": [
+        {
+          "archivo": "scope/alcance_s01.json",
+          "sha256": "0cb39a0a26ef03cf63c3b4c058be32c73b8fde695b5e69a55f2558757b60757d"
+        },
+        {
+          "archivo": "02_evidencia/registro_s02.json",
+          "sha256": "e2152c749e92d6c80efb2743271cdb5f241403cee0bbf4e949c14dc92319ac15"
+        },
+        {
+          "archivo": "03_hallazgos/enunciados_s03.json",
+          "sha256": "d2b7aff468351a606d6f64082493b57e75d47592c3180093e758e16852e7ad5d"
+        },
+        {
+          "archivo": "03_hallazgos/citas_s04.json",
+          "sha256": "09b325a0385585fc0641082eca0cffd626fab374a0e739b1d9c25a41f43417a0"
+        },
+        {
+          "archivo": "03_hallazgos/perfil_s05.json",
+          "sha256": "3f9928bc412dfc687fdddd6ed0d3ec35f10c6361588775e2f62fda8c83b78260"
+        },
+        {
+          "archivo": "03_hallazgos/lista_s06.json",
+          "sha256": "77a77ff8b7fd0e66df4bdeef8b00390c3c6277338798b63085f62f5e33c8f274"
+        },
+        {
+          "archivo": "01_plan/encargo_s07.json",
+          "sha256": "21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf"
+        },
+        {
+          "archivo": "04_informe/frases_s08.json",
+          "sha256": "989cc41385b0a30ed321a5076e4d00746954e09dff4529200fcdc0ed39db7683"
+        }
+      ],
+      "titulo": "Anexo de trazabilidad"
     }
   ],
   "version_esquema": "1"

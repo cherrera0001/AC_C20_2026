@@ -48,10 +48,14 @@ _PHP_UPLOAD = re.compile(r"\bmove_uploaded_file\s*\(")
 _PHP_OBF = re.compile(r"(?i)(base64_decode|gzinflate|gzuncompress|str_rot13)\s*\(")
 _PHP_DYNAMIC_CALL = re.compile(r"(\$\$?[a-zA-Z_][a-zA-Z0-9_]*\s*\()")
 
-_PY_CMD = re.compile(r"""(?ix)\b(
-    os\.system|os\.popen|subprocess\.[a-z_]+|commands\.getoutput
-)\s*\(""")
 _PY_SHELL_TRUE = re.compile(r"(?i)shell\s*=\s*True")
+# os.system/os.popen/commands.* siempre pasan por la shell; subprocess.* solo si
+# lleva shell=True (en la llamada, que puede ocupar varias líneas) o entrada en la
+# línea. subprocess.run([...]) / run(argv) sin shell no interpreta metacaracteres:
+# marcarlo era un falso positivo (autoauditoría: custodia.py y sca.py).
+_PY_SHELL_FN = re.compile(r"""(?ix)\b(os\.system|os\.popen|commands\.getoutput)\s*\(""")
+_PY_SUBPROC = re.compile(r"""(?ix)\bsubprocess\.[a-z_]+\s*\(""")
+_VENTANA_SHELL = 6  # líneas que se miran para encontrar shell=True en la misma llamada
 _PY_EVAL = re.compile(r"""(?ix)\b(eval|exec)\s*\(""")
 _PY_DESER = re.compile(r"\b(pickle|marshal|cPickle|_pickle)\s*\.\s*(loads?)\s*\(")
 
@@ -100,7 +104,11 @@ class PhpShellDetector(Detector):
                         if not rx.search(linea):
                             continue
                         alcanzable = bool(_INPUT.search(linea))
-                        if precisa_input and not alcanzable:
+                        if precisa_input == "shell":
+                            ventana = "\n".join(lineas[i - 1:i - 1 + _VENTANA_SHELL])
+                            if not (alcanzable or _PY_SHELL_TRUE.search(ventana)):
+                                continue
+                        elif precisa_input and not alcanzable:
                             continue
                         hits.append((i, redact_line(linea)[:160],
                                      "direct" if alcanzable else conf_base))
@@ -136,7 +144,7 @@ class PhpShellDetector(Detector):
         es_python = rel.lower().endswith((".py", ".pyw"))
         comunes = [
             ("py-cmd-exec",
-             [(_PY_CMD, False), (_PY_EVAL, True)],
+             [(_PY_SHELL_FN, False), (_PY_SUBPROC, "shell"), (_PY_EVAL, True)],
              ["CWE-78", "CWE-94"],
              "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
              "indirect",
@@ -198,7 +206,7 @@ class PhpShellDetector(Detector):
              "Verificar que los uploads no queden bajo el docroot con PHP habilitado."),
             ("php-obfuscation",
              [(_PHP_OBF, False), (_PHP_DYNAMIC_CALL, False)],
-             ["CWE-94", "CWE-1007"],
+             ["CWE-94", "CWE-506"],
              "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
              "indirect",
              "Ofuscación o llamadas dinámicas",

@@ -22,7 +22,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "riesgo", "marco", "control", "identificador", "fundamento", "estado_aprobacion", "marcas", "evidencias", "correcciones"],
+        "required": ["id", "riesgo", "marco", "control", "identificador", "fundamento", "correspondencias_adicionales", "estado_aprobacion", "marcas", "evidencias", "correcciones"],
         "additionalProperties": false,
         "properties": {
           "id": { "type": "string", "pattern": "^C-[0-9a-f]{10}$" },
@@ -32,7 +32,7 @@
             "additionalProperties": false,
             "properties": { "id": { "type": "string", "pattern": "^R-[0-9a-f]{10}$" }, "condicion": { "type": "string" } }
           },
-          "marco": { "enum": ["ISO-27001:2022", "NIST-CSF:2.0", "CIS-v8.1", "aporte del auditor"] },
+          "marco": { "enum": ["ISO-27001:2022", "NIST-CSF:2.0", "CIS-v8.1", "aporte del auditor", null] },
           "control": { "type": ["string", "null"] },
           "identificador": {
             "type": "object",

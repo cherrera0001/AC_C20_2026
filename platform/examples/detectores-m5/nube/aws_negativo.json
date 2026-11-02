@@ -1,0 +1,11 @@
+{
+  "_c4a_fixture": "FIXTURE SINTÉTICO C4A (M5): política IAM ficticia, no corresponde a ninguna cuenta real.",
+  "Version": "2012-10-17",
+  "Statement": [
+    {"Sid": "DenegarTodo", "Effect": "Deny", "NotAction": "*", "Resource": "*"},
+    {"Sid": "Lectura", "Effect": "Allow", "Action": ["s3:GetObject"], "Resource": "arn:aws:s3:::fixture/*"},
+    {"Sid": "PublicoConCondicion", "Effect": "Allow", "Principal": {"AWS": "*"}, "Action": "s3:GetObject",
+     "Resource": "arn:aws:s3:::fixture/*", "Condition": {"StringEquals": {"aws:PrincipalOrgID": "o-fixture"}}},
+    {"Sid": "AdminBreakGlass c4a:ignore", "Effect": "Allow", "Action": "*", "Resource": "*"}
+  ]
+}

@@ -28,3 +28,10 @@ specs/** text eol=lf
 04_informe/borrador-informe-cierre.md text eol=lf
 04_informe/cierre_s10.* text eol=lf
 04_informe/informe-cierre.md text eol=lf
+
+# Integridad verificable (principio III): SHA256SUMS.txt y la cadena de custodia acreditan bytes
+# exactos (la cadena encadena el hash de cada línea). Las revisiones por pares guardan huellas
+# de los entregables que revisaron. Se fija LF para que verifiquen igual al clonar en Windows.
+evidence/** text eol=lf
+04_informe/revision_par.json text eol=lf
+04_informe/cierre_s10.recorrido.json text eol=lf

@@ -1,7 +1,23 @@
 {
   "archivo": "encargo_s07.json",
+  "archivos": {
+    "01_plan/encargo-E-156d138e1e.md": "e1a7e809ffe86466bf3fbf1ba2ff1ff5fc53f74e18f083340436ee624f2da5e0",
+    "01_plan/encargo-E-3601ef79e8.md": "da5a1878964f323e2840fd6469320d57166a4c6ba79da7d1452a950a90d06395",
+    "01_plan/encargo-E-3adad4e8ef.md": "8d8ffaec596b61580a88bd2bd3ef5196fb75b45ee5ed99ef2a84dc8cb06f940e",
+    "01_plan/encargo-E-5f0f370a56.md": "5bac7f4912e58f1784aa57a7b23f3716fe56dffc925744de03a815509fc060b8",
+    "01_plan/encargo-E-72e88053a9.md": "cf28f88f5d37f2be4966e78bcdda8f640d4d6c6b110ee4137e6ef6aba771d932",
+    "01_plan/encargo-E-769783a840.md": "ad102531314275db815c89e30793372e329d7ed05abee6096e0e8ddb5acfb00d",
+    "01_plan/encargo-E-7b286b492d.md": "9a50eabe22bdc7b69dd6bd3f8ded8f6b10a1d665bea07e09cbc2cdfe0c6852b0",
+    "01_plan/encargo-E-8b50345b66.md": "f822548bd4da5148869e0dd70c4c55446f56102b391b3d53339bc0c28f0093e7",
+    "01_plan/encargo-E-a46e8ca5f5.md": "1e31cc3bf9f8909b4f2e515dc8fbba33495a561395e1efc294fc2d258740182c",
+    "01_plan/encargo-E-abdd19494a.md": "e6ae96dbc912c7319fc0b3442b9b083ee813fc72c2370e339c6c844b59cf326f",
+    "01_plan/encargo-E-ad94c6997c.md": "ce8fea69fdeeeeeec94392ee06d61bdc4307901b4f41e4e770c1ad64b44ae163",
+    "01_plan/encargo-E-d1baeeb536.md": "5c45e900116bc87209249d02430c260c388cd20cad95f3f2e23c38f84088f7db",
+    "01_plan/encargo-E-dc14dfddbc.md": "9dffadbb560b646d176eb24c0eace8a350df68ba4a5e1eb4c71c10af959e5c6b",
+    "01_plan/encargo_s07.md": "fffbd8085fd859dd3f0ceff18a5e3c6c9b80e040033420470830b3e6a2482670"
+  },
   "autor": "C4A (propuesta de la herramienta)",
-  "fecha": "2026-10-27T02:12:13Z",
+  "fecha": "2026-11-02T21:18:09Z",
   "nota": "El encargo describe trabajo para repetir, sin firmar: no es una evaluación hecha ni un dictamen.",
-  "sha256": "f7964ec8d55097a2856d689195c11f21ddf13df1a6736bfa0457b757730c7c6c"
+  "sha256": "21f6fb4dcdba9429459ffafc1c45d62a59e8a721eb0a63974042008feda3caaf"
 }

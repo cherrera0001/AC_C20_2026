@@ -2,16 +2,27 @@
 
 > Producto de la herramienta C4A (S07 — El encargo). Trabajo escrito para repetir, sin firmar.
 > El encargo describe trabajo para repetir, sin firmar: no es una evaluación hecha ni un dictamen.
+> Este encargo no abre ni transporta la autorización: la corrida que repite verifica scope/autorizacion.md firmada y con ventana vigente antes de cualquier paso técnico.
 
 - **Sprint**: S02
-- **Repetibilidad**: condicionada · **Condición**: verificar cuando conste evidencia admisible para este dominio
-- **Entrada**: evidencia del dominio
+- **Dominio**: Organizacionales (A.5): gestión de incidentes, políticas, proveedores
+- **Tipo de evidencia esperada**: documental
+- **Repetibilidad**: condicionada
+- **Marcas**: ninguna
+- **Estado**: borrador (sin firma de aprobación)
+- **Entrada**: evidencia documental del dominio
 - **Salida esperada**: hechos del dominio en el registro
-- **Huella de la entrega de origen**: `810db8b8afab348649a8b9b5265f1d07c10f3c03c19c0c5c6c37c7723d086394`
+- **Huella de la entrega de origen**: `e2152c749e92d6c80efb2743271cdb5f241403cee0bbf4e949c14dc92319ac15`
 
 ## Descripción
 
-Verificar el dominio «Organizacionales (A.5): gestión de incidentes, políticas, proveedores»: aportar evidencia del tipo que corresponda al dominio (técnica si la compuerta está vigente, documental con origen declarado).
+Verificar el dominio «Organizacionales (A.5): gestión de incidentes, políticas, proveedores» con evidencia documental, del activo y del alcance vigentes.
+
+## Condiciones de la repetición (1)
+
+> Una condición es trabajo pendiente para la corrida que repite: no es una verificación hecha.
+
+- `K-b45bc586d3` · origen S03 (vacío `N-e67d5a69f4`) · motivo: requiere solicitud documental · Solicitar la evidencia documental del dominio, con origen declarado; no se acredita con una prueba técnica; confirmar antes el dominio en el alcance (motivo heredado: requiere solicitud documental).
 
 ## Correcciones (0)
 

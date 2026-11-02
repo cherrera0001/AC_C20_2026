@@ -18,6 +18,8 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 
 from . import correlation, report, risk
+from . import custodia as custodia_mod
+from . import fases as fases_mod
 from . import htmlmap as htmlmap_mod
 from . import sarif as sarif_mod
 from . import sca as sca_mod
@@ -30,7 +32,7 @@ from .inventory import InventoryManager
 from .ledger import Ledger
 from .model import Finding, Run
 from .scope import ScopeManager
-from .util import now_iso, sha256_text, short_id
+from .util import now_iso, sha256_file, sha256_text, short_id
 
 
 def _result_hash(findings: List[Finding], ev_items) -> str:
@@ -54,7 +56,20 @@ def _load_corpus(scope: ScopeManager) -> List[FileBlob]:
     return corpus
 
 
-def run_audit(cfg: Config, person: str = "", command: str = "run") -> Tuple[Run, List[Finding], Dict]:
+def run_audit(cfg: Config, person: str = "", command: str = "run", *,
+              exigir_plan: bool = False, sin_plan: str = "") -> Tuple[Run, List[Finding], Dict]:
+    """Ciclo estático completo.
+
+    `exigir_plan=True` (lo usa la CLI) aplica la compuerta de fases (#21): sin
+    `01_plan/plan.md` lanza `fases.FaseBloqueada` ANTES de escribir nada, salvo que
+    `sin_plan` traiga el motivo de la excepción del ciclo estático. El resultado de
+    la compuerta queda en el ledger (`params.compuerta_plan`).
+    """
+    quien = person or cfg.person
+    if exigir_plan:
+        compuerta = fases_mod.compuerta_plan(cfg.phase["plan"], sin_plan=sin_plan, quien=quien)
+    else:
+        compuerta = fases_mod.estado_sin_exigir(cfg.phase["plan"])
     t0 = time.time()
     started = now_iso()
     run_id = f"RUN-{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}-{short_id('', str(cfg.target), started, length=4).lstrip('-')}"
@@ -99,6 +114,7 @@ def run_audit(cfg: Config, person: str = "", command: str = "run") -> Tuple[Run,
     report.write_matrix_csv(cfg, matrix)
     report.write_finding_cards(cfg, findings, ev_by_id)
     store.write_manifest()
+    _custodia_corrida(cfg, run_id, quien, compuerta)
 
     rhash = _result_hash(findings, ev_items)
     finished = now_iso()
@@ -109,7 +125,8 @@ def run_audit(cfg: Config, person: str = "", command: str = "run") -> Tuple[Run,
         person=person or cfg.person,
         target=str(cfg.target),
         command=command,
-        params={"detectors": cfg.detectors, "normativas": cfg.normativas},
+        params={"detectors": cfg.detectors, "normativas": cfg.normativas,
+                "compuerta_plan": compuerta},
         result_summary={
             "findings": len(findings),
             "by_severity": risk.summary(findings),
@@ -145,7 +162,21 @@ def run_audit(cfg: Config, person: str = "", command: str = "run") -> Tuple[Run,
     return run, findings, {"inventory": inventory, "matrix": matrix, "correlation": corr}
 
 
-def reproduce(cfg: Config, run_id: str) -> Dict:
+def _custodia_corrida(cfg: Config, run_id: str, quien: str, compuerta: Dict) -> None:
+    """Deja en la cadena de custodia el sello de la corrida (hash de SHA256SUMS.txt)."""
+    from .evidence import SUMAS
+    base = cfg.phase["evidence_raw"]
+    sumas = base / run_id / SUMAS
+    actor = quien or "no declarado"
+    custodia_mod.registrar(base, quien=actor, accion="recolectar", objeto=f"{run_id}/{SUMAS}",
+                           sha256=sha256_file(sumas),
+                           detalle="ciclo estático (solo lectura, sin red); SHA256SUMS.txt acredita los bytes guardados")
+    if compuerta.get("estado") == fases_mod.ESTADO_EXCEPCION:
+        custodia_mod.registrar(base, quien=actor, accion="excepcion", objeto=f"{run_id}",
+                               detalle=f"sin {fases_mod.RUTA_PLAN}: {compuerta.get('motivo')}")
+
+
+def reproduce(cfg: Config, run_id: str, *, exigir_plan: bool = False, sin_plan: str = "") -> Dict:
     """Re-ejecuta la auditoría y compara con una corrida previa por id y hash."""
     ledger = Ledger(cfg.phase["state"])
     prior = ledger.get(run_id)
@@ -158,7 +189,8 @@ def reproduce(cfg: Config, run_id: str) -> Dict:
         with open(prior_findings_path, "r", encoding="utf-8") as fh:
             prior_ids = {f["id"] for f in json.load(fh).get("findings", [])}
 
-    new_run, new_findings, _ = run_audit(cfg, command=f"reproduce:{run_id}")
+    new_run, new_findings, _ = run_audit(cfg, command=f"reproduce:{run_id}",
+                                         exigir_plan=exigir_plan, sin_plan=sin_plan)
     new_ids = {f.id for f in new_findings}
 
     same_hash = new_run.hash == prior["hash"]

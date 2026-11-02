@@ -1,0 +1,33 @@
+{
+  "_nota": "Perfiles normativos por encargo (M3, issue #11). Una config elige un perfil con «perfil_normativo» y solo esas normativas se correlacionan y aparecen en las matrices. Elegir un perfil no acredita cobertura del marco (principio IV). No confundir con el perfil NIST CSF del activo (S05, perfil.py).",
+  "laboratorio-c4a": {
+    "descripcion": "Autoauditoría y laboratorio C4A: ISO 27001, leyes chilenas y desarrollo seguro.",
+    "normativas": [
+      "ISO-27001",
+      "LEY-21663",
+      "LEY-21719",
+      "NIST-800-218"
+    ]
+  },
+  "chile-ciber-datos": {
+    "descripcion": "Encargo con foco legal chileno: ISO 27001 como base de control, Ley 21.663 y Ley 21.719 (esta última como brecha/preparación mientras no rija).",
+    "normativas": [
+      "ISO-27001",
+      "LEY-21663",
+      "LEY-21719"
+    ]
+  },
+  "iso-nist": {
+    "descripcion": "Encargo sin obligaciones legales chilenas: ISO 27001 y NIST CSF 2.0.",
+    "normativas": [
+      "ISO-27001",
+      "NIST-CSF"
+    ]
+  },
+  "solo-iso": {
+    "descripcion": "Evaluación de controles ISO/IEC 27001:2022 sin cruce legal.",
+    "normativas": [
+      "ISO-27001"
+    ]
+  }
+}

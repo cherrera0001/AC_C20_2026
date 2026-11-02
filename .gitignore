@@ -1,10 +1,17 @@
-# Evidencia cruda: puede contener datos personales o sensibles.
-# Se versiona cifrada y con hash; el crudo no entra a git por defecto.
+# Evidencia (mecanismo único; ver evidence/README.md y platform/README.md).
+# El crudo NUNCA entra a git (puede traer datos personales o sensibles), tampoco cifrado.
+# Se versionan solo hashes y custodia:
+#   evidence/<run_id>/SHA256SUMS.txt  manifiesto de integridad (hash de los bytes guardados)
+#   evidence/CUSTODIA.jsonl            cadena de custodia append-only
+# Incluye evidence/registro_s02/ (copias de S02): solo su SHA256SUMS.txt si se sella.
+# MANIFEST.json (procedencia) queda local: puede traer extractos e identificadores.
 evidence/*
 !evidence/README.md
 !evidence/.gitkeep
-!evidence/MANIFEST.md
-!evidence/*.sha256
+!evidence/CUSTODIA.jsonl
+!evidence/*/
+evidence/*/*
+!evidence/*/SHA256SUMS.txt
 
 # Secretos y credenciales
 *.key
@@ -44,3 +51,27 @@ reports/
 
 # Herramientas externas de apoyo a la auditoría, no forman parte de C4A.
 .audit-tools/
+
+# Empaquetado (M4): artefactos de construcción de platform/pyproject.toml
+platform/build/
+platform/dist/
+*.egg-info/
+
+# Corridas anteriores a la corrección del principio III (evidence.py::from_command):
+# su SHA256SUMS.txt no acredita los bytes guardados (`c4a custodia sumas` no verifica),
+# así que no se versiona como si fuera prueba de integridad. Decisión 2026-11-02.
+evidence/RUN-20261006T021837Z-05af/
+evidence/RUN-20261006T021921Z-65fa/
+evidence/RUN-20261006T021928Z-0f79/
+evidence/RUN-20261006T022133Z-9bd2/
+evidence/RUN-20261006T023108Z-0b3c/
+evidence/RUN-20261006T023239Z-c625/
+evidence/RUN-20261006T025805Z-e136/
+evidence/RUN-20261006T025806Z-81a6/
+evidence/RUN-20261006T025849Z-d4e4/
+evidence/RUN-20261006T032210Z-6eff/
+evidence/RUN-20261006T032256Z-2c8f/
+evidence/RUN-20261006T034646Z-ffab/
+evidence/RUN-20261006T034712Z-5c75/
+evidence/RUN-20261029T003046Z-b226/
+evidence/RUN-20261029T004239Z-effb/

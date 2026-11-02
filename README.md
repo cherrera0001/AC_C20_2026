@@ -20,18 +20,17 @@ es Comercial Andes Sur SpA.
 
 ---
 
-## Estado actual
+## Estado actual (2026-11-02)
 
 | Componente | Estado |
 |---|---|
-| Proceso de 4 fases | Definido y con entregables de ejecución en `01_plan/` a `04_informe/` |
-| Plataforma `platform/c4a` | Operativa: auditoría estática de repositorio, SCA con CVE reales, SARIF, mapa HTML, triaje humano, reproducción por hash, alcance (S01) y registro (S02) |
-| Spec Kit (SDD) | Inicializado en `.specify/`; constitución 1.0.0 con principios I–VIII |
-| Sprint S01 «El alcance» | Implementado: spec, plan, tareas, checklists, contratos y módulo `alcance` con CLI. Quedan **2 acciones humanas**: medir SC-003/SC-008 y firmar el alcance |
-| Sprint S02 «El registro» | Implementado: spec, plan, tareas, checklists, contratos, módulo `registro` con CLI y producto real en `02_evidencia/registro_s02.*`. 129 pruebas en verde. Queda **sin commit** (a la espera de la aprobación del dueño) y **2 acciones humanas**: medir SC-008/SC-009 y firmar el registro |
-| Sprints S03–S10 | S03 especificado e implementado en `specs/003-enunciado-riesgo/` y `platform/c4a/enunciado.py` (ver sección S03 abajo). S04–S10 no iniciados |
-| Compuerta de autorización | **Cerrada.** `scope/autorizacion.md` está sin firmar y sin ventana vigente: no se ejecuta ningún comando contra el objetivo |
-| Equipo técnico de red | **Nuevo (2026-10-28).** Agentes en `.claude/agents/`, skills `net-*` en `.agents/skills/` y MCP en `.mcp.json`, todos gobernados por la compuerta |
+| Proceso de 4 fases | Definido; `01_plan/plan.md` redactado (borrador con `VALIDAR`, firma del auditor pendiente) y compuerta de fases en `run`/`reproduce` |
+| Plataforma `platform/c4a` | Operativa: auditoría estática, SCA con CVE reales, SARIF, mapa HTML, triaje, reproducción, línea base y tendencia (M2), catálogos completos (M3), comando instalable (M4), detectores IaC/SAST/IAM de nube (M5), custodia encadenada y coherencia entre entregables |
+| Spec Kit (SDD) | Constitución 1.1.0 (principios I–VIII). **Los diez sprints S01–S10 recorrieron la ruta completa** (spec → plan → checklist → tasks → implement → converge) |
+| Sprints S01–S10 | Implementados y convergidos: todas las tareas no humanas hechas y probadas (ver tabla abajo). Quedan solo **acciones humanas**: medir los SC manuales, corregir y firmar cada producto, y el recorrido de un tercero |
+| Pruebas | **589 en verde** (`python -m unittest discover -s tests -p "test_*.py"` desde `platform/`, 2026-11-02); solo librería estándar |
+| Compuerta de autorización | **Cerrada.** `scope/autorizacion.md` sin firmar ni ventana. El módulo de red (`red.py`) está preparado y **no ejecuta**: `c4a red compuerta` informa CERRADA |
+| Equipo técnico de red | Agentes en `.claude/agents/`, skills `net-*` y MCP en `.mcp.json`, gobernados por la compuerta |
 | Tablero | [C4A — Gestión Ágil 2026](https://github.com/users/cherrera0001/projects/7), repo `cherrera0001/AC_C20_2026` |
 
 ---
@@ -56,6 +55,9 @@ Toda la documentación de gobierno, historia y prompts del proyecto vive en
 | [`docs/PROMPT_BACKLOG_CLAUDE_CODE.md`](docs/PROMPT_BACKLOG_CLAUDE_CODE.md) | Prompt para levantar el backlog desde los documentos |
 | [`docs/EQUIPO_C4A.md`](docs/EQUIPO_C4A.md) | Equipo del proceso: roles de agente, RACI, MCP con su activación y regla «la herramienta propone, el auditor firma» |
 | [`docs/CATALOGO_HERRAMIENTAS_AUDITORIA.md`](docs/CATALOGO_HERRAMIENTAS_AUDITORIA.md) | Catálogo justificado del instrumental por fase: qué entra, qué queda fuera y por qué, brechas P0/P1/P2 |
+| [`docs/DECISIONES_DISCREPANCIAS.md`](docs/DECISIONES_DISCREPANCIAS.md) | Decisiones registradas: matriz canónica, principio II en la matriz, Ley 21.719, artículos, CVSS v4.0, catálogos, cifrado y custodia, excepción del ciclo estático |
+| [`docs/ESPEC_COMPUERTA_RED.md`](docs/ESPEC_COMPUERTA_RED.md) | Especificación verificable de la compuerta de red (estado, rango, ventana, origen, técnicas, parada) |
+| [`docs/REVISION_CASTELLANO.md`](docs/REVISION_CASTELLANO.md) | Revisión de castellano de entregables y plantillas (DoD) |
 
 ## Equipo e instrumental
 
@@ -94,7 +96,8 @@ AC_C20_2026/
 ├── specs/                     ← especificaciones por sprint
 │   ├── 001-alcance-auditoria/ ← S01: spec, plan, research, data-model,
 │   │                            quickstart, contracts, checklists, tasks
-│   └── 002-registro-hechos/   ← S02: idem (spec con clarificaciones)
+│   ├── 002-registro-hechos/ … 009-borrador-informe/  ← S02–S09: idem
+│   └── 010-cierre/            ← S10: idem
 ├── .agents/skills/            ← habilidades del agente: speckit-* y net-*
 ├── .claude/agents/            ← agentes técnicos de red (guardián, diagnóstico,
 │                                custodio, redactor); gobernados por la compuerta
@@ -164,57 +167,26 @@ reflejan la épica que ya tiene spec y tareas: épica
 (`02-tarea.yml`). Talla relativa (no horas); sin responsables ni fechas
 inventadas.
 
-### S01 «El alcance» — dónde va
+### Estado por sprint
 
-- Spec y artefactos: `specs/001-alcance-auditoria/` (`spec.md` con
-  clarificaciones 2026-10-21, `plan.md`, `research.md`, `data-model.md`,
-  `quickstart.md`, `contracts/`, `checklists/`, `tasks.md`).
-- Decisiones clave: la firma es registro de **firmante + fecha + huella
-  SHA-256** de los bytes guardados (sin GPG ni firma electrónica avanzada);
-  firmar el alcance **no** abre la compuerta; las filas que no constan quedan
-  «pendiente de confirmar» y no se borran ni se rellenan.
-- Implementación: `platform/c4a/alcance.py` + CLI (`alcance proponer |
-  compuerta | corregir | revisar | firmar | verificar | consultar`)
-  y producto en `scope/alcance_s01.md` / `scope/alcance_s01.json`.
-- Pendiente humano: medir SC-003 y SC-008 y firmar el alcance
-  (tareas T032 y T033). Sin eso, S01 no converge.
-- Tablero: S01 se integró bajo la épica existente #1 como épica #41, con
-  historias US1 #42, US2 #43, US3 #44 y US4 #45 (tareas como checklist dentro
-  de cada historia, sin issues de tarea sueltas).
+| Sprint | Spec | Módulo y CLI | Tareas hechas / abiertas (humanas) | Producto real |
+|---|---|---|---|---|
+| S01 El alcance | `specs/001-alcance-auditoria/` | `alcance.py` · `c4a alcance` | 36 / 2 | `scope/alcance_s01.*` (sin firmar) |
+| S02 El registro | `specs/002-registro-hechos/` | `registro.py` · `c4a registro` | 42 / 2 | `02_evidencia/registro_s02.*` |
+| S03 El enunciado | `specs/003-enunciado-riesgo/` | `enunciado.py` · `c4a enunciado` | 31 / 2 | `03_hallazgos/enunciados_s03.*` |
+| S04 La cita | `specs/004-cita-marco/` | `cita.py` · `c4a cita` | 42 / 2 | `03_hallazgos/citas_s04.*` |
+| S05 El perfil | `specs/005-perfil-nist/` | `perfil.py` · `c4a perfil` | 38 / 2 | `03_hallazgos/perfil_s05.*` |
+| S06 La lista | `specs/006-lista-cis/` | `lista.py` · `c4a lista` | 37 / 2 | `03_hallazgos/lista_s06.*` |
+| S07 El encargo | `specs/007-encargo/` | `encargo.py` · `c4a encargo` | 38 / 2 | `01_plan/encargo_s07.*` (no se firma) |
+| S08 Las dos frases | `specs/008-dos-frases/` | `frases.py` · `c4a frases` | 30 / 2 | `04_informe/frases_s08.*` |
+| S09 El borrador | `specs/009-borrador-informe/` | `borrador.py` · `c4a borrador` | 39 / 2 | `04_informe/borrador_s09.json`, `borrador-informe-cierre.md` |
+| S10 El cierre | `specs/010-cierre/` | `cierre.py` · `c4a cierre` | 37 / 3 | Se abre cuando el auditor firme el borrador (`cierre abrir` exige esa firma) |
 
-### S02 «El registro» — dónde va
-
-- Spec y artefactos: `specs/002-registro-hechos/` (spec con clarificaciones
-  2026-10-21/22, plan, research, data-model, quickstart, contracts, checklists,
-  tasks con fase de convergencia).
-- Implementación: `platform/c4a/registro.py` + CLI
-  (`registro abrir | aportar | corregir | descartar | restablecer | revisar |
-  firmar | verificar | entregar`) y producto en `02_evidencia/registro_s02.md`
-  / `.json`. 129 pruebas en verde (78 de S01/plataforma + 51 de S02).
-- Producto real generado (T035): 8 entradas «no consta» (el activo y 7
-  dominios), 0 hechos, 0 rechazos, estado «borrador», alcance no firmado,
-  compuerta «cerrada». Cero direcciones de red, comandos, puertos,
-  credenciales ni estados de cumplimiento.
-- Pendiente humano: medir SC-008/SC-009 y firmar el registro (T038, T039).
-- El trabajo está **implementado pero sin commit**: 20 archivos nuevos o
-  modificados (`registro.py`, 9 archivos de prueba, `cli.py`, README,
-  contratos, `.gitattributes`, producto de `02_evidencia/`). El commit
-  espera la aprobación explícita del dueño.
-
-### S03 «El enunciado» — dónde va
-
-- Spec y artefactos: `specs/003-enunciado-riesgo/` (spec, plan, data-model,
-  quickstart, contracts, checklists, tasks).
-- Implementación: `platform/c4a/enunciado.py` + CLI
-  (`enunciado abrir | corregir | descartar | restablecer | revisar | firmar |
-  verificar | entregar`).
-- Consume la entrega de S02 (`registro entregar`: hechos y «no consta»
-  vigentes, con evidencias y huellas) y propone, en `03_hallazgos/`, un
-  enunciado de riesgo por hecho: condición, consecuencia, criterio, impacto
-  y lo que falta. Nada dictamina cumplimiento (principio II).
-- **Desviación de compuerta declarada**: la constitución ordena no
-  especificar S03 hasta que S02 converja; el dueño ordenó construir la
-  herramienta y esta sesión lo hace con las acciones humanas aún pendientes.
+Cada sprint consume la entrega firmada (o declarada sin firmar) del anterior, verifica
+huellas SHA-256 de punta a punta y nunca emite un dictamen de cumplimiento. Hoy la
+cadena real está **sin firmar** y con cero hechos aportados: lo que no consta queda
+declarado como «no consta» con su motivo (compuerta cerrada, solicitud documental o sin
+evidencia). Las tareas abiertas de cada `tasks.md` son exclusivamente humanas.
 
 ---
 
@@ -270,7 +242,7 @@ acotados, todos gobernados por la misma compuerta:
 |---|---|---|
 | Guardián del alcance | `.claude/agents/guardian-alcance.md` | Decide si una actividad de red está permitida leyendo `scope/alcance.md` y `scope/autorizacion.md`; responde ABIERTA o CERRADA con motivo. No ejecuta pruebas |
 | Diagnóstico de red | `.claude/agents/diagnostico-red.md` | Mide y explica fallos de conectividad de la estación (DNS, latencia, pérdida, MTU, IPv4/IPv6, rutas) y analiza capturas pcap. Solo lee y mide; no modifica nada |
-| Custodio de evidencia | `.claude/agents/custodio-evidencia.md` | Registra salidas y capturas en `evidence/` con comando, fecha, zona horaria, ejecutor y SHA-256 de los bytes guardados, y mantiene `evidence/MANIFEST.md` |
+| Custodio de evidencia | `.claude/agents/custodio-evidencia.md` | Registra salidas y capturas en `evidence/` con comando, fecha, zona horaria, ejecutor y SHA-256 de los bytes guardados en `evidence/<run_id>/SHA256SUMS.txt`, y lo asienta en la custodia `evidence/CUSTODIA.jsonl` |
 | Redactor de hallazgos | `.claude/agents/redactor-hallazgos.md` | Convierte evidencia registrada en borradores de fichas para `03_hallazgos/`, separando resultado técnico, cumplimiento y aprobación. Nunca firma |
 
 Las skills de red en `.agents/skills/` (`net-compuerta`, `net-diagnostico`,
@@ -298,16 +270,20 @@ compuerta abierta.
 
 ---
 
-## Qué sigue
+## Qué sigue (acciones humanas)
 
-1. El dueño aprueba el commit del trabajo de S02 (20 archivos listos en el
-   árbol de trabajo) y decide si se marca la convergencia de S01 y S02.
-2. El auditor mide SC-003/SC-008 (S01) y SC-008/SC-009 (S02), aporta su
-   evidencia documental, corrige y firma el alcance y el registro
-   (`alcance firmar`, `registro firmar`).
-3. S03 queda listo para su validación de punta a punta y su commit; el
-   tablero se reconcilia contra `tasks.md` (issues de S03) y se abre S04
-   «La cita» con `/speckit-specify`.
+1. **Firmar la autorización** (`scope/autorizacion.md`, issue #34) si se decide reabrir
+   la fase de red; hasta entonces #37 sigue bloqueada.
+2. **Revisar y firmar en cadena** con el auditor: alcance → registro (aportando la
+   evidencia documental que exista) → enunciado → cita → perfil → lista → frases →
+   borrador → cierre. Cada `firmar` exige `--motivo`.
+3. **Medir los SC manuales** de cada sprint y registrar el **recorrido de un tercero**
+   (S10) y la **revisión por un segundo par** (`c4a coherencia revisar`, #33).
+4. **Revisar los catálogos** marcados `_revision_humana` (ISO 27001 Anexo A, NIST CSF 2.0,
+   Leyes 21.663/21.719) y los `VALIDAR` de `01_plan/plan.md` y
+   `docs/DECISIONES_DISCREPANCIAS.md`.
+5. **Configurar en la interfaz del Project** el Auto-add (#38) y la agrupación por Fase
+   C4A de la vista de tabla (#39): la API pública no permite fijarlos.
 
 Lo que no conste queda siempre declarado: `pendiente de confirmar` o
 `VALIDAR`. Nunca se rellena con un valor inventado.

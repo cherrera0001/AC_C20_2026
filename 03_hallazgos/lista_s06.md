@@ -4,45 +4,64 @@
 > La aplicabilidad de un control se propone como sugerencia explicada anclada en el inventario: no es prueba de incumplimiento ni de cobertura.
 
 - **Estado de aprobación**: borrador
-- **Huella SHA-256 de `03_hallazgos/lista_s06.json`**: `1b2767827262d643a0c44af2cca45be45cf51b48f58dab0ca9fd45d047a76097`
+- **Huella SHA-256 de `03_hallazgos/lista_s06.json`**: `77a77ff8b7fd0e66df4bdeef8b00390c3c6277338798b63085f62f5e33c8f274`
 - **Firma**: sin firma
-- **Perfil de origen**: `03_hallazgos/perfil_s05.json` · huella a08fefb6dda1cca8362eef93e6f53f614f36bb94a14b22d4ae95ed4434d163f2 · **perfil no firmado**
-- **Resumen**: 13 seleccionados · 3 «pendiente» (confirmar o documental) · 0 descartados.
+- **Perfil de origen (S05)**: `03_hallazgos/perfil_s05.json` · huella `3f9928bc412dfc687fdddd6ed0d3ec35f10c6361588775e2f62fda8c83b78260` · huella de la entrega `1cd180bcdb17333ebeb7c9a683b8307c3d18f2a2d2ed84201bbe585e9276cffa` · **perfil no firmado**
+- **Catálogo**: CIS Controls v8.1 · 18 controles · fuente: CIS Controls v8.1 (Center for Internet Security), fuente oficial del CIS: https://www.cisecurity.org/controls/cis-controls-list (`platform/c4a/knowledge/controls_cis.json`)
+- **Resumen**: 0 seleccionados · 0 «pendiente» (confirmar o documental) · 0 descartados · 12 candidatos desde el alcance · 8 vacíos del perfil.
 
-## Pendientes (3)
+## Pendientes (0)
 
-| Fila | Control | Estado |
-|---|---|---|
-| `L-1f6cf73015` | Control 14: Concienciación y capacitación | pendiente-documental |
-| `L-a00088f5f2` | Control 15: Gestión de proveedores de servicios | pendiente-documental |
-| `L-f8c69839d6` | Control 17: Gestión de respuesta a incidentes | pendiente-documental |
+Ninguno.
 
-## Controles seleccionados (13)
+## Controles seleccionados (0)
 
-| Id | Control | Confirmación | Anclas |
-|---|---|---|---|
-| `L-060fb07a97` | Control 5: Gestión de cuentas | confirmado | 3 |
-| `L-165be82155` | Control 11: Recuperación de datos | confirmado | 1 |
-| `L-1f6cf73015` | Control 14: Concienciación y capacitación | pendiente-documental | 1 |
-| `L-35a794de91` | Control 8: Gestión de registros de auditoría | confirmado | 2 |
-| `L-4432bc7206` | Control 12: Gestión de infraestructura de red | confirmado | 2 |
-| `L-570a33b460` | Control 4: Configuración segura de activos y software | confirmado | 1 |
-| `L-8c00eab398` | Control 2: Inventario y control de software | confirmado | 1 |
-| `L-a00088f5f2` | Control 15: Gestión de proveedores de servicios | pendiente-documental | 3 |
-| `L-bdfb5d54d9` | Control 1: Inventario y control de activos | confirmado | 3 |
-| `L-da83bde81e` | Control 3: Protección de datos | confirmado | 2 |
-| `L-e2062eeafa` | Control 7: Gestión continua de vulnerabilidades | confirmado | 3 |
-| `L-f8c69839d6` | Control 17: Gestión de respuesta a incidentes | pendiente-documental | 2 |
-| `L-fafe46c7ac` | Control 6: Gestión de accesos | confirmado | 3 |
+Ninguno.
+
+## Descartados (0)
+
+Ninguno.
+
+## Vacíos del perfil (8)
+
+Los vacíos del perfil no anclan aplicabilidad: se declaran como trabajo pendiente, no como resultado favorable.
+
+- `N-14dab2a5a2` · sin función derivable · (el activo como un todo) · sin evidencia
+- `N-196c7c4a76` · Proteger · Autenticación, credenciales por defecto y débiles · compuerta cerrada
+- `N-6fe7ab3a93` · Identificar · Vulnerabilidades conocidas (CVE) y configuraciones inseguras · compuerta cerrada
+- `N-7ed136fffd` · Proteger · Cifrado en tránsito (TLS/SSH) y exposición de datos · compuerta cerrada
+- `N-a7de244d2f` · Identificar · Tecnológicos (A.8): gestión de vulnerabilidades, hardening, criptografía, logging · sin evidencia
+- `N-aa4ab6a0b6` · sin función derivable · Validación controlada de explotabilidad (solo prueba de concepto, no disrupción) · compuerta cerrada
+- `N-e67d5a69f4` · Gobernar · Organizacionales (A.5): gestión de incidentes, políticas, proveedores · requiere solicitud documental
+- `N-fa2c174a34` · Identificar · Superficie de red y servicios expuestos (puertos, versiones, banners) · compuerta cerrada
+
+## Candidatos desde el alcance (12)
+
+Controles que solo sugiere el alcance (vacíos sin hecho): no entran a la selección; el auditor puede añadirlos a mano con justificación y fuente.
+
+- Control 1: Inventario y control de activos · vacíos: N-14dab2a5a2, N-7ed136fffd, N-fa2c174a34
+- Control 2: Inventario y control de software · vacíos: N-fa2c174a34
+- Control 3: Protección de datos · vacíos: N-7ed136fffd, N-a7de244d2f
+- Control 4: Configuración segura de activos y software · vacíos: N-7ed136fffd, N-fa2c174a34
+- Control 5: Gestión de cuentas · vacíos: N-196c7c4a76
+- Control 6: Gestión de accesos · vacíos: N-196c7c4a76
+- Control 7: Gestión continua de vulnerabilidades · vacíos: N-6fe7ab3a93, N-a7de244d2f
+- Control 12: Gestión de infraestructura de red · vacíos: N-fa2c174a34
+- Control 13: Monitoreo y defensa de red · vacíos: N-fa2c174a34
+- Control 14: Concienciación y capacitación · vacíos: N-e67d5a69f4 · requiere solicitud documental
+- Control 15: Gestión de proveedores de servicios · vacíos: N-e67d5a69f4 · requiere solicitud documental
+- Control 17: Gestión de respuesta a incidentes · vacíos: N-e67d5a69f4 · requiere solicitud documental
 
 ## Historial (1)
 
-| Fecha | Tipo | Autor | Fila | Nuevo | Motivo |
-|---|---|---|---|---|---|
-| 2026-10-27T02:12:11Z | propuesta | C4A (propuesta de la herramienta) | — | — | Propuesta de controles CIS aplicables a partir del inventario y el perfil. |
+| Fecha | Tipo | Autor | Fila | Anterior | Nuevo | Motivo |
+|---|---|---|---|---|---|---|
+| 2026-10-27T02:12:11Z | propuesta | C4A (propuesta de la herramienta) | — | — | — | Propuesta de controles CIS aplicables a partir del inventario y el perfil. |
 
 ## Avisos
 
+- Cambió el perfil de origen (S05) desde la versión anterior de la lista.
 - La lista se basa en un perfil no firmado.
+- Sin hechos ancla en el perfil: la herramienta no propone controles. Los candidatos desde el alcance quedan declarados y el auditor puede añadirlos a mano con fuente.
 
-Firmar la lista no abre la compuerta de autorización.
+Firmar la lista no abre la compuerta de autorización ni dictamina cumplimiento.

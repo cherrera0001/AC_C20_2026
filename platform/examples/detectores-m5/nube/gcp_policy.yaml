@@ -1,0 +1,8 @@
+# FIXTURE SINTÉTICO C4A (M5): no es infraestructura ni código real; solo para pruebas de detectores.
+bindings:
+  - members:
+      - allAuthenticatedUsers
+    role: roles/storage.objectViewer
+  - members:
+      - user:editor@example.org
+    role: roles/editor

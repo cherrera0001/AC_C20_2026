@@ -129,7 +129,7 @@ def _card(f: Finding, ev_by_id: Dict[str, Evidence], cfg: Config) -> str:
   <summary>
     <span class="badge" style="--c:{color}">{_e(f.severity)}</span>
     <span class="f-title">{_e(f.title)}</span>
-    <span class="f-meta">{_e(f.component)} · {_e(f.status)} · prio {risk.priority(f)}</span>
+    <span class="f-meta">{_e(f.component)} · {_e(f.status)} · prio {str(risk.priority(f)).replace('.', ',')}</span>
   </summary>
   <div class="detail">
     <p>{_e(f.description)}</p>

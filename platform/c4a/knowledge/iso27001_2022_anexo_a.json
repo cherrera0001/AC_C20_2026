@@ -1,0 +1,502 @@
+{
+ "_nota": "Catálogo completo del Anexo A de ISO/IEC 27001:2022 (93 controles en 4 temas). Solo identificador y título: el texto del control (y la guía de ISO/IEC 27002:2022) se consulta en la copia licenciada del estándar.",
+ "_fuente": "ISO/IEC 27001:2022 Information security, cybersecurity and privacy protection — Information security management systems — Requirements, Anexo A (tabla A.1)",
+ "_version": "ISO/IEC 27001:2022 (incluye la enmienda Amd 1:2024, que no altera el Anexo A)",
+ "_condicion_uso": "El estándar es material con derechos de autor de ISO/IEC. Este catálogo reproduce solo identificador y título oficial (en inglés) para citar el control; «titulo_es» es una traducción de trabajo de la herramienta, no la traducción oficial (UNE-EN ISO/IEC 27001). No se copia el texto del control.",
+ "_revision_humana": {
+  "estado": "pendiente",
+  "revisor": null,
+  "fecha": null,
+  "nota": "El auditor coteja identificadores y títulos con su copia licenciada y firma esta revisión; la herramienta no la marca como revisada."
+ },
+ "_temas": {
+  "5": {
+   "tema": "Organizacional",
+   "tema_en": "Organizational controls"
+  },
+  "6": {
+   "tema": "Personas",
+   "tema_en": "People controls"
+  },
+  "7": {
+   "tema": "Físico",
+   "tema_en": "Physical controls"
+  },
+  "8": {
+   "tema": "Tecnológico",
+   "tema_en": "Technological controls"
+  }
+ },
+ "A.5.1": {
+  "tema": "Organizacional",
+  "titulo": "Policies for information security",
+  "titulo_es": "Políticas de seguridad de la información"
+ },
+ "A.5.2": {
+  "tema": "Organizacional",
+  "titulo": "Information security roles and responsibilities",
+  "titulo_es": "Roles y responsabilidades de seguridad de la información"
+ },
+ "A.5.3": {
+  "tema": "Organizacional",
+  "titulo": "Segregation of duties",
+  "titulo_es": "Segregación de funciones"
+ },
+ "A.5.4": {
+  "tema": "Organizacional",
+  "titulo": "Management responsibilities",
+  "titulo_es": "Responsabilidades de la dirección"
+ },
+ "A.5.5": {
+  "tema": "Organizacional",
+  "titulo": "Contact with authorities",
+  "titulo_es": "Contacto con las autoridades"
+ },
+ "A.5.6": {
+  "tema": "Organizacional",
+  "titulo": "Contact with special interest groups",
+  "titulo_es": "Contacto con grupos de interés especial"
+ },
+ "A.5.7": {
+  "tema": "Organizacional",
+  "titulo": "Threat intelligence",
+  "titulo_es": "Inteligencia de amenazas"
+ },
+ "A.5.8": {
+  "tema": "Organizacional",
+  "titulo": "Information security in project management",
+  "titulo_es": "Seguridad de la información en la gestión de proyectos"
+ },
+ "A.5.9": {
+  "tema": "Organizacional",
+  "titulo": "Inventory of information and other associated assets",
+  "titulo_es": "Inventario de información y otros activos asociados"
+ },
+ "A.5.10": {
+  "tema": "Organizacional",
+  "titulo": "Acceptable use of information and other associated assets",
+  "titulo_es": "Uso aceptable de la información y otros activos asociados"
+ },
+ "A.5.11": {
+  "tema": "Organizacional",
+  "titulo": "Return of assets",
+  "titulo_es": "Devolución de activos"
+ },
+ "A.5.12": {
+  "tema": "Organizacional",
+  "titulo": "Classification of information",
+  "titulo_es": "Clasificación de la información"
+ },
+ "A.5.13": {
+  "tema": "Organizacional",
+  "titulo": "Labelling of information",
+  "titulo_es": "Etiquetado de la información"
+ },
+ "A.5.14": {
+  "tema": "Organizacional",
+  "titulo": "Information transfer",
+  "titulo_es": "Transferencia de información"
+ },
+ "A.5.15": {
+  "tema": "Organizacional",
+  "titulo": "Access control",
+  "titulo_es": "Control de acceso"
+ },
+ "A.5.16": {
+  "tema": "Organizacional",
+  "titulo": "Identity management",
+  "titulo_es": "Gestión de identidades"
+ },
+ "A.5.17": {
+  "tema": "Organizacional",
+  "titulo": "Authentication information",
+  "titulo_es": "Información de autenticación"
+ },
+ "A.5.18": {
+  "tema": "Organizacional",
+  "titulo": "Access rights",
+  "titulo_es": "Derechos de acceso"
+ },
+ "A.5.19": {
+  "tema": "Organizacional",
+  "titulo": "Information security in supplier relationships",
+  "titulo_es": "Seguridad de la información en las relaciones con proveedores"
+ },
+ "A.5.20": {
+  "tema": "Organizacional",
+  "titulo": "Addressing information security within supplier agreements",
+  "titulo_es": "Tratamiento de la seguridad de la información en los acuerdos con proveedores"
+ },
+ "A.5.21": {
+  "tema": "Organizacional",
+  "titulo": "Managing information security in the ICT supply chain",
+  "titulo_es": "Gestión de la seguridad de la información en la cadena de suministro TIC"
+ },
+ "A.5.22": {
+  "tema": "Organizacional",
+  "titulo": "Monitoring, review and change management of supplier services",
+  "titulo_es": "Seguimiento, revisión y gestión de cambios de los servicios de proveedores"
+ },
+ "A.5.23": {
+  "tema": "Organizacional",
+  "titulo": "Information security for use of cloud services",
+  "titulo_es": "Seguridad de la información en el uso de servicios en la nube"
+ },
+ "A.5.24": {
+  "tema": "Organizacional",
+  "titulo": "Information security incident management planning and preparation",
+  "titulo_es": "Planificación y preparación de la gestión de incidentes de seguridad de la información"
+ },
+ "A.5.25": {
+  "tema": "Organizacional",
+  "titulo": "Assessment and decision on information security events",
+  "titulo_es": "Evaluación y decisión sobre eventos de seguridad de la información"
+ },
+ "A.5.26": {
+  "tema": "Organizacional",
+  "titulo": "Response to information security incidents",
+  "titulo_es": "Respuesta a incidentes de seguridad de la información"
+ },
+ "A.5.27": {
+  "tema": "Organizacional",
+  "titulo": "Learning from information security incidents",
+  "titulo_es": "Aprendizaje de los incidentes de seguridad de la información"
+ },
+ "A.5.28": {
+  "tema": "Organizacional",
+  "titulo": "Collection of evidence",
+  "titulo_es": "Recopilación de evidencias"
+ },
+ "A.5.29": {
+  "tema": "Organizacional",
+  "titulo": "Information security during disruption",
+  "titulo_es": "Seguridad de la información durante una interrupción"
+ },
+ "A.5.30": {
+  "tema": "Organizacional",
+  "titulo": "ICT readiness for business continuity",
+  "titulo_es": "Preparación de las TIC para la continuidad del negocio"
+ },
+ "A.5.31": {
+  "tema": "Organizacional",
+  "titulo": "Legal, statutory, regulatory and contractual requirements",
+  "titulo_es": "Requisitos legales, estatutarios, reglamentarios y contractuales"
+ },
+ "A.5.32": {
+  "tema": "Organizacional",
+  "titulo": "Intellectual property rights",
+  "titulo_es": "Derechos de propiedad intelectual"
+ },
+ "A.5.33": {
+  "tema": "Organizacional",
+  "titulo": "Protection of records",
+  "titulo_es": "Protección de los registros"
+ },
+ "A.5.34": {
+  "tema": "Organizacional",
+  "titulo": "Privacy and protection of PII",
+  "titulo_es": "Privacidad y protección de los datos personales (PII)"
+ },
+ "A.5.35": {
+  "tema": "Organizacional",
+  "titulo": "Independent review of information security",
+  "titulo_es": "Revisión independiente de la seguridad de la información"
+ },
+ "A.5.36": {
+  "tema": "Organizacional",
+  "titulo": "Compliance with policies, rules and standards for information security",
+  "titulo_es": "Cumplimiento de políticas, reglas y normas de seguridad de la información"
+ },
+ "A.5.37": {
+  "tema": "Organizacional",
+  "titulo": "Documented operating procedures",
+  "titulo_es": "Procedimientos operativos documentados"
+ },
+ "A.6.1": {
+  "tema": "Personas",
+  "titulo": "Screening",
+  "titulo_es": "Investigación de antecedentes"
+ },
+ "A.6.2": {
+  "tema": "Personas",
+  "titulo": "Terms and conditions of employment",
+  "titulo_es": "Términos y condiciones de contratación"
+ },
+ "A.6.3": {
+  "tema": "Personas",
+  "titulo": "Information security awareness, education and training",
+  "titulo_es": "Concienciación, educación y formación en seguridad de la información"
+ },
+ "A.6.4": {
+  "tema": "Personas",
+  "titulo": "Disciplinary process",
+  "titulo_es": "Proceso disciplinario"
+ },
+ "A.6.5": {
+  "tema": "Personas",
+  "titulo": "Responsibilities after termination or change of employment",
+  "titulo_es": "Responsabilidades tras el cese o cambio de empleo"
+ },
+ "A.6.6": {
+  "tema": "Personas",
+  "titulo": "Confidentiality or non-disclosure agreements",
+  "titulo_es": "Acuerdos de confidencialidad o no divulgación"
+ },
+ "A.6.7": {
+  "tema": "Personas",
+  "titulo": "Remote working",
+  "titulo_es": "Trabajo en remoto"
+ },
+ "A.6.8": {
+  "tema": "Personas",
+  "titulo": "Information security event reporting",
+  "titulo_es": "Notificación de eventos de seguridad de la información"
+ },
+ "A.7.1": {
+  "tema": "Físico",
+  "titulo": "Physical security perimeters",
+  "titulo_es": "Perímetros de seguridad física"
+ },
+ "A.7.2": {
+  "tema": "Físico",
+  "titulo": "Physical entry",
+  "titulo_es": "Controles físicos de entrada"
+ },
+ "A.7.3": {
+  "tema": "Físico",
+  "titulo": "Securing offices, rooms and facilities",
+  "titulo_es": "Seguridad de oficinas, despachos e instalaciones"
+ },
+ "A.7.4": {
+  "tema": "Físico",
+  "titulo": "Physical security monitoring",
+  "titulo_es": "Monitorización de la seguridad física"
+ },
+ "A.7.5": {
+  "tema": "Físico",
+  "titulo": "Protecting against physical and environmental threats",
+  "titulo_es": "Protección contra amenazas físicas y ambientales"
+ },
+ "A.7.6": {
+  "tema": "Físico",
+  "titulo": "Working in secure areas",
+  "titulo_es": "Trabajo en áreas seguras"
+ },
+ "A.7.7": {
+  "tema": "Físico",
+  "titulo": "Clear desk and clear screen",
+  "titulo_es": "Puesto de trabajo despejado y pantalla limpia"
+ },
+ "A.7.8": {
+  "tema": "Físico",
+  "titulo": "Equipment siting and protection",
+  "titulo_es": "Emplazamiento y protección de equipos"
+ },
+ "A.7.9": {
+  "tema": "Físico",
+  "titulo": "Security of assets off-premises",
+  "titulo_es": "Seguridad de los activos fuera de las instalaciones"
+ },
+ "A.7.10": {
+  "tema": "Físico",
+  "titulo": "Storage media",
+  "titulo_es": "Soportes de almacenamiento"
+ },
+ "A.7.11": {
+  "tema": "Físico",
+  "titulo": "Supporting utilities",
+  "titulo_es": "Servicios de suministro"
+ },
+ "A.7.12": {
+  "tema": "Físico",
+  "titulo": "Cabling security",
+  "titulo_es": "Seguridad del cableado"
+ },
+ "A.7.13": {
+  "tema": "Físico",
+  "titulo": "Equipment maintenance",
+  "titulo_es": "Mantenimiento de equipos"
+ },
+ "A.7.14": {
+  "tema": "Físico",
+  "titulo": "Secure disposal or re-use of equipment",
+  "titulo_es": "Eliminación o reutilización segura de equipos"
+ },
+ "A.8.1": {
+  "tema": "Tecnológico",
+  "titulo": "User end point devices",
+  "titulo_es": "Dispositivos de usuario final"
+ },
+ "A.8.2": {
+  "tema": "Tecnológico",
+  "titulo": "Privileged access rights",
+  "titulo_es": "Derechos de acceso privilegiado"
+ },
+ "A.8.3": {
+  "tema": "Tecnológico",
+  "titulo": "Information access restriction",
+  "titulo_es": "Restricción de acceso a la información"
+ },
+ "A.8.4": {
+  "tema": "Tecnológico",
+  "titulo": "Access to source code",
+  "titulo_es": "Acceso al código fuente"
+ },
+ "A.8.5": {
+  "tema": "Tecnológico",
+  "titulo": "Secure authentication",
+  "titulo_es": "Autenticación segura"
+ },
+ "A.8.6": {
+  "tema": "Tecnológico",
+  "titulo": "Capacity management",
+  "titulo_es": "Gestión de la capacidad"
+ },
+ "A.8.7": {
+  "tema": "Tecnológico",
+  "titulo": "Protection against malware",
+  "titulo_es": "Protección contra el malware"
+ },
+ "A.8.8": {
+  "tema": "Tecnológico",
+  "titulo": "Management of technical vulnerabilities",
+  "titulo_es": "Gestión de vulnerabilidades técnicas"
+ },
+ "A.8.9": {
+  "tema": "Tecnológico",
+  "titulo": "Configuration management",
+  "titulo_es": "Gestión de la configuración"
+ },
+ "A.8.10": {
+  "tema": "Tecnológico",
+  "titulo": "Information deletion",
+  "titulo_es": "Eliminación de información"
+ },
+ "A.8.11": {
+  "tema": "Tecnológico",
+  "titulo": "Data masking",
+  "titulo_es": "Enmascaramiento de datos"
+ },
+ "A.8.12": {
+  "tema": "Tecnológico",
+  "titulo": "Data leakage prevention",
+  "titulo_es": "Prevención de fuga de datos"
+ },
+ "A.8.13": {
+  "tema": "Tecnológico",
+  "titulo": "Information backup",
+  "titulo_es": "Copias de seguridad de la información"
+ },
+ "A.8.14": {
+  "tema": "Tecnológico",
+  "titulo": "Redundancy of information processing facilities",
+  "titulo_es": "Redundancia de las instalaciones de procesamiento de la información"
+ },
+ "A.8.15": {
+  "tema": "Tecnológico",
+  "titulo": "Logging",
+  "titulo_es": "Registro de eventos"
+ },
+ "A.8.16": {
+  "tema": "Tecnológico",
+  "titulo": "Monitoring activities",
+  "titulo_es": "Actividades de monitorización"
+ },
+ "A.8.17": {
+  "tema": "Tecnológico",
+  "titulo": "Clock synchronization",
+  "titulo_es": "Sincronización de relojes"
+ },
+ "A.8.18": {
+  "tema": "Tecnológico",
+  "titulo": "Use of privileged utility programs",
+  "titulo_es": "Uso de programas utilitarios privilegiados"
+ },
+ "A.8.19": {
+  "tema": "Tecnológico",
+  "titulo": "Installation of software on operational systems",
+  "titulo_es": "Instalación de software en sistemas en producción"
+ },
+ "A.8.20": {
+  "tema": "Tecnológico",
+  "titulo": "Networks security",
+  "titulo_es": "Seguridad de redes"
+ },
+ "A.8.21": {
+  "tema": "Tecnológico",
+  "titulo": "Security of network services",
+  "titulo_es": "Seguridad de los servicios de red"
+ },
+ "A.8.22": {
+  "tema": "Tecnológico",
+  "titulo": "Segregation of networks",
+  "titulo_es": "Segregación de redes"
+ },
+ "A.8.23": {
+  "tema": "Tecnológico",
+  "titulo": "Web filtering",
+  "titulo_es": "Filtrado web"
+ },
+ "A.8.24": {
+  "tema": "Tecnológico",
+  "titulo": "Use of cryptography",
+  "titulo_es": "Uso de la criptografía"
+ },
+ "A.8.25": {
+  "tema": "Tecnológico",
+  "titulo": "Secure development life cycle",
+  "titulo_es": "Ciclo de vida de desarrollo seguro"
+ },
+ "A.8.26": {
+  "tema": "Tecnológico",
+  "titulo": "Application security requirements",
+  "titulo_es": "Requisitos de seguridad de las aplicaciones"
+ },
+ "A.8.27": {
+  "tema": "Tecnológico",
+  "titulo": "Secure system architecture and engineering principles",
+  "titulo_es": "Principios de arquitectura e ingeniería de sistemas seguros"
+ },
+ "A.8.28": {
+  "tema": "Tecnológico",
+  "titulo": "Secure coding",
+  "titulo_es": "Codificación segura"
+ },
+ "A.8.29": {
+  "tema": "Tecnológico",
+  "titulo": "Security testing in development and acceptance",
+  "titulo_es": "Pruebas de seguridad en desarrollo y aceptación"
+ },
+ "A.8.30": {
+  "tema": "Tecnológico",
+  "titulo": "Outsourced development",
+  "titulo_es": "Desarrollo externalizado"
+ },
+ "A.8.31": {
+  "tema": "Tecnológico",
+  "titulo": "Separation of development, test and production environments",
+  "titulo_es": "Separación de los entornos de desarrollo, prueba y producción"
+ },
+ "A.8.32": {
+  "tema": "Tecnológico",
+  "titulo": "Change management",
+  "titulo_es": "Gestión de cambios"
+ },
+ "A.8.33": {
+  "tema": "Tecnológico",
+  "titulo": "Test information",
+  "titulo_es": "Información de prueba"
+ },
+ "A.8.34": {
+  "tema": "Tecnológico",
+  "titulo": "Protection of information systems during audit testing",
+  "titulo_es": "Protección de los sistemas de información durante las pruebas de auditoría"
+ },
+ "_conteo": {
+  "Organizacional": 37,
+  "Personas": 8,
+  "Físico": 14,
+  "Tecnológico": 34,
+  "total": 93
+ }
+}
