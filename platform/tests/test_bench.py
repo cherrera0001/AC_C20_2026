@@ -20,7 +20,7 @@ class TestBench(unittest.TestCase):
 
     def test_metricas_coherentes_con_la_verdad_conocida(self):
         g = self.res["global"]
-        self.assertEqual(g["tp"], 12)
+        self.assertEqual(g["tp"], 16)
         self.assertEqual((g["fp"], g["fn"]), (0, 0))
         self.assertAlmostEqual(g["recall"], 1.0, places=4)
         self.assertEqual(g["precision"], 1.0)

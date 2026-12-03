@@ -1,0 +1,2 @@
+{"id":"sast-js-py","rotulo":"FIXTURE SINTÉTICO — no es el ejercicio","detectores":["sast","secrets-files","crypto-config"],
+ "esperado":[{"detector":"sast","archivo":"xss.js"},{"detector":"sast","archivo":"sqli.py"},{"detector":"sast","archivo":"yaml_inseguro.py"},{"detector":"secrets-files","archivo":"config_prod.py"}]}

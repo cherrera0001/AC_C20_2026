@@ -126,6 +126,17 @@ Los 9 restantes son criterios de éxito de revisión humana o medición manual (
 una fila… se registra en el checklist humano»), que no se automatizan: S02 SC-009, S03–S06 y S10 SC-012,
 S07 SC-006 y SC-011, S08 SC-011. Corrige la cifra de los «67» del párrafo anterior.
 
+### Segundo hallazgo del arnés: `secrets-files` no detectaba `DB_PASSWORD = "Xk9#mP2$..."`
+
+El caso `sast-js-py` (negativos difíciles incluidos) dio 1 FN real: el detector exigía `\b` antes del nombre
+(el guion bajo cuenta como letra, así que `DB_PASSWORD` y `STRIPE_API_KEY` no coincidían) y el valor no admitía
+símbolos. Corrección: límite «no alfanumérico» y símbolos `# $ @ ! % ^ &` en el valor. Una primera versión que
+también admitía `* ? ~` subió los aciertos del repo de 24 a 215 por falsos positivos (`apiKey = process.env…?.trim()`,
+valores enmascarados con asteriscos); la comprobación contra el propio repo lo detectó y se retiró.
+Efecto final sobre el repo (sin `.audit-tools`): 3 coincidencias nuevas (2 secretos sintéticos de pruebas con
+prefijo `DB_`/`API_`, 1 del caso nuevo). Arnés: 8 → 9 casos, 16/16 pares, precisión y recall 100 % (sobre casos propios).
+Suite: **606 pruebas OK (4 omitidas)**.
+
 ## 6. Cómo activar, desactivar y reproducir
 
 ```bash

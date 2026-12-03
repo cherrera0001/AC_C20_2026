@@ -16,9 +16,11 @@ from ..util import has_ignore_marker, is_comment_line, redact_line, shannon_entr
 from .base import Detector, DetectorContext, build_finding
 
 _CRED = re.compile(
-    r"""(?ix)\b(password|passwd|pwd|secret|token|api[_-]?key|apikey|
-    access[_-]?key|private[_-]?key|client[_-]?secret|bearer)\b
-    \s*[:=]\s*['"]?(?P<val>[A-Za-z0-9/\+\=_\-\.]{6,})['"]?""",  # c4a:ignore
+    # El nombre puede llevar prefijo con guion bajo (DB_PASSWORD, STRIPE_API_KEY): el límite es
+    # «no alfanumérico», no \b (el guion bajo cuenta como letra en \b). El valor admite símbolos.
+    r"""(?ix)(?<![A-Za-z0-9])(password|passwd|pwd|secret|token|api[_-]?key|apikey|
+    access[_-]?key|private[_-]?key|client[_-]?secret|bearer)(?![A-Za-z0-9])
+    \s*[:=]\s*['"]?(?P<val>[A-Za-z0-9/\+\=_\-\.\#\$\@\!\%\^\&]{6,})['"]?""",  # c4a:ignore
     re.VERBOSE,
 )
 _PLACEHOLDER = re.compile(r"(?i)(example|changeme|your[_-]?|xxx+|<[^>]+>|\$\{|placeholder|dummy|test)")  # c4a:ignore
