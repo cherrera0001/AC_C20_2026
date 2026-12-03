@@ -55,6 +55,7 @@ Toda la documentación de gobierno, historia y prompts del proyecto vive en
 | [`docs/PROMPT_BACKLOG_CLAUDE_CODE.md`](docs/PROMPT_BACKLOG_CLAUDE_CODE.md) | Prompt para levantar el backlog desde los documentos |
 | [`docs/EQUIPO_C4A.md`](docs/EQUIPO_C4A.md) | Equipo del proceso: roles de agente, RACI, MCP con su activación y regla «la herramienta propone, el auditor firma» |
 | [`docs/CATALOGO_HERRAMIENTAS_AUDITORIA.md`](docs/CATALOGO_HERRAMIENTAS_AUDITORIA.md) | Catálogo justificado del instrumental por fase: qué entra, qué queda fuera y por qué, brechas P0/P1/P2 |
+| [`docs/TALLER_SDD_AUDITORIA_C4A.md`](docs/TALLER_SDD_AUDITORIA_C4A.md) | Guía del taller SDD (120 min) para estudiantes: especificar, implementar, probar y evidenciar (#91) |
 | [`docs/DECISIONES_DISCREPANCIAS.md`](docs/DECISIONES_DISCREPANCIAS.md) | Decisiones registradas: matriz canónica, principio II en la matriz, Ley 21.719, artículos, CVSS v4.0, catálogos, cifrado y custodia, excepción del ciclo estático |
 | [`docs/ESPEC_COMPUERTA_RED.md`](docs/ESPEC_COMPUERTA_RED.md) | Especificación verificable de la compuerta de red (estado, rango, ventana, origen, técnicas, parada) |
 | [`docs/REVISION_CASTELLANO.md`](docs/REVISION_CASTELLANO.md) | Revisión de castellano de entregables y plantillas (DoD) |
