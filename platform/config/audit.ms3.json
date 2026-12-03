@@ -1,0 +1,12 @@
+{
+  "audit_name": "Reconocimiento de red de Metasploitable3 (laboratorio, 2026-12-03)",
+  "auditor": "Cristóbal Herrera Jara",
+  "person": "Cristóbal Herrera Jara",
+  "target": "../../evidence/RUN-20261203T195232Z-m3a1",
+  "output_root": "../../reports/ms3-2026-12-03",
+  "normativas": ["ISO-27001", "LEY-21663", "LEY-21719"],
+  "detectors": ["net-nmap"],
+  "sca": {"enabled": false},
+  "scope": {"read_only": true, "include_ext": [".txt"], "exclude_globs": ["SHA256SUMS.txt"]},
+  "_nota": "Lee la salida de nmap ya sellada en evidence/; no toca la red. Salida aparte para no pisar los entregables de la autoauditoría."
+}

@@ -15,6 +15,7 @@ from .crypto_config import CryptoConfigDetector
 from .dependencies import DependenciesDetector
 from .dockerfile import DockerfileDetector
 from .iac import IacDetector
+from .net_nmap import NetNmapDetector
 from .permissions import PermissionsDetector
 from .php_shell import PhpShellDetector
 from .sast import SastDetector
@@ -32,6 +33,7 @@ _ALL: List[Type[Detector]] = [
     IacDetector,
     SastDetector,
     CloudIamDetector,
+    NetNmapDetector,
 ]
 
 REGISTRY: Dict[str, Type[Detector]] = {d.id: d for d in _ALL}

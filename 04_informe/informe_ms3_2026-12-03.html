@@ -1,0 +1,270 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Informe C4A — Metasploitable3 (borrador)</title>
+<style>body{font:16px/1.55 system-ui,sans-serif;max-width:960px;margin:0 auto;padding:0 20px 60px;color:#1b1f24}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid #ddd;padding:10px 0;display:flex;gap:18px}
+a{color:#0b57d0}table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid #ccd;padding:6px 9px;text-align:left;vertical-align:top;font-size:14px}
+th{background:#f1f3f8}blockquote{background:#fff4d6;border-left:4px solid #e0a800;margin:12px 0;padding:8px 14px}
+code{background:#f1f3f8;padding:1px 4px;border-radius:3px;font-size:13px}section{margin-top:40px;border-top:3px solid #0b57d0}</style>
+<body><nav><a href="#s0">Resumen ejecutivo</a><a href="#s1">Informe técnico</a><a href="#s2">Plan de remediación</a></nav><section id="s0"><h1>Resumen ejecutivo — Reconocimiento de red, laboratorio C4A (2026-12-03)</h1>
+<blockquote>
+<p><strong>BORRADOR</strong> pendiente de revisión y firma del auditor. Ejercicio de laboratorio sobre una máquina de pruebas propia.</p>
+</blockquote>
+<p><strong>Qué se hizo.</strong> Un reconocimiento de red autorizado y acotado sobre Metasploitable3, sin explotar nada ni alterar el sistema.</p>
+<p><strong>Qué se encontró.</strong> La máquina expone nueve servicios a la red (FTP, SSH, tres servicios web, archivos compartidos, impresión, base de datos MySQL y chat IRC). Varios usan versiones antiguas y algunos muestran información de más, como el listado público de directorios web con una aplicación de nómina y un administrador de base de datos. Se proponen ocho hallazgos, ninguno de gravedad crítica confirmada.</p>
+<p>Con esta corrida hay 8 hallazgos ABIERTOS (propuestos, en borrador), por severidad propuesta:</p>
+<table>
+<thead>
+<tr>
+<th>Severidad</th>
+<th>Hallazgos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MEDIO</td>
+<td>6</td>
+</tr>
+<tr>
+<td>BAJO</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Qué no se puede afirmar.</strong> No se verificó que alguna vulnerabilidad sea explotable, ni hay puntajes CVSS. El cierre cubre solo Metasploitable3, por decisión del dueño. No se concluye incumplimiento legal: el encuadre en ISO 27001 y en las Leyes 21.663 y 21.719 es propuesta pendiente de validación, y la aplicabilidad al auditado y la vigencia de la Ley 21.719 (posible postergación) están por confirmar.</p>
+<p><strong>Qué recomendamos.</strong> Cerrar lo innecesario, actualizar o retirar software antiguo, restringir la base de datos y los servicios de administración, y desactivar el listado de directorios (detalle en <code>plan_remediacion_ms3_2026-12-03.md</code>).</p>
+<p><strong>Pendiente humano.</strong> Revisión y firma; alinear la IP de origen declarada en la autorización con la usada; matriz de prioridad y plazos.</p></section><section id="s1"><h1>Informe técnico — Reconocimiento de red de Metasploitable3 (laboratorio)</h1>
+<blockquote>
+<p><strong>BORRADOR.</strong> Propuesto por la herramienta; revisión y firma del auditor (Cristóbal Herrera Jara): <strong>pendiente</strong>. No es dictamen ni cierra hallazgos.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fecha de ejecución</td>
+<td>2026-12-03, 16:52 America/Santiago (ventana 16:40–20:00)</td>
+</tr>
+<tr>
+<td>Activo</td>
+<td>Metasploitable3 ub1404, <code>172.28.128.3</code> (<code>scope/alcance.md</code> §4)</td>
+</tr>
+<tr>
+<td>Autorización</td>
+<td><code>scope/autorizacion.md</code>, firmada 2026-12-03; compuerta ABIERTA verificada por <code>c4a red compuerta</code> y <code>guardian-alcance</code></td>
+</tr>
+<tr>
+<td>Evidencia</td>
+<td><code>evidence/RUN-20261203T195232Z-m3a1/</code> (SHA-256 verificados; custodia íntegra)</td>
+</tr>
+<tr>
+<td>Inventario</td>
+<td><code>02_evidencia/inventario_red_2026-12-03.json</code></td>
+</tr>
+</tbody>
+</table>
+<h2>1. Metodología</h2>
+<p><code>nmap -sn</code> y <code>nmap -sV -sC -p-</code> (scripts por defecto; sin <code>dos</code>, <code>intrusive</code> ni <code>brute</code>) contra un único host. Sin explotación, sin pruebas de autenticación, sin cambios en el objetivo. Alcance técnico: <strong>identificación de servicios y versiones por banner</strong>.</p>
+<h2>2. Limitaciones y desviaciones (leer antes de los hallazgos)</h2>
+<ol>
+<li><strong>Origen de las pruebas:</strong> <code>172.28.128.1</code> (nmap.exe de Windows lanzado desde WSL), distinto de <code>10.10.3.43</code> declarado en <code>scope/autorizacion.md</code> §1. Desviación decidida por el dueño; <strong>VALIDAR</strong> y alinear el documento firmado.</li>
+<li><strong>Alcance de esta corrida: solo Metasploitable3.</strong> Por decisión del dueño (2026-12-03), Metasploitable2 (<code>192.168.1.14</code>) queda fuera de esta corrida y del cierre; no se escaneó.</li>
+<li><strong>Ninguna vulnerabilidad fue verificada.</strong> Los CVE son «candidatos por versión»; no se afirma explotabilidad. Ningún hallazgo tiene puntaje CVSS v4.0 (vectores propuestos «sin puntaje, motivo»).</li>
+<li>Un puerto filtrado (65.524) no equivale a ausencia de servicio.</li>
+<li>Cumplimiento: todo <strong>no-evaluado</strong> hasta la firma. Artículos legales solo los del catálogo del repo (fuente BCN, verificada 2026-11-02); aplicabilidad al auditado, clasificación OIV y vigencia de la Ley 21.719 (2026-12-01, posible postergación): <strong>VALIDAR</strong>. Una VM de laboratorio no demuestra incumplimiento legal de una organización.</li>
+</ol>
+<h2>3. Superficie observada (9 puertos abiertos)</h2>
+<table>
+<thead>
+<tr>
+<th>Puerto</th>
+<th>Servicio y versión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>21</td>
+<td>ProFTPD 1.3.5</td>
+</tr>
+<tr>
+<td>22</td>
+<td>OpenSSH 6.6.1p1 Ubuntu 2ubuntu2.13 (claves DSA 1024, RSA 2048, ECDSA, ED25519)</td>
+</tr>
+<tr>
+<td>80</td>
+<td>Apache 2.4.7; listado de directorio: <code>chat/</code>, <code>drupal/</code>, <code>payroll_app.php</code>, <code>phpmyadmin/</code></td>
+</tr>
+<tr>
+<td>445</td>
+<td>Samba 4.3.11; acceso guest; firma SMB2 no requerida</td>
+</tr>
+<tr>
+<td>631</td>
+<td>CUPS 1.7; método PUT potencialmente riesgoso</td>
+</tr>
+<tr>
+<td>3306</td>
+<td>MySQL (rechaza al cliente: «unauthorized»)</td>
+</tr>
+<tr>
+<td>3500</td>
+<td>WEBrick 1.3.1 / Ruby 2.3.8 («Rails: Welcome aboard»)</td>
+</tr>
+<tr>
+<td>6697</td>
+<td>UnrealIRCd (versión no determinada)</td>
+</tr>
+<tr>
+<td>8080</td>
+<td>Jetty 8.1.7.v20120910</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Hallazgos (propuestos; detalle en <code>03_hallazgos/MS3-xx.md</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Hallazgo</th>
+<th>Resultado técnico</th>
+<th>Severidad propuesta</th>
+<th>Prioridad propuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MS3-01</td>
+<td>ProFTPD 1.3.5 en 21 (candidato CVE-2015-3306 solo si mod_copy activo)</td>
+<td>positivo</td>
+<td>MEDIO</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>MS3-02</td>
+<td>OpenSSH 6.6.1p1 y clave DSA 1024</td>
+<td>positivo</td>
+<td>BAJO</td>
+<td>P3</td>
+</tr>
+<tr>
+<td>MS3-03</td>
+<td>Apache 2.4.7 con listado de directorio expuesto</td>
+<td>positivo</td>
+<td>MEDIO</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>MS3-04</td>
+<td>Samba 4.3.11, guest y firma no requerida</td>
+<td>positivo</td>
+<td>MEDIO</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>MS3-05</td>
+<td>CUPS 1.7 con PUT riesgoso</td>
+<td>positivo</td>
+<td>BAJO</td>
+<td>P3</td>
+</tr>
+<tr>
+<td>MS3-06</td>
+<td>MySQL expuesto en la red</td>
+<td>positivo</td>
+<td>MEDIO</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>MS3-07</td>
+<td>WEBrick/Ruby 2.3.8 y Jetty 8.1.7 (versiones antiguas)</td>
+<td>positivo</td>
+<td>MEDIO</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>MS3-08</td>
+<td>UnrealIRCd (candidato CVE-2010-2075 solo en 3.2.8.1)</td>
+<td>inconcluso</td>
+<td>MEDIO, condicionada</td>
+<td>P2</td>
+</tr>
+</tbody>
+</table>
+<p>Prioridad combinada (matriz severidad × impacto): <strong>VALIDAR</strong>. Matriz: <code>03_hallazgos/matriz_cumplimiento.csv</code>.</p>
+<h2>5. Trazabilidad</h2>
+<p>Cada ficha cita el crudo <code>20261203T165240_nmap_sV_sC_p-.txt</code>, SHA-256 <code>7386d7d9814b0452fe5aeebaea0ec198c83229d5c91842880ff49663c8b24f9e</code> (también el <code>-sn</code>: <code>17ca6593…347c</code>).</p></section><section id="s2"><h1>Plan de remediación — Metasploitable3 (borrador, 2026-12-03)</h1>
+<blockquote>
+<p><strong>BORRADOR.</strong> Acciones propuestas desde las fichas <code>MS3-xx</code>. <strong>Responsables y plazos: VALIDAR</strong> (los fija el auditado con el auditor; no se inventan). Prioridades propuestas, pendientes de la matriz severidad × impacto.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Acción propuesta</th>
+<th>Prioridad</th>
+<th>Responsable</th>
+<th>Plazo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MS3-01</td>
+<td>Confirmar versión y módulos de ProFTPD con acceso autorizado; actualizar o retirar; restringir 21/tcp</td>
+<td>P2</td>
+<td>VALIDAR</td>
+<td>VALIDAR</td>
+</tr>
+<tr>
+<td>MS3-02</td>
+<td>Retirar la clave de host DSA 1024; revisar versión de OpenSSH y restringir 22/tcp por origen</td>
+<td>P3</td>
+<td>VALIDAR</td>
+<td>VALIDAR</td>
+</tr>
+<tr>
+<td>MS3-03</td>
+<td>Desactivar listado de directorios; retirar o proteger <code>payroll_app.php</code> y <code>phpmyadmin/</code></td>
+<td>P2</td>
+<td>VALIDAR</td>
+<td>VALIDAR</td>
+</tr>
+<tr>
+<td>MS3-04</td>
+<td>Deshabilitar acceso guest; exigir firma SMB; revisar versión de Samba</td>
+<td>P2</td>
+<td>VALIDAR</td>
+<td>VALIDAR</td>
+</tr>
+<tr>
+<td>MS3-05</td>
+<td>Restringir el método PUT en CUPS y limitar 631/tcp a la red local</td>
+<td>P3</td>
+<td>VALIDAR</td>
+<td>VALIDAR</td>
+</tr>
+<tr>
+<td>MS3-06</td>
+<td>Limitar 3306/tcp a hosts que lo requieran</td>
+<td>P2</td>
+<td>VALIDAR</td>
+<td>VALIDAR</td>
+</tr>
+<tr>
+<td>MS3-07</td>
+<td>Evaluar reemplazo o aislamiento de WEBrick/Ruby 2.3.8 y Jetty 8.1.7</td>
+<td>P2</td>
+<td>VALIDAR</td>
+<td>VALIDAR</td>
+</tr>
+<tr>
+<td>MS3-08</td>
+<td>Determinar la versión de UnrealIRCd; actualizar o retirar si no es necesario</td>
+<td>P2</td>
+<td>VALIDAR</td>
+<td>VALIDAR</td>
+</tr>
+</tbody>
+</table>
+<p>Acciones transversales: alinear <code>scope/autorizacion.md</code> §1 con el origen real de las pruebas; repetir el reconocimiento tras remediar para verificar cierre; Metasploitable2 queda fuera de esta corrida por decisión del dueño.</p></section></body></html>
