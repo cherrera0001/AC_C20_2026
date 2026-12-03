@@ -2,3 +2,4 @@
 - [X] T002 `platform/tests/test_verifspec.py` (7 pruebas; FR-001…FR-006).
 - [X] T003 Medición sobre specs reales (ver `docs/SSLAB_INTEGRACION.md` §5).
 - [ ] T004 Revisión del auditor; generación de pruebas ejecutables (backlog).
+- [X] T005 Guardia `tests/test_trazabilidad_specs.py` (tope de 9 sin prueba nombrada). Issue: #93.

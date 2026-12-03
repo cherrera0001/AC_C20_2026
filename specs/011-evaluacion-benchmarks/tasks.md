@@ -11,3 +11,4 @@ sus corridas formales con `/speckit-checklist` y `/speckit-analyze`. `.specify/f
 apuntando a 006 y no se tocó.
 - [X] T007 (S11b) Casos añadidos: `cicd`, `iac`, `dependencies`, `cloud-iam` → 7 casos, 11 pares esperados.
 - [X] T008 Enmienda constitucional 1.2.0 aplicada (autorizada por el usuario); `feature.json` → 011.
+- Issue de la épica: #92.
