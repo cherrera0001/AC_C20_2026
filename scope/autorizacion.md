@@ -12,6 +12,14 @@
 > sigue **cerrada** hasta que el documento esté firmado y con ventana vigente. Esta decisión habilita
 > el ciclo de especificación y construcción; no habilita comandos de red.
 
+> **Ampliación del dueño (2026-12-03)**: se añade un segundo activo de laboratorio,
+> Metasploitable3 (`172.28.128.3`, red privada `172.28.128.0/24` definida por el propio
+> `Vagrantfile` oficial del proyecto, sin puente a la LAN), según `scope/alcance.md` (sección 4,
+> añadida en la misma fecha). Esta ampliación
+> habilita **construir y arrancar** esa máquina; no habilita ningún comando de red contra
+> ella. La compuerta técnica de red sigue **cerrada** para ambos activos hasta que este
+> documento quede firmado y con ventana vigente.
+
 ## 1. Partes
 
 | Campo | Valor |
@@ -26,9 +34,9 @@
 
 | Campo | Valor |
 |---|---|
-| Rango de red objetivo | `192.168.1.0/24` _(laboratorio)_ |
-| Host(s) objetivo | `192.168.1.14` (Metasploitable2) |
-| Activos explícitamente incluidos | Metasploitable2, host objetivo único del laboratorio (`scope/alcance.md` §4); nada fuera de esta lista se toca |
+| Rango de red objetivo | `192.168.1.0/24` _(laboratorio)_; `172.28.128.0/24` _(laboratorio, red privada de VirtualBox, añadido 2026-12-03)_ |
+| Host(s) objetivo | `192.168.1.14` (Metasploitable2); `172.28.128.3` (Metasploitable3) |
+| Activos explícitamente incluidos | Metasploitable2 y Metasploitable3, únicos hosts objetivo del laboratorio (`scope/alcance.md` §4); nada fuera de esta lista se toca |
 | Exclusiones | Todo sistema, dirección o dominio no listado en este documento, y las actividades de `scope/alcance.md` §5 |
 
 ## 3. Ventana temporal

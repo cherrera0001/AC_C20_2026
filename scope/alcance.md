@@ -40,6 +40,16 @@ El valor está en el puente: un hallazgo técnico sin encuadre normativo es ruid
 - Segmento `192.168.1.0/24`.
 - Host objetivo `192.168.1.14` (Metasploitable2).
 
+**Segundo activo de laboratorio (añadido 2026-12-03, decisión del dueño)**:
+- Segmento dedicado `172.28.128.0/24` (red privada de VirtualBox que define el propio
+  `Vagrantfile` oficial del proyecto, exclusiva del laboratorio; sin puente a la LAN del dueño).
+- Host objetivo `172.28.128.3` (Metasploitable3, variante Ubuntu 14.04, caja Vagrant
+  `rapid7/metasploitable3-ub1404` de
+  [rapid7/metasploitable3](https://github.com/rapid7/metasploitable3)).
+- Mismas reglas de enganche de esta sección (§6) y las mismas exclusiones (§5). Hasta que
+  `scope/autorizacion.md` quede firmada y con ventana vigente, solo se permite construir y
+  arrancar la máquina (sin tráfico de red contra ella).
+
 **Dominios técnicos evaluados:**
 1. Superficie de red y servicios expuestos (puertos, versiones, banners).
 2. Vulnerabilidades conocidas (CVE) y configuraciones inseguras.
