@@ -1,0 +1,2 @@
+{"id":"secretos-fp","rotulo":"FIXTURE SINTÉTICO — no es el ejercicio","detectores":["secrets-files","crypto-config"],
+ "esperado":[{"detector":"secrets-files","archivo":"real_secret.py"},{"detector":"crypto-config","archivo":"endpoint.py"}]}

@@ -1,0 +1,8 @@
+name: ci
+on: pull_request_target
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: tercero/accion@main

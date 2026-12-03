@@ -1,0 +1,1 @@
+{"id":"iam-politicas","rotulo":"FIXTURE SINTÉTICO — no es el ejercicio","detectores":["cloud-iam"],"esperado":[{"detector":"cloud-iam","archivo":"admin.json"}]}

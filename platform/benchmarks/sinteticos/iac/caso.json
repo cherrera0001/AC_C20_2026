@@ -1,0 +1,1 @@
+{"id":"iac-tf-k8s","rotulo":"FIXTURE SINTÉTICO — no es el ejercicio","detectores":["iac"],"esperado":[{"detector":"iac","archivo":"main.tf"},{"detector":"iac","archivo":"pod.yaml"}]}

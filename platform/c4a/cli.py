@@ -42,6 +42,8 @@ from .detectors import catalog as det_catalog
 from .ledger import Ledger
 from . import cli_red
 from . import cli_coherencia
+from . import cli_bench
+from . import cli_verifspec
 from . import fases as fases_mod
 
 _DEFAULT_CONFIG = "config/audit.example.json"
@@ -1295,6 +1297,8 @@ def main(argv=None) -> int:
     _parser_cierre(sub)
     cli_red.registrar(sub)
     cli_coherencia.registrar(sub)
+    cli_bench.registrar(sub)
+    cli_verifspec.registrar(sub)
     _parser_m2(sub)
 
     args = p.parse_args(argv)

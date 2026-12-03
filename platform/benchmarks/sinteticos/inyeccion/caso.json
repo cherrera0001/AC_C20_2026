@@ -1,0 +1,2 @@
+{"id":"inyeccion-php-py","rotulo":"FIXTURE SINTÉTICO — no es el ejercicio","detectores":["php-shell","sast"],
+ "esperado":[{"detector":"php-shell","archivo":"cmd.php"},{"detector":"sast","archivo":"consulta.php"},{"detector":"php-shell","archivo":"ejecuta.py"}]}

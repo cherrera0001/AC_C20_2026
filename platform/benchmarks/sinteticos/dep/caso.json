@@ -1,0 +1,1 @@
+{"id":"dep-manifiestos","rotulo":"FIXTURE SINTÉTICO — no es el ejercicio","detectores":["dependencies"],"esperado":[{"detector":"dependencies","archivo":"requirements.txt"}]}

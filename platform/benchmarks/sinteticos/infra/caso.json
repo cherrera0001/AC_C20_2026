@@ -1,0 +1,2 @@
+{"id":"infra-docker-ci","rotulo":"FIXTURE SINTÉTICO — no es el ejercicio","detectores":["dockerfile"],
+ "esperado":[{"detector":"dockerfile","archivo":"Dockerfile"}]}

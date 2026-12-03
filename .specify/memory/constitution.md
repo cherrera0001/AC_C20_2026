@@ -3,6 +3,8 @@ Informe de impacto de sincronización (borrador para revisión humana; retirar a
 - Versión: plantilla sin llenar → 1.0.0 (adopción inicial); 1.0.0 → 1.1.0 (2026-10-26):
   precedencia y tesis canónica en Gobernanza, objetivo CVSS v4.0 en Marcos. MINOR porque
   se amplía materialmente sin retirar principios.
+- 1.1.0 → 1.2.0 (2026-12-03, MINOR): principio VI admite S11 en adelante (evaluación y
+  verificación) sin alterar S01–S10; autorizada por el usuario en la sesión de integración SSLab.
 - Principios añadidos: I–VIII (todos nuevos).
 - Secciones añadidas: «Marcos, estados y evidencia» y «Flujo de trabajo y compuertas».
 - Secciones eliminadas: ninguna.
@@ -97,6 +99,8 @@ persistido. Requisito transversal de todos los sprints.
 - La herramienta se construye en diez sprints (S01–S10). Cada sprint es una épica y una
   funcionalidad de Spec Kit, en orden. La siguiente no se especifica hasta que la
   actual converja.
+- Las capacidades de evaluación y verificación posteriores (S11 en adelante) siguen el mismo
+  ciclo y las mismas compuertas, son opcionales y aisladas, y no alteran S01–S10.
 - Se reutiliza `platform/c4a` (Run, Evidence, Finding, identificadores deterministas,
   `report.py`, HTML, SARIF) en lugar de reescribirlo. Las pruebas existentes MUST seguir
   pasando.
@@ -151,4 +155,4 @@ persistido. Requisito transversal de todos los sprints.
 - Cada plan MUST pasar la verificación de constitución contra los principios I–VIII;
   `/speckit-analyze` trata un conflicto con un MUST como crítico.
 
-**Version**: 1.1.0 | **Ratified**: 2026-10-19 | **Last Amended**: 2026-10-26
+**Version**: 1.2.0 | **Ratified**: 2026-10-19 | **Last Amended**: 2026-12-03
