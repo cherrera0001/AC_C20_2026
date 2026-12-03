@@ -2,6 +2,17 @@
 VIGENCIA (2026-10-26): la Fase 2 (reconocimiento de red, nmap) queda SUSPENDIDA; la tesis
 canónica es el copiloto de docs/PROMPT_SPEC_KIT.md (ver docs/DECISION_TESIS_CANONICA.md).
 Las Fases 1, 3 y 4 solo aportan formato de salida. La constitución prevalece sobre este archivo.
+
+EXCEPCIÓN DE LABORATORIO (2026-12-03, decisión del dueño): para la demo del segundo activo
+(Metasploitable3, 172.28.128.3, ver scope/alcance.md §4), el dueño autoriza correr este archivo
+completo —incluida la Fase 2 de red— como excepción puntual de laboratorio, sin que esto
+reabra ni modifique docs/DECISION_TESIS_CANONICA.md. La corrida queda sujeta a:
+- `scope/autorizacion.md` firmado y con ventana vigente (verificado por el agente
+  `guardian-alcance` antes de cualquier comando de red).
+- Única actividad de red permitida: contra `172.28.128.3` y `192.168.1.14`, según reglas de
+  enganche de `scope/alcance.md` §6 y `scope/autorizacion.md` §4.
+- No reactiva la Fase 2 como parte del flujo canónico del producto; es una corrida aislada.
+
 Insumo 2 — Prompt operativo para Claude Code (CLI).
 Uso: claude -p "$(cat docs/AUDIT_PROMPT.md)"   (o pegar como instrucción inicial)
 Las 4 fases corresponden a: Planificar -> Recopilar -> Analizar -> Informar.

@@ -2,18 +2,19 @@
 
 > **Borrador.** La herramienta y el agente proponen; el auditor corrige y firma (constitución,
 > principio I). Todo lo marcado **VALIDAR** no consta en una fuente del repositorio y no se
-> inventa. Este plan **no abre la compuerta de autorización**: ninguna prueba de red corre
-> mientras `scope/autorizacion.md` no esté firmada, completa y vigente.
+> inventa. Este plan **no abre la compuerta de autorización**: la abre `scope/autorizacion.md`
+> (firmada el 2026-12-03, ventana 16:40–20:00 America/Santiago) y la verifica `c4a red compuerta`
+> antes de cada comando de red.
 
 | Campo | Valor |
 |---|---|
 | Encargo | Auditoría de Ciberseguridad de Cumplimiento (C4A) — ejercicio de laboratorio |
 | Organización auditada | Según `scope/autorizacion.md` §1 (ejercicio de laboratorio) |
 | Auditor responsable | Según `scope/autorizacion.md` §1 |
-| Representante que autoriza | VALIDAR (no consta en `scope/autorizacion.md`) |
+| Representante que autoriza | Según `scope/autorizacion.md` §1 y §6 (firmada 2026-12-03) |
 | Estado del plan | borrador — revisión y firma del auditor: VALIDAR |
 | Fuentes | `scope/alcance.md`, `scope/autorizacion.md`, `scope/alcance_s01.json` (S01, borrador), `.specify/memory/constitution.md` 1.1.0, `docs/DECISION_TESIS_CANONICA.md` |
-| Fecha de redacción | 2026-11-02 |
+| Fecha de redacción | 2026-11-02; actualizado 2026-12-03 (segundo activo y firma de la autorización) |
 
 ## 1. Objetivos
 
@@ -32,18 +33,17 @@ Fuera de objetivo: cualquier actividad de `scope/alcance.md` §5 (fuera de alcan
 
 ## 2. Rango confirmado
 
-**Estado: FIRMA PENDIENTE — compuerta CERRADA.**
+**Estado: autorización FIRMADA el 2026-12-03 — compuerta ABIERTA solo dentro de la ventana.**
+La ventana vigente y el resto de los datos constan en `scope/autorizacion.md` §1–§6; este plan no
+los copia (constitución, principio V). Fuera de la ventana, solo análisis documental.
 
-- El rango de red, los hosts objetivo, las exclusiones y la IP de origen **constan solo en
-  `scope/autorizacion.md` §1–§2** y no se copian en este plan (constitución, principio V).
-- Activo único declarado: el host objetivo del laboratorio inicial (`scope/alcance.md` §4;
-  fila `A-ea4a7a8240` de `scope/alcance_s01.json`). Nada fuera de la lista de
+- Activos de laboratorio declarados (`scope/alcance.md` §4): Metasploitable2 y, desde 2026-12-03,
+  Metasploitable3 en segmento privado dedicado, sin puente a la LAN. Nada fuera de la lista de
   `scope/autorizacion.md` §2 se toca.
-- Faltan, según `scope/autorizacion.md` y la compuerta (`c4a alcance compuerta` y
-  `c4a red compuerta`): representante y facultad, IP de origen del auditor, ventana (inicio,
-  fin), contacto de emergencia y firma. **VALIDAR** (tarea humana, issue #34).
-- Mientras la autorización no esté firmada, el rango **no está confirmado**: solo se permite
-  análisis documental y el ciclo estático sobre archivos locales.
+- Excepción de laboratorio (`docs/AUDIT_PROMPT.md`, 2026-12-03): la Fase 2 de red se corre como
+  corrida aislada; no reactiva la Fase 2 como flujo canónico (`docs/DECISION_TESIS_CANONICA.md`).
+- Antes de cada comando de red: `guardian-alcance` (ABIERTA/CERRADA) y `c4a red compuerta`.
+- El análisis estático de archivos locales no requiere la compuerta.
 
 ## 3. Criterios de severidad e impacto
 
@@ -123,7 +123,7 @@ una organización (constitución, principio IV).
 | Requiere este plan | Sí. Excepción explícita: `--sin-plan "<motivo>"`, registrada en el ledger y en la custodia | Sí, sin excepción |
 | Técnicas | No aplica | Solo la lista blanca de `scope/alcance.md` §6.3; las de §5 y §6.4 se rechazan |
 | Parada | No aplica | Archivo de parada y criterio de impacto (§6.6) |
-| Estado en este trabajo | Operativo | **Preparada y cerrada**: no hay ejecutor real; `c4a red compuerta` solo verifica |
+| Estado en este trabajo | Operativo | Compuerta abierta solo en ventana; `c4a red compuerta` verifica y no ejecuta: los comandos los lanza el auditor/agente con anuncio previo y registro en custodia |
 
 Especificación de la compuerta de red: `docs/ESPEC_COMPUERTA_RED.md`.
 
@@ -141,7 +141,7 @@ Especificación de la compuerta de red: `docs/ESPEC_COMPUERTA_RED.md`.
 
 | Pendiente | Responsable |
 |---|---|
-| Firma de `scope/autorizacion.md` (representante, facultad, IP de origen, ventana, contacto de emergencia, firma) — issue #34 | VALIDAR (representante con facultad) |
+| ~~Firma de `scope/autorizacion.md`~~ — hecha 2026-12-03 (issue #34) | Cristóbal Herrera Jara (dueño del laboratorio) |
 | Revisión y firma de este plan | Auditor responsable |
 | Matriz de prioridad combinada y plazos | Auditor responsable con el auditado |
 | Fuente oficial, fecha de consulta y artículos de cada obligación legal | Auditor responsable |

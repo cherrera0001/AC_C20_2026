@@ -1,9 +1,10 @@
 # Autorización de pruebas — PLANTILLA (Ley 21.459)
 
-> **ESTADO: NO FIRMADA — COMPUERTA CERRADA.**
-> Mientras este documento no esté completo y firmado por un representante con
-> facultad, **no se ejecuta ningún comando contra el objetivo**. Solo se permite
-> análisis documental. Esto lo exige el `docs/AUDIT_PROMPT.md` y la Ley 21.459.
+> **ESTADO: FIRMADA — COMPUERTA ABIERTA (2026-12-03, ventana 16:40–20:00 America/Santiago).**
+> Documento completo y firmado por el representante con facultad (sección 6). Dentro de la
+> ventana declarada, se permite ejecutar comandos de red contra los activos listados en la
+> sección 2, bajo las reglas de enganche de la sección 4. Esto lo exige el
+> `docs/AUDIT_PROMPT.md` y la Ley 21.459.
 
 > **Decisión del dueño (2026-10-21)**: el dueño del repositorio autoriza el ejercicio por tratarse
 > de un laboratorio de pruebas (Metasploitable2, alcance declarado en `scope/alcance.md`). Se
@@ -15,20 +16,22 @@
 > **Ampliación del dueño (2026-12-03)**: se añade un segundo activo de laboratorio,
 > Metasploitable3 (`172.28.128.3`, red privada `172.28.128.0/24` definida por el propio
 > `Vagrantfile` oficial del proyecto, sin puente a la LAN), según `scope/alcance.md` (sección 4,
-> añadida en la misma fecha). Esta ampliación
-> habilita **construir y arrancar** esa máquina; no habilita ningún comando de red contra
-> ella. La compuerta técnica de red sigue **cerrada** para ambos activos hasta que este
-> documento quede firmado y con ventana vigente.
+> añadida en la misma fecha).
+
+> **Firma (2026-12-03 16:40 America/Santiago)**: el dueño del laboratorio completa y firma este
+> documento para habilitar la compuerta técnica de red sobre ambos activos (`192.168.1.14` y
+> `172.28.128.3`), exclusivamente dentro de la ventana declarada en la sección 3 y bajo las
+> reglas de enganche de la sección 4 / `scope/alcance.md` §6.
 
 ## 1. Partes
 
 | Campo | Valor |
 |---|---|
 | Organización auditada | Comercial Andes Sur SpA (cliente del informe de cierre según `docs/PROMPT_SPEC_KIT.md`; ejercicio de laboratorio) |
-| Representante que autoriza | _(nombre y cargo)_ |
-| Facultad para autorizar | _(cargo / poder que lo habilita)_ |
+| Representante que autoriza | Cristóbal Herrera Jara |
+| Facultad para autorizar | Dueño del repositorio y del laboratorio (máquinas virtuales propias, sin terceros afectados) |
 | Auditor responsable | Cristóbal Herrera Jara |
-| IP de origen del auditor | _(IP desde la que se ejecutan las pruebas)_ |
+| IP de origen del auditor | 10.10.3.43 (interfaz `eth3`, WSL) |
 
 ## 2. Alcance autorizado
 
@@ -43,8 +46,8 @@
 
 | Campo | Valor |
 |---|---|
-| Inicio | _(fecha y hora)_ |
-| Fin | _(fecha y hora)_ |
+| Inicio | 2026-12-03 16:40 |
+| Fin | 2026-12-03 20:00 |
 | Zona horaria | America/Santiago |
 
 Fuera de esta ventana: solo análisis documental.
@@ -64,16 +67,16 @@ Fuera de esta ventana: solo análisis documental.
 
 | Campo | Valor |
 |---|---|
-| Nombre | _(completar)_ |
-| Vía y disponibilidad | _(teléfono / canal, horario)_ |
+| Nombre | Cristóbal Herrera Jara |
+| Vía y disponibilidad | Mismo auditor, disponible durante toda la ventana (16:40–20:00, 2026-12-03) |
 
 ## 6. Firma
 
 | Campo | Valor |
 |---|---|
-| Nombre y cargo | _(completar)_ |
-| Fecha | _(completar)_ |
-| Firma | _(completar)_ |
+| Nombre y cargo | Cristóbal Herrera Jara, dueño del laboratorio y auditor responsable |
+| Fecha | 2026-12-03 |
+| Firma | Cristóbal Herrera Jara (firma electrónica de conformidad, ejercicio de laboratorio local) |
 
 ---
 _Al completar y firmar, cambia el encabezado a **ESTADO: FIRMADA — COMPUERTA

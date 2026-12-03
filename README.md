@@ -44,6 +44,7 @@ Toda la documentación de gobierno, historia y prompts del proyecto vive en
 |---|---|
 | [`docs/LINEA_ORIGEN.md`](docs/LINEA_ORIGEN.md) | Origen confirmado del proyecto: el contrato son `scope/alcance.md`, `docs/AUDIT_PROMPT.md` y `docs/historia_usuario.md` |
 | [`docs/AUDIT_PROMPT.md`](docs/AUDIT_PROMPT.md) | Rol del auditor, reglas, las 4 fases con entrada/salida y estructura de salida |
+| [`docs/PROMPT_INICIO_AUDITORIA.md`](docs/PROMPT_INICIO_AUDITORIA.md) | Prompt de inicio de la corrida de laboratorio (Metasploitable2 y 3): compuerta, evidencia y 4 fases |
 | [`docs/historia_usuario.md`](docs/historia_usuario.md) | Épica original, criterios de aceptación (Gherkin) y desglose inicial |
 | [`docs/AGILE_PROJECT.md`](docs/AGILE_PROJECT.md) | Método ágil: campos del Project, tallas relativas, DoR/DoD y métricas |
 | [`docs/PROMPT_SPEC_KIT.md`](docs/PROMPT_SPEC_KIT.md) | Cómo se construye la herramienta con Spec Kit: ciclo por épica S01–S10 y reglas del tablero |
