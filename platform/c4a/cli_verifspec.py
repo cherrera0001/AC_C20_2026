@@ -25,7 +25,7 @@ def _cmd(a) -> int:
                 print(json.dumps(r, indent=2, ensure_ascii=False))
             else:
                 c = r["conteo"]
-                print(f"{r['spec']}: {r['total']} requisitos · cubiertos {c['cubierto']} · "
+                print(f"{r['spec']}: {r['total']} requisitos · cubiertos {c['cubierto']} · por tabla {c['cubierto-por-tabla']} · "
                       f"declarados sin prueba {c['declarado-sin-prueba']} · sin cobertura {c['sin-cobertura']} · "
                       f"discrepancias {len(r['discrepancias'])}")
                 for f in r["filas"]:

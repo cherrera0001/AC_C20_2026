@@ -115,6 +115,17 @@ Se añadió el caso `flujo-variable` (1 positivo, 3 negativos) antes de medir. L
 análisis de un nivel, sin funciones ni arreglos; 100 % sobre 8 casos propios no es 100 % real.
 Suite completa tras el cambio: **604 pruebas OK (4 omitidas)**.
 
+### S12 refinado: la tabla «Cobertura» de `tasks.md`
+
+La primera medición (67 requisitos «declarados sin prueba») subestimaba la trazabilidad: las specs vinculan
+requisito → tarea → prueba en una tabla de `tasks.md`, y las pruebas se nombran por tarea, no por id.
+`verifspec verificar` ahora usa esa tabla (`cubierto-por-tabla`, solo si el módulo de prueba existe) y marca
+`tabla-apunta-a-prueba-inexistente`. Resultado sobre S01–S10: **289 requisitos; 222 con una prueba que los
+menciona, 54 vinculados por tabla a una prueba existente, 9 sin prueba nombrada, 0 sin cobertura, 0 discrepancias.**
+Los 9 restantes son criterios de éxito de revisión humana o medición manual (p. ej. SC-012: «un tercero recorre
+una fila… se registra en el checklist humano»), que no se automatizan: S02 SC-009, S03–S06 y S10 SC-012,
+S07 SC-006 y SC-011, S08 SC-011. Corrige la cifra de los «67» del párrafo anterior.
+
 ## 6. Cómo activar, desactivar y reproducir
 
 ```bash

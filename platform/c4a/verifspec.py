@@ -88,6 +88,31 @@ def _pruebas(raiz: Path, tasks: str) -> Dict[str, str]:
             for n in nombres if (dir_t / f"{n}.py").exists()}
 
 
+_TAREA = re.compile(r"^\s*- \[[ xX]\]\s+(T\d+)\b(.*)$")
+_FILA_TABLA = re.compile(r"^\|\s*((?:FR|SC)-\d+)\s*\|[^|]*\|([^|]*)\|")
+
+
+def _tabla_verificacion(tasks: str, raiz: Path) -> Dict[str, Dict]:
+    """Tabla «Cobertura» de tasks.md: requisito → tareas de verificación → módulos de prueba
+    que esas tareas nombran. `existen` = módulos que están en platform/tests/."""
+    por_tarea: Dict[str, List[str]] = {}
+    for linea in tasks.splitlines():
+        m = _TAREA.match(linea)
+        if m:
+            por_tarea[m.group(1)] = sorted(set(re.findall(r"\btest_[a-z0-9_]+\b", m.group(2))))
+    dir_t = Path(raiz) / "platform" / "tests"
+    tabla: Dict[str, Dict] = {}
+    for linea in tasks.splitlines():
+        m = _FILA_TABLA.match(linea)
+        if not m:
+            continue
+        tareas = re.findall(r"\bT\d+\b", m.group(2))
+        mods = sorted({x for t in tareas for x in por_tarea.get(t, [])})
+        tabla[m.group(1)] = {"tareas": tareas, "modulos": mods,
+                             "existen": [x for x in mods if (dir_t / f"{x}.py").exists()]}
+    return tabla
+
+
 def _menciona(texto: str, rid: str) -> bool:
     pref, num = rid.split("-")
     return re.search(rf"(?i){pref}[-_]?0*{int(num)}(?!\d)", texto) is not None
@@ -100,12 +125,16 @@ def verificar(raiz, spec: str) -> Dict:
     tasks = tasks_p.read_text(encoding="utf-8") if tasks_p.exists() else ""
     pruebas = _pruebas(Path(raiz), tasks)
     ids = [r["id"] for r in reqs]
+    tabla = _tabla_verificacion(tasks, Path(raiz))
     filas = []
     for r in reqs:
         en_tareas = _menciona(tasks, r["id"])
         en_pruebas = sorted(n for n, t in pruebas.items() if _menciona(t, r["id"]))
-        estado = ("cubierto" if en_pruebas else "declarado-sin-prueba" if en_tareas else "sin-cobertura")
-        filas.append({"id": r["id"], "invariante": r["invariante"], "estado": estado, "pruebas": en_pruebas})
+        t = tabla.get(r["id"], {})
+        estado = ("cubierto" if en_pruebas else "cubierto-por-tabla" if t.get("existen")
+                  else "declarado-sin-prueba" if en_tareas else "sin-cobertura")
+        filas.append({"id": r["id"], "invariante": r["invariante"], "estado": estado,
+                      "pruebas": en_pruebas or t.get("existen", [])})
     discrepancias = []
     dup = sorted({i for i in ids if ids.count(i) > 1})
     for i in dup:
@@ -116,11 +145,17 @@ def verificar(raiz, spec: str) -> Dict:
         huerfanos |= {i for i in _ID.findall(t) if i not in conocidos}
     for i in sorted(huerfanos):
         discrepancias.append({"tipo": "id-no-definido-en-spec", "id": i})
+    for rid, t in sorted(tabla.items()):
+        if rid not in conocidos:
+            continue
+        if t["modulos"] and len(t["existen"]) < len(t["modulos"]):
+            discrepancias.append({"tipo": "tabla-apunta-a-prueba-inexistente", "id": rid,
+                                  "modulos": sorted(set(t["modulos"]) - set(t["existen"]))})
     conteo = {e: sum(1 for f in filas if f["estado"] == e)
-              for e in ("cubierto", "declarado-sin-prueba", "sin-cobertura")}
+              for e in ("cubierto", "cubierto-por-tabla", "declarado-sin-prueba", "sin-cobertura")}
     return {"spec": carpeta.name, "total": len(filas), "conteo": conteo,
             "pruebas_consideradas": sorted(pruebas), "filas": filas, "discrepancias": discrepancias,
-            "nota": "Cobertura = una prueba menciona el requisito; no prueba que lo demuestre."}
+            "nota": "cubierto = una prueba menciona el requisito; cubierto-por-tabla = la tabla «Cobertura» de tasks.md lo vincula a una tarea de prueba cuyo módulo existe. Ninguno prueba que el requisito se cumpla."}
 
 
 def _cargar(carpeta: Path) -> Dict:

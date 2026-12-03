@@ -52,6 +52,19 @@ class TestVerifSpec(unittest.TestCase):
                                "SC-001": "cubierto", "FR-003": "sin-cobertura"})
         self.assertEqual(r["discrepancias"], [{"tipo": "id-no-definido-en-spec", "id": "FR-009"}])
 
+    def test_tabla_cobertura_vincula_requisito_a_prueba_existente(self):
+        d = self.raiz / "specs" / "099-sint"
+        (d / "tasks.md").write_text(
+            "- [X] T001 [P] Escribir `platform/tests/test_sint.py`\n- [X] T002 `platform/tests/test_falta.py`\n\n"
+            "| Requisito | Tareas | Verificación |\n|---|---|---|\n"
+            "| FR-002 | T005 | T001 |\n| FR-003 | T005 | T002 |\n", encoding="utf-8")
+        r = vs.verificar(self.raiz, "099")
+        est = {f["id"]: f["estado"] for f in r["filas"]}
+        self.assertEqual(est["FR-002"], "cubierto-por-tabla")
+        self.assertEqual(est["FR-003"], "declarado-sin-prueba")
+        self.assertIn({"tipo": "tabla-apunta-a-prueba-inexistente", "id": "FR-003",
+                       "modulos": ["test_falta"]}, r["discrepancias"])
+
     def test_estricto_devuelve_3(self):
         self.assertEqual(main(["verifspec", "verificar", "099", "--raiz", str(self.raiz), "--estricto"]), 3)
         self.assertEqual(main(["verifspec", "verificar", "099", "--raiz", str(self.raiz)]), 0)
