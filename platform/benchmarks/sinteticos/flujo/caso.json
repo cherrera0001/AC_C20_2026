@@ -1,0 +1,2 @@
+{"id":"flujo-variable","rotulo":"FIXTURE SINTÉTICO — no es el ejercicio","detectores":["php-shell"],
+ "esperado":[{"detector":"php-shell","archivo":"directo.py"}]}

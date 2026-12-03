@@ -100,6 +100,21 @@ python3 -m c4a verifspec contraejemplo 010 --raiz .. --id FR-001 --descripcion "
 python3 -m c4a verifspec revisar 010 --raiz .. --id FR-001 --estado revisado --por "..." --motivo "..."
 ```
 
+### Mejora medida: recall de `php-shell` (detector corregido con el arnés)
+
+Cambio: `php-shell` ahora sigue entrada del usuario asignada a una variable (intraarchivo, dos pasadas, sin
+saneadas como `intval`, `escapeshellarg`, `(int)`). Antes/después con el mismo arnés:
+
+| | Antes | Después |
+|---|---|---|
+| Recall global | 90,9 % (10/11) | 100 % (12/12) |
+| Precisión | 100 % | 100 % |
+| FP en casos negativos nuevos (saneado, constante, cast) | — | 0 |
+
+Se añadió el caso `flujo-variable` (1 positivo, 3 negativos) antes de medir. Límite: sigue siendo un
+análisis de un nivel, sin funciones ni arreglos; 100 % sobre 8 casos propios no es 100 % real.
+Suite completa tras el cambio: **604 pruebas OK (4 omitidas)**.
+
 ## 6. Cómo activar, desactivar y reproducir
 
 ```bash
@@ -124,6 +139,6 @@ compuertas; no alteran S01–S10». Versión 1.2.0 (MINOR). Aplicada en `.specif
 2. **S12 (MVP hecho)** Falta: generar pruebas ejecutables desde invariantes, revisar los 67 requisitos sin prueba nombrada, comparación semántica spec↔código.
 3. **S11c** Evaluar agentes de IA con los mismos casos (usa el campo `costo`).
 4. **S13** Adaptador MCP solo si una capacidad no cabe en Python.
-5. Mejorar recall de `php-shell` con flujo de variable simple (cambio de detector, medible con el arnés).
+5. ~~Mejorar recall de `php-shell`~~ (hecho, ver arriba); siguiente: flujo por funciones y arreglos.
 6. Fuzzing (MALintent/RoboFuzz) solo en laboratorio aislado con autorización firmada.
 7. Corregir `.mcp.json` vs. permisos reales del servidor `evidencia`; actualizar `.specify/feature.json`.

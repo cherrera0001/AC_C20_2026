@@ -20,16 +20,18 @@ class TestBench(unittest.TestCase):
 
     def test_metricas_coherentes_con_la_verdad_conocida(self):
         g = self.res["global"]
-        self.assertEqual(g["tp"], 10)
-        self.assertEqual((g["fp"], g["fn"]), (0, 1))  # FN conocido: entrada indirecta en php-shell
-        self.assertAlmostEqual(g["recall"], 10 / 11, places=4)
+        self.assertEqual(g["tp"], 12)
+        self.assertEqual((g["fp"], g["fn"]), (0, 0))
+        self.assertAlmostEqual(g["recall"], 1.0, places=4)
         self.assertEqual(g["precision"], 1.0)
         self.assertEqual(self.res["aprobacion"], "borrador")
         self.assertEqual(self.res["rotulo"], bench.ROTULO)
 
-    def test_falso_negativo_conocido_queda_registrado(self):
-        fn = [e for c in self.res["casos"] for e in c["falsos_negativos"]]
-        self.assertEqual(fn, [["php-shell", "cmd.php"]])
+    def test_flujo_de_variable_en_php_shell_sin_falsos_positivos(self):
+        c = next(c for c in self.res["casos"] if c["caso"] == "flujo-variable")
+        self.assertEqual((c["tp"], c["fp"], c["fn"]), (1, 0, 0))
+        inj = next(c for c in self.res["casos"] if c["caso"] == "inyeccion-php-py")
+        self.assertEqual(inj["falsos_negativos"], [])  # cmd.php: antes FN (línea base de S11)
 
     def test_reproducible(self):
         self.assertEqual(bench.ejecutar(CASOS)["huella_resultado"], self.res["huella_resultado"])

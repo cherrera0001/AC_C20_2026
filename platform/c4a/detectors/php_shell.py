@@ -79,6 +79,42 @@ def _sin_comentario(line: str) -> str:
     return line
 
 
+_SANEA = re.compile(r"(?i)\b(intval|floatval|escapeshellarg|escapeshellcmd|htmlspecialchars|htmlentities|"
+                    r"basename|ctype_\w+|is_numeric|filter_var|shlex\.quote|int|float)\s*\(|\(\s*(int|float)\s*\)")
+_ASIGNA_PHP = re.compile(r"^\s*\$(\w+)\s*=(?!=)\s*(.*)$")
+_ASIGNA_PY = re.compile(r"^\s*(\w+)\s*=(?!=)\s*(.*)$")
+
+
+def _variables_contaminadas(lineas: List[str], es_php: bool) -> set:
+    """Variables que reciben entrada del usuario sin sanear en una asignación simple.
+
+    Flujo intraarchivo y de un solo nivel de encadenamiento (a = entrada; b = a). No es un
+    análisis de taint completo: no sigue funciones ni arreglos. Mejora el recall cuando la
+    entrada y la llamada peligrosa están en líneas distintas.
+    """
+    asigna = _ASIGNA_PHP if es_php else _ASIGNA_PY
+    pares = []
+    for line in lineas:
+        if is_comment_line(line) or has_ignore_marker(line):
+            continue
+        m = asigna.match(_sin_comentario(line) if es_php else line)
+        if m:
+            pares.append((m.group(1), m.group(2)))
+    sucias: set = set()
+    for _ in range(2):
+        for nombre, rhs in pares:
+            if _SANEA.search(rhs):
+                continue
+            if _INPUT.search(rhs) or _usa_variable(sucias, rhs, es_php):
+                sucias.add(nombre)
+    return sucias
+
+
+def _usa_variable(sucias: set, linea: str, es_php: bool) -> bool:
+    return any(re.search((r"\$" if es_php else r"(?<![\w.])") + re.escape(v) + r"\b", linea)
+               for v in sucias)
+
+
 class PhpShellDetector(Detector):
     id = "php-shell"
     title = "Ejecución remota y webshells (PHP/Python)"
@@ -92,6 +128,7 @@ class PhpShellDetector(Detector):
             lineas = fb.text.splitlines()
             es_php = fb.rel.lower().endswith((".php", ".inc", ".phtml"))
             reglas = self._reglas(fb.rel)
+            sucias = _variables_contaminadas(lineas, es_php)
             for rule, patrones, cwe, vector, conf_base, titulo, desc, rem, rec in reglas:
                 hits: List[Tuple[int, str, str]] = []
                 for i, line in enumerate(lineas, start=1):
@@ -103,7 +140,7 @@ class PhpShellDetector(Detector):
                     for rx, precisa_input in patrones:
                         if not rx.search(linea):
                             continue
-                        alcanzable = bool(_INPUT.search(linea))
+                        alcanzable = bool(_INPUT.search(linea)) or _usa_variable(sucias, linea, es_php)
                         if precisa_input == "shell":
                             ventana = "\n".join(lineas[i - 1:i - 1 + _VENTANA_SHELL])
                             if not (alcanzable or _PY_SHELL_TRUE.search(ventana)):
